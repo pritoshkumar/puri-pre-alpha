@@ -37,6 +37,7 @@ import { mappedWallLines } from './map_linear_sources.js';
 import { MiniMap, sizeFor } from './minimap.js';
 import { FrameLog } from './perf.js';
 import { START, placesOf } from './places.js';
+import { DIRECT_IDS, directDestination, prepareDirectArrival, commitDirectArrival } from './direct_destination.js';
 import { lookAt } from './what_is.js';
 import { Store, validSettings } from './settings.js';
 import { distanceText, obstacleText, offerText, reasonText, ridesText, walkingTime, wayNote } from './words.js';
@@ -72,13 +73,15 @@ let app = null;
 let sound = null;
 /** What the loop does. @type {'nothing' | 'loading' | 'walking'} */
 let doing = 'nothing';
-/** @type {{x: number, z: number, most: number, done: () => void} | null} */
+/** @type {{x: number, z: number, most: number, done: () => void, fail: (error: Error) => void} | null} */
 let loading = null;
 let screen = 'start';
 /** What the eyes are used to: share of open sky, and how dazzled they are. */
 const used = { open: 1, dazzle: 0 };
 /** Vehicle whose driver is thinking about the way. @type {string | null} */
 let waitingFor = null;
+let selectedDirect = null;
+let travelBusy = false;
 let [last, sinceWords, sinceSave] = [0, 0, 0];
 /** Frames until a window that is being pulled to another size counts as finished: every new size costs new buffers. */
 let unsettled = 0;
@@ -162,10 +165,14 @@ const onFoot = (metres) => `${distanceText(metres)} on foot, about ${walkingTime
 
 function openMap(note = 'Click on the map or choose a place. The way to it is shown while you walk or ride.') {
   const { sim, map, places } = app;
+  selectedDirect = null;
+  el('map-direct').disabled = true;
   showScreen('map');
   write(el('map-note'), note);
   const here = sim.position;
   el('map-places').replaceChildren(...places.map((p) => {
+    const row = document.createElement('div');
+    row.className = 'map-place-row';
     const button = document.createElement('button');
     const far = document.createElement('small');
     const way = sim.guide.way(here, p);
@@ -176,7 +183,17 @@ function openMap(note = 'Click on the map or choose a place. The way to it is sh
       map.moment=moment();
       map.fitRoute();
     });
-    return button;
+    row.append(button);
+    if (app.direct.has(p.id)) {
+      const direct = document.createElement('button');
+      direct.type = 'button';
+      direct.className = 'direct-place';
+      direct.textContent = 'Go straight';
+      direct.setAttribute('aria-label', `Go straight to ${p.name}`);
+      direct.addEventListener('click', (event) => travelTo(p.id, event).catch(trouble));
+      row.append(direct);
+    }
+    return row;
   }));
   showWay();
   map.open(moment());
@@ -196,11 +213,64 @@ function showWay() {
 
 function choose(place) {
   const { sim, map } = app;
+  selectedDirect = place.id && app.direct.has(place.id) ? place.id : null;
+  el('map-direct').disabled = selectedDirect === null;
   sim.guide.set(sim.position, place);
   showWay();
   map.moment = moment();
   if(map.routeFitted) map.fitRoute();
   else map.draw();
+}
+
+/** Load a mapped exterior, prepare on a separate native walker, then commit an exact arrival. */
+async function travelTo(id, event) {
+  if (travelBusy || !['start', 'menu', 'map'].includes(screen)) return;
+  const target = app.direct.get(id);
+  if (!target) return;
+  if (app.sim.state !== 'foot') {
+    write(el(screen === 'map' ? 'map-note' : screen === 'menu' ? 'menu-note' : 'start-note'),
+      'Finish the ride before using Go straight. Your position is unchanged.');
+    return;
+  }
+  travelBusy = true;
+  const before = screen;
+  const note = `No safe direct arrival is available near ${target.name}. Your position is unchanged.`;
+  const panel = el(before);
+  const focus = document.activeElement;
+  const wasInert = panel.inert;
+  const wasBusy = panel.getAttribute('aria-busy');
+  const status = el(before === 'map' ? 'map-note' : before === 'menu' ? 'menu-note' : 'start-note');
+  panel.inert = true;
+  panel.setAttribute('aria-busy', 'true');
+  write(before === 'start' ? el('stage') : status, `Opening streets near ${target.name}`);
+  let committed = false;
+  try {
+    await loadAround(target.x, target.z);
+    const ready = prepareDirectArrival(target, app.sim);
+    if (!ready.ok || !commitDirectArrival(app.sim, ready)) {
+      write(status, ready.reason === 'not-on-foot' ? 'Finish the ride before using Go straight. Your position is unchanged.' : note);
+      return;
+    }
+    committed = true;
+    save();
+    app.sim.settle();
+    app.sim.notices.length = 0;
+    getUsedTo(1);
+    draw(0);
+    words(0); // Hide the former route HUD before the next walking frame.
+    app.renderer.warm();
+  } catch (error) {
+    if (committed) throw error; // the saved arrival is real; normal trouble handling says so
+    write(status, note);
+    return;
+  } finally {
+    panel.inert = wasInert;
+    if (wasBusy === null) panel.removeAttribute('aria-busy');
+    else panel.setAttribute('aria-busy', wasBusy);
+    if (!committed && screen === before && focus?.isConnected) focus.focus();
+    travelBusy = false;
+  }
+  await walkOn(event);
 }
 
 // --- getting in and out -----------------------------------------------------------------------------------------------------
@@ -245,13 +315,18 @@ function save() {
   store.write('state', app.sim.save());
 }
 
+/** Build the native world around a place before asking it to accept a walker. */
+async function loadAround(x, z) {
+  await new Promise((done, fail) => {
+    loading = { x, z, most: 0, done, fail };
+    doing = 'loading';
+  });
+}
+
 /** Build everything around a place and put the player there. @param {object} state for Simulation.restore */
 async function goTo(state) {
   const { sim } = app;
-  await new Promise((done) => {
-    loading = { x: state.walker.x, z: state.walker.z, most: 0, done };
-    doing = 'loading';
-  });
+  await loadAround(state.walker.x, state.walker.z);
   const placed = sim.restore(state);
   if (placed.ok) {
     sim.settle();
@@ -414,7 +489,12 @@ function frame(now) {
     if (doing === 'loading') keepLoading();
     else if (doing === 'walking') walk(now);
   } catch (error) {
-    trouble(error);
+    if (loading?.fail) {
+      const { fail } = loading;
+      loading = null;
+      doing = 'nothing';
+      fail(error);
+    } else trouble(error);
   }
 }
 
@@ -471,6 +551,9 @@ function wireButtons() {
     if (Math.hypot(app.sim.position.x - START.x, app.sim.position.z - START.z) > 5) await restart();
     await walkOn(event);
   });
+  on('go-direct', (event) => travelTo(el('start-destination').value, event));
+  on('menu-direct', (event) => travelTo(el('menu-destination').value, event));
+  on('map-direct', (event) => travelTo(selectedDirect, event));
   on('resume', walkOn);
   on('to-map', () => openMap());
   on('to-settings', () => {
@@ -499,6 +582,8 @@ function wireButtons() {
   on('map-close', walkOn);
   on('map-clear', () => {
     app.sim.guide.clear();
+    selectedDirect = null;
+    el('map-direct').disabled = true;
     openMap();
   });
   on('reload', () => location.reload());
@@ -617,6 +702,7 @@ async function boot() {
   const mappedWalls=await mappedWallLines(world);
   app = {
     world, sim, stream, renderer, scene, map2d, materials, people, places,
+    direct: new Map(DIRECT_IDS.map((id) => [id, directDestination(id, landmarks, places, sim)]).filter(([, target]) => target)),
     textures: materials.sizes.big, // stays when the materials themselves have been let go
     vehicles: new Vehicles(gl, scene, { rigs, poseRig, types: VEHICLE_TYPES, specs: SPECS, own: pilot.bicycle ? pilotRigs : {} }), riders: new Riders(SPECS), body: new OwnBody(SPECS),
     mini: new MiniMap(el('minimap'), { segments: roads.segments, landmarks }),
@@ -625,6 +711,11 @@ async function boot() {
   };
   if (app.vehicles.missing.length) world.notes.push(`Vehicles without a model, not shown: ${app.vehicles.missing.join(', ')}.`);
   if (!sim.traffic.ready) world.notes.push(`No traffic: ${sim.traffic.reason}`);
+  for (const id of ['start-destination', 'menu-destination']) {
+    el(id).replaceChildren(...[...app.direct.values()].map((target) =>
+      Object.assign(document.createElement('option'), { value: target.id, textContent: target.name })));
+  }
+  el('menu-direct').disabled = app.direct.size === 0;
   renderer.timer = app.timer;
   if (renderer.caps.software) {
     write(el('card-note'), `This browser draws without the graphics card (${renderer.caps.card}). That is far too slow for walking about. Check that hardware acceleration is switched on in the settings of the browser.`);
@@ -658,6 +749,7 @@ async function boot() {
     if (!placed.ok) throw new Error(`The start is not free: ${placed.reason}`);
   }
   el('go-on').disabled = el('go-new').disabled = false;
+  el('go-direct').disabled = app.direct.size === 0;
   el(el('go-on').hidden ? 'go-new' : 'go-on').focus();
 }
 

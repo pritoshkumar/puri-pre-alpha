@@ -58,6 +58,8 @@
         <button id="go-on" hidden disabled>Go on where I was</button>
         <button id="go-new" disabled>Start on Grand Road</button>
       </div>
+      <div class="direct-choice"><label for="start-destination">Start near a mapped place</label><select id="start-destination"></select><button id="go-direct" disabled>Start there</button></div>
+      <p id="start-note" role="status"></p>
       <fieldset>
         <legend>Looking around</legend>
         <label><input type="radio" name="start-mouse" value="capture"> Moving the mouse</label>
@@ -76,6 +78,7 @@
         <button id="unstick">I am stuck</button>
         <button id="restart">Back to the start on Grand Road</button>
       </div>
+      <div class="direct-choice"><label for="menu-destination">Go straight to a mapped place</label><select id="menu-destination"></select><button id="menu-direct" disabled>Go straight there</button></div>
       <p id="menu-note" role="status"></p>
     </section>
 
@@ -93,7 +96,7 @@
             <button id="map-close" type="button">Resume <kbd>Esc</kbd></button>
           </div>
         </header>
-        <canvas id="map-canvas" tabindex="0" aria-label="Map of modeled Puri. Drag or arrow keys to pan, wheel or plus and minus to zoom; Home to fit the city. Click a destination for directions only."></canvas>
+        <canvas id="map-canvas" tabindex="0" aria-label="Map of modeled Puri. Drag or arrow keys to pan, wheel or plus and minus to zoom; Home to fit the city. Click a place for directions. Named mapped landmarks also offer direct travel."></canvas>
         <div id="map-legend"><span class="map-you">▲ You and heading</span><span class="map-route">━ Directions</span><span class="map-closed">■ Vehicle-free zone</span><span class="map-boundary">┄ Model boundary</span><span class="map-water">■ Water</span><span class="map-rail">Rail</span><span class="map-flyover">Flyover</span><span class="map-wall">Mapped wall</span><span class="map-beach">■ Beach</span><span>Drag to pan • click a place for directions • M / Esc to close</span></div>
       </div>
       <div id="map-side">
@@ -101,8 +104,8 @@
         <h3>Choose a destination</h3>
         <p id="map-note" role="status"></p>
         <div id="map-places"></div>
-        <div class="buttons"><button id="map-clear" disabled>Clear destination</button></div>
-        <small>Open mapped streets and landmarks. Unnamed streets are not assigned names. Directions do not move you.</small>
+        <div class="buttons"><button id="map-direct" disabled>Go straight to selected place</button><button id="map-clear" disabled>Clear destination</button></div>
+        <small>Directions leave you where you stand. Direct travel arrives on a checked public walking line near the named landmark; it does not indicate real access. Unnamed streets have no assigned names.</small>
       </div>
     </section>
 

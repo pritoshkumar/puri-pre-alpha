@@ -146,7 +146,12 @@ export class Input {
     // Where the browser refuses to lock the pointer, holding the button down still turns the picture.
     if (this.mouse === 'capture') this.start();
     this.dragging = true;
-    this.canvas.setPointerCapture?.(event.pointerId);
+    try {
+      this.canvas.setPointerCapture?.(event.pointerId);
+    } catch (error) {
+      if (error?.name !== 'InvalidStateError') throw error;
+      this.dragging = false; // Pointer lock may have ended this pointer before capture.
+    }
   }
 
   #move({ movementX = 0, movementY = 0, timeStamp = 0 }) {

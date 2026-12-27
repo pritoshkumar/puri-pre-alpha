@@ -189,7 +189,7 @@ export class MapView {
     }
     const [x, z] = this.worldAt(px, pz);
     this.details?.describeAt(x,z,this.scale);
-    this.onPick(best ? { x: best.p.x, z: best.p.z, name: best.p.name } : { x, z, name: null });
+    this.onPick(best ? { id: best.p.id, x: best.p.x, z: best.p.z, name: best.p.name } : { x, z, name: null });
   }
 
   #fitScale(bounds) {
