@@ -1,0 +1,11 @@
+// Exact modelled tank bank plant28; no surveyed species claim. Same decision across pieces.
+import{hash32}from'../shared/rng.js';
+const hashes=Object.freeze({"tile":3457403052,"roads":309073785,"landmarks":1568143898,"graph":1897017101,"areas":1050814879,"coverage":3556866574,"zones":63644985,"around":4191303013,"plants":1374061454,"colliders":1126413967}),wanted=Object.freeze({"kind":"banyan","variant":0,"x":-251.44064579887782,"z":-760.0433164086751,"yaw":2.6227081963579675,"scale":0.8959185607382096,"tint":14741209,"tree":true,"tall":true,"where":"tank"}),core=Object.freeze({"type":"cylinder","x":-251.44064579887782,"z":-760.0433164086751,"r":0.6629797349462752,"y0":-0.2,"y1":2.3293882579193452,"tag":"plot:tree"}),roots=Object.freeze([{"type":"cylinder","x":-253.25568927316792,"z":-760.8941893871785,"r":0.24338747442945038,"y0":-0.1588379540823751,"y1":3.748663958094812,"tag":"plot:banyan-v2-root-0"},{"type":"cylinder","x":-252.4574193687641,"z":-758.6068933539926,"r":0.2838415063141781,"y0":-0.12325818429615444,"y1":3.776824606291386,"tag":"plot:banyan-v2-root-1"},{"type":"cylinder","x":-250.02806557703155,"z":-758.3594371510754,"r":0.27499512475259336,"y0":-0.13321115224909197,"y1":3.801496679998849,"tag":"plot:banyan-v2-root-2"},{"type":"cylinder","x":-249.69575437388846,"z":-761.540538089878,"r":0.2917467882124733,"y0":-0.15308567507109472,"y1":4.110702032613625,"tag":"plot:banyan-v2-root-3"},{"type":"cylinder","x":-252.1423997255594,"z":-761.8181724304155,"r":0.28863651370002424,"y0":-0.14041301224632832,"y1":4.496517181629187,"tag":"plot:banyan-v2-root-4"}].map(Object.freeze));
+const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+export function banyanCanarySite(tile,ctx,plan,ground){
+ if(!ctx.banyan||tile.key!=='-2_-4'||!ctx.around||!eq(plan.plants[28],wanted)||ground(wanted.x,wanted.z)!==0||plan.colliders.filter(c=>eq(c,core)).length!==1)return null;
+ const {roads,landmarks,graph,areas,coverage,zones}=ctx;
+ const values={tile,roads,landmarks,graph,areas,coverage,zones,around:[...ctx.around].sort((a,b)=>a[0].localeCompare(b[0])),plants:plan.plants,colliders:plan.colliders};
+ if(Object.entries(values).some(([k,v])=>hash32('banyan exact '+k,JSON.stringify(v))!==hashes[k]))return null;
+ return {plant:plan.plants[28],roots};
+}

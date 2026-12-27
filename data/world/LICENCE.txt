@@ -1,0 +1,35 @@
+Map data of central Puri, Odisha, for a walking simulation
+
+The database in this folder is made available under the Open Database License 1.0. Its full text is
+in LICENSES/ODbL-1.0.txt in the main folder of the program and at
+https://opendatacommons.org/licenses/odbl/1-0/
+
+It is a changed copy of other databases. Whoever passes it on, changed or not, does so under the
+same licence, keeps this notice and names the sources:
+
+* © OpenStreetMap contributors
+  https://www.openstreetmap.org/copyright
+  Open Database License 1.0: https://opendatacommons.org/licenses/odbl/1-0/
+* Overture Maps Foundation
+  https://docs.overturemaps.org/attribution/#buildings
+  Open Database License 1.0: https://opendatacommons.org/licenses/odbl/1-0/
+* Google Open Buildings
+  https://sites.research.google/open-buildings/
+  Creative Commons Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/
+* Microsoft Global ML Building Footprints
+  https://github.com/microsoft/GlobalMLBuildingFootprints
+  Open Database License 1.0: https://opendatacommons.org/licenses/odbl/1-0/
+
+Changes
+
+This project filtered and trimmed the building outlines of these sources and merged them into one
+set, in which every outline keeps its source. It split the streets at their junctions and gave them
+widths and surfaces. Outlines that conflict with mapped streets, water, beach, tracks or buildings
+were cut back or left out; exclusions.json lists each one with its reason. Walking lines, zones and
+the materials of the ground were added. The field "src" and the fields that end in "Src" say what is
+mapped, derived or modelled.
+
+src/plots/frontage.js in the same program holds distances measured on these outlines and belongs to
+this database.
+
+index.json lists the inputs and gives the SHA-256 of every other file.

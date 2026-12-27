@@ -1,0 +1,24 @@
+{
+ "key": "6_6",
+ "buildings": [],
+ "surfaces": [
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1200,1200],[1250,1200],[1250,1250],[1200,1250]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1200,1250],[1250,1250],[1250,1300],[1200,1300]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1200,1300],[1250,1300],[1250,1350],[1200,1350]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1200,1350],[1250,1350],[1250,1400],[1200,1400]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1250,1200],[1300,1200],[1300,1250],[1250,1250]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1250,1250],[1300,1250],[1300,1300],[1250,1300]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1250,1300],[1300,1300],[1300,1350],[1250,1350]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1250,1350],[1300,1350],[1300,1400],[1250,1400]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1300,1200],[1350,1200],[1350,1250],[1300,1250]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1300,1250],[1350,1250],[1350,1300],[1300,1300]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1300,1300],[1350,1300],[1350,1350],[1300,1350]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1300,1350],[1350,1350],[1350,1400],[1300,1400]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1350,1200],[1400,1200],[1400,1250],[1350,1250]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1350,1250],[1400,1250],[1400,1300],[1350,1300]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1350,1300],[1400,1300],[1400,1350],[1350,1350]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1350,1350],[1400,1350],[1400,1400],[1350,1400]]],"src":"derived","seg":null,"angle":0}
+ ],
+ "barriers": [],
+ "points": []
+}

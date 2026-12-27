@@ -1,0 +1,30 @@
+{
+ "key": "1_-7",
+ "buildings": [
+  {"id":"overture/3df26363-6777-40c8-a614-7cbd211950ef","src":"overture:google_open_buildings","rings":[[[346.34,-1221.81],[355.15,-1225.09],[357.97,-1217.53],[349.16,-1214.24]]],"use":null,"useSrc":null,"levels":null,"height":null,"name":null,"tags":{},"fronts":[{"edge":3,"seg":"way/869037911#0","dist":4.01}],"edgeClear":[10,10,10,10],"landmark":null,"confidence":0.83},
+  {"id":"overture/27d5965d-8f45-4c4b-94a4-14e5b402f5c9","src":"overture:microsoft","rings":[[[385.1,-1216.04],[383.55,-1222.96],[395.74,-1225.67],[397.29,-1218.76]]],"use":null,"useSrc":null,"levels":null,"height":null,"name":null,"tags":{},"fronts":[],"edgeClear":[10,10,10,10],"landmark":null,"confidence":null},
+  {"id":"overture/e721d6b0-8854-4c95-828d-42f69cca2580","src":"overture:google_open_buildings","rings":[[[307.26,-1239.79],[312.99,-1240.12],[313.81,-1226],[308.07,-1225.67]]],"use":null,"useSrc":null,"levels":null,"height":null,"name":null,"tags":{},"fronts":[{"edge":2,"seg":"way/869037911#0","dist":7.35}],"edgeClear":[10,10,10,10],"landmark":null,"confidence":0.87}
+ ],
+ "surfaces": [
+  {"kind":"earth","mat":"earth","matSrc":"modelled","rings":[[[200,-1400],[250,-1400],[250,-1350],[200,-1350]]],"src":"modelled","seg":null,"angle":0},
+  {"kind":"earth","mat":"earth","matSrc":"modelled","rings":[[[200,-1350],[250,-1350],[250,-1300],[200,-1300]]],"src":"modelled","seg":null,"angle":0},
+  {"kind":"earth","mat":"earth","matSrc":"modelled","rings":[[[200,-1300],[250,-1300],[250,-1250],[200,-1250]]],"src":"modelled","seg":null,"angle":0},
+  {"kind":"earth","mat":"earth","matSrc":"modelled","rings":[[[200,-1250],[250,-1250],[250,-1200],[200,-1200]]],"src":"modelled","seg":null,"angle":0},
+  {"kind":"earth","mat":"earth","matSrc":"modelled","rings":[[[250,-1400],[300,-1400],[300,-1350],[250,-1350]]],"src":"modelled","seg":null,"angle":0},
+  {"kind":"earth","mat":"earth","matSrc":"modelled","rings":[[[250,-1350],[300,-1350],[300,-1300],[250,-1300]]],"src":"modelled","seg":null,"angle":0},
+  {"kind":"earth","mat":"earth","matSrc":"modelled","rings":[[[250,-1300],[300,-1300],[300,-1250],[250,-1250]]],"src":"modelled","seg":null,"angle":0},
+  {"kind":"earth","mat":"earth","matSrc":"modelled","rings":[[[250,-1250],[300,-1250],[300,-1200],[250,-1200]]],"src":"modelled","seg":null,"angle":0},
+  {"kind":"earth","mat":"earth","matSrc":"modelled","rings":[[[300,-1400],[350,-1400],[350,-1350],[300,-1350]]],"src":"modelled","seg":null,"angle":0},
+  {"kind":"earth","mat":"earth","matSrc":"modelled","rings":[[[300,-1350],[350,-1350],[350,-1300],[300,-1300]]],"src":"modelled","seg":null,"angle":0},
+  {"kind":"earth","mat":"earth","matSrc":"modelled","rings":[[[300,-1300],[350,-1300],[350,-1250],[300,-1250]]],"src":"modelled","seg":null,"angle":0},
+  {"kind":"earth","mat":"earth","matSrc":"modelled","rings":[[[300,-1250],[350,-1250],[350,-1223.17],[346.34,-1221.81],[348.9,-1214.95],[347.04,-1214.71],[346.88,-1215.31],[346.57,-1215.84],[344,-1219.05],[343.48,-1219.51],[342.85,-1219.8],[338.33,-1221.08],[337.68,-1221.17],[303.78,-1220.53],[303.86,-1216.03],[337.45,-1216.66],[340.92,-1215.68],[342.66,-1213.51],[343.22,-1209.11],[343.22,-1209.05],[343.23,-1209.01],[343.96,-1200],[300,-1200]],[[307.26,-1239.79],[308.07,-1225.67],[313.81,-1226],[312.99,-1240.12]]],"src":"modelled","seg":null,"angle":0},
+  {"kind":"earth","mat":"earth","matSrc":"modelled","rings":[[[347.13,-1213.98],[349.16,-1214.24],[349.18,-1214.25],[350,-1214.55],[350,-1200],[348.47,-1200],[347.7,-1209.47],[347.69,-1209.57]]],"src":"modelled","seg":null,"angle":0},
+  {"kind":"earth","mat":"earth","matSrc":"modelled","rings":[[[350,-1400],[400,-1400],[400,-1350],[350,-1350]]],"src":"modelled","seg":null,"angle":0},
+  {"kind":"earth","mat":"earth","matSrc":"modelled","rings":[[[350,-1350],[400,-1350],[400,-1300],[350,-1300]]],"src":"modelled","seg":null,"angle":0},
+  {"kind":"earth","mat":"earth","matSrc":"modelled","rings":[[[350,-1300],[400,-1300],[400,-1250],[350,-1250]]],"src":"modelled","seg":null,"angle":0},
+  {"kind":"earth","mat":"earth","matSrc":"modelled","rings":[[[350,-1250],[400,-1250],[400,-1200],[350,-1200],[350,-1214.55],[357.97,-1217.53],[355.15,-1225.09],[350,-1223.17]],[[383.55,-1222.96],[385.1,-1216.04],[397.29,-1218.76],[395.74,-1225.67]]],"src":"modelled","seg":null,"angle":0},
+  {"kind":"roadway","mat":"concrete_road","matSrc":"modelled","rings":[[[303.78,-1220.53],[337.68,-1221.17],[338.33,-1221.08],[342.85,-1219.8],[343.48,-1219.51],[344,-1219.05],[346.57,-1215.84],[346.88,-1215.31],[347.04,-1214.71],[348.9,-1214.95],[349.16,-1214.24],[347.13,-1213.98],[347.69,-1209.57],[347.7,-1209.47],[348.47,-1200],[343.96,-1200],[343.23,-1209.01],[343.22,-1209.05],[343.22,-1209.11],[342.66,-1213.51],[340.92,-1215.68],[337.45,-1216.66],[303.86,-1216.03]]],"src":"modelled","seg":"way/869037911#0","angle":1.215}
+ ],
+ "barriers": [],
+ "points": []
+}

@@ -1,0 +1,128 @@
+@font-face {
+  font-family: 'Noto Sans Oriya';
+  src: url('vendor/fonts/NotoSansOriya-Bold.ttf');
+  font-weight: 700;
+  unicode-range: U+0B00-0B7F, U+0964-0965, U+200C-200D;
+}
+
+:root {
+  color-scheme: dark;
+  --panel: rgba(24, 21, 18, 0.9);
+  --shade: rgba(20, 17, 14, 0.62);
+  --text: #f6f0e6;
+  --quiet: #cfc5b4;
+  --accent: #f0b04a;
+  font: 16px/1.45 system-ui, 'Segoe UI', sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: #1b1815; color: var(--text); }
+:lang(or) { font-family: 'Noto Sans Oriya', 'Nirmala UI', sans-serif; font-weight: 700; }
+
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
+
+#hud { position: fixed; inset: 0; pointer-events: none; text-shadow: 0 1px 2px #000; }
+#hud > div { position: absolute; }
+#place, #way { padding: 0.5rem 0.75rem; background: var(--shade); border-radius: 0.4rem; }
+/* The small map is at most 11rem wide (src/app/minimap.js); the way in the middle and the street on the left leave it that room. */
+#place { top: 1rem; left: 1rem; max-width: max(9rem, calc(27vw - 1.5rem)); display: grid; }
+#place:not(:has(:not(:empty))) { display: none; }
+#zone { color: var(--accent); }
+#street-near { color: var(--quiet); }
+#way { top: 1rem; left: 50%; transform: translateX(-50%); max-width: 46vw; text-align: center; }
+#way-arrow { display: inline-block; width: 1.4em; font-size: 1.5rem; line-height: 1; vertical-align: middle; color: var(--accent); }
+#way-text { display: block; }
+#what { top: 8.5rem; left: 1rem; width: min(25rem, 42vw); padding: 0.6rem 0.9rem; background: var(--panel); border-radius: 0.4rem; font-size: 0.92rem; }
+#what dl { margin: 0.2rem 0 0; }
+#what dt { margin-top: 0.35rem; color: var(--accent); font-size: 0.85rem; }
+#what dd { margin: 0; }
+#aim { top: 50%; left: 50%; width: 0.7rem; height: 0.7rem; margin: -0.35rem; border: 2px solid var(--accent); border-radius: 50%; }
+#messages { bottom: 9rem; left: 50%; transform: translateX(-50%); text-align: center; }
+#messages p { margin: 0.25rem; padding: 0.3rem 0.8rem; background: var(--shade); border-radius: 0.4rem; }
+#prompt { bottom: 5rem; left: 50%; transform: translateX(-50%); padding: 0.4rem 0.9rem; background: var(--shade); border-radius: 0.4rem; text-align: center; }
+#prompt small { display: block; color: var(--quiet); }
+/* A refusal with a line on what waits farther off: room for it across, and the messages above make way. */
+#prompt:has(> #prompt-rides:not([hidden])) { width: max-content; max-width: 85vw; }
+#messages:has(~ #prompt:not([hidden]) > #prompt-rides:not([hidden])) { bottom: 10.5rem; }
+#rides { bottom: 5rem; left: 50%; transform: translateX(-50%); max-width: min(40rem, 70vw); padding: 0.3rem 0.8rem; background: var(--shade); border-radius: 0.4rem; text-align: center; color: var(--quiet); }
+#minimap { position: absolute; top: 1rem; right: 1rem; border-radius: 0.4rem; box-shadow: 0 0 0 2px var(--shade); }
+#minimap:not([hidden]) ~ #perf { right: 13rem; }
+#help { position: absolute; left: 1rem; bottom: 4rem; width: min(22rem, 45vw); max-height: 55vh; overflow: hidden; margin: 0; padding: 0.6rem 0.9rem; display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.8rem; background: var(--panel); border-radius: 0.4rem; font-size: 0.88rem; }
+#help dt { color: var(--accent); }
+#help dd { margin: 0; }
+#hint { left: 1rem; bottom: 1.5rem; font-size: 0.82rem; color: var(--quiet); }
+#speed { right: 1rem; bottom: 2.5rem; font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+#perf { position: absolute; top: 1rem; right: 1rem; margin: 0; padding: 0.5rem 0.75rem; background: var(--shade); border-radius: 0.4rem; font: 13px/1.4 ui-monospace, Consolas, monospace; }
+kbd { padding: 0.05em 0.45em; border: 1px solid var(--quiet); border-radius: 0.25em; background: #35302a; font: inherit; }
+
+#credit { position: fixed; right: 0; bottom: 0; padding: 0.1rem 0.5rem; background: var(--shade); color: var(--text); font-size: 0.72rem; }
+
+#screens { position: fixed; inset: 0; display: grid; place-items: center; overflow: auto; padding: 1rem; background: rgba(15, 13, 11, 0.55); }
+#screens:not(:has(> section:not([hidden]))) { display: none; }
+section { width: min(40rem, 100%); max-height: 100%; overflow: auto; padding: 1.5rem 2rem; background: var(--panel); border-radius: 0.6rem; }
+section.wide { width: 100%; height: 100%; display: grid; grid-template-columns: 1fr 19rem; gap: 1.25rem; padding: 1rem; }
+h1, h2, h3 { margin: 0 0 0.5rem; line-height: 1.2; }
+h3 { margin-top: 1.25rem; font-size: 1rem; color: var(--accent); }
+p { margin: 0.5rem 0; }
+progress { width: 100%; height: 0.6rem; accent-color: var(--accent); }
+
+.buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0; }
+.column { flex-direction: column; }
+button, select { padding: 0.55rem 1.1rem; border: 1px solid #6b6052; border-radius: 0.35rem; background: #3a332b; color: var(--text); font: inherit; cursor: pointer; }
+button:hover:enabled { background: #4c4338; }
+button:disabled { opacity: 0.45; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#view:focus-visible { outline: none; }
+
+fieldset { margin: 1rem 0; border: 1px solid #574d41; border-radius: 0.35rem; }
+fieldset label { display: block; }
+#settings label { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 0.7rem 0; }
+#settings label:has([type='checkbox']) { justify-content: flex-start; }
+.shared-game-audio-row { display: flex; align-items: center; gap: 1rem; }
+#settings .shared-game-audio-row label { flex: 1; margin: 0.35rem 0; }
+.shared-game-audio output { width: 3rem; text-align: right; }
+.shared-game-audio [type='checkbox'] + label { display: inline-block !important; margin-left: 0.5rem; }
+input[type='range'] { width: 12rem; accent-color: var(--accent); }
+#keys { width: 100%; border-spacing: 0 0.15rem; font-size: 0.92rem; }
+#keys td:first-child { width: 9rem; white-space: nowrap; color: var(--quiet); }
+
+#map-canvas { width: 100%; height: 100%; min-height: 0; border-radius: 0.4rem; cursor: crosshair; touch-action: none; }
+#map-side { display: flex; flex-direction: column; min-height: 0; }
+#map-places { flex: 1; overflow: auto; display: grid; align-content: start; gap: 0.3rem; }
+#map-places button { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.4rem 0.7rem; text-align: left; }
+#map-places small { color: var(--quiet); white-space: nowrap; }
+#about-text li { margin: 0.25rem 0; }
+@media (max-width: 45rem) {
+  #place { max-width: max(8rem, calc(100vw - 14.5rem)); }
+  #way { top: 13rem; max-width: 90vw; }
+  #hint { display: none; }
+}
+@media (max-width: 52rem) { section.wide { grid-template-columns: 1fr; grid-template-rows: 1fr 45%; } }
+
+/* Whole city navigation, no new world data or runtime state. */
+#map-open { position:absolute; right:1rem; bottom:2.5rem; top:auto; pointer-events:auto; color:var(--text); background:var(--panel); border-color:var(--accent); font-weight:600; padding:.48rem .7rem; box-shadow:0 1px 4px #0008; }
+#map.wide { grid-template-columns:minmax(0,1fr) minmax(14rem,18rem); gap:1rem; padding:.8rem; min-height:0; overflow:hidden; }
+#map-main { display:grid; grid-template-rows:auto minmax(0,1fr) auto; min-width:0; min-height:0; gap:.5rem; }
+#map-header { display:flex; align-items:center; justify-content:space-between; gap:.7rem; flex-wrap:wrap; }
+#map-header h2 { margin:0; }
+#map-header small, #map-side small { color:var(--quiet); }
+#map-tools { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; }
+#map-tools button { padding:.43rem .65rem; min-height:2.4rem; }
+#map-close { border-color:var(--accent); }
+#map-canvas { display:block; border:1px solid #b9ac94; }
+#map-legend { display:flex; flex-wrap:wrap; gap:.25rem 1rem; font-size:.8rem; line-height:1.25; color:var(--quiet); }
+.map-you { color:#ff9292; } .map-route { color:#80bbf2; } .map-closed { color:#e6a38b; } .map-boundary { color:#e7c799; } .map-water { color:#a9cbd8; } .map-beach { color:#ecdfb6; } .map-rail {color:#bdb5a9;} .map-flyover {color:#d0a76c;} .map-wall {color:#d0a386;}
+#map-detail-info {border:1px solid var(--quiet);border-radius:4px;padding:.35rem;line-height:1.3;max-height:42%;overflow:auto;flex:0 1 auto;min-height:0;}
+#map-detail-info[hidden] {display:none;}
+#map-detail-info p {margin:.25rem 0;overflow-wrap:anywhere;}
+.map-detail-osm {color:#c9b6a4;} .map-detail-aerial {color:#a9c9e8;} .map-detail-poi {color:#81ccd9;} .map-detail-held {color:#ffd280;}
+#map-details[aria-pressed="true"] {border-color:var(--accent);}
+#map-side h3 { margin:0; font-size:1.05rem; } #map-side p { font-size:.9rem; }
+#map-side .buttons { margin:.55rem 0; }
+#map-places { min-height:0; }
+@media(max-width:52rem){#map.wide{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(6rem,28%);gap:.45rem;padding:.45rem;} #map-header{gap:.25rem;} #map-header h2{font-size:1.15rem;} #map-header small{font-size:.76rem;} #map-tools{gap:.2rem;} #map-tools button{padding:.35rem .45rem;font-size:.8rem;min-height:2.1rem;} #map-legend{font-size:.7rem;gap:.2rem .55rem;} #map-side p{margin:.25rem 0;} #map-side small{font-size:.75rem;} #map-places{grid-template-columns:repeat(2,minmax(0,1fr));} #map-places button{font-size:.8rem;gap:.2rem;padding:.3rem;} #map-side .buttons{margin:.2rem 0;} }
+@media(max-width:45rem){#map-open{top:auto!important;bottom:2.5rem;right:.65rem;padding:.4rem .6rem;font-size:.88rem;} }
+
+/* Public release credit links; external style respects self-only CSP. */
+.release-credits a { color: inherit; text-decoration: underline; }

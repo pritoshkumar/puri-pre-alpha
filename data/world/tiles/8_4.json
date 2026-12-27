@@ -1,0 +1,38 @@
+{
+ "key": "8_4",
+ "buildings": [],
+ "surfaces": [
+  {"kind":"beach","mat":"sand_dry","matSrc":"modelled","rings":[[[1600,817.42],[1602.68,817.28],[1650,800.59],[1650,850],[1600,850]]],"src":"osm","seg":null,"angle":0},
+  {"kind":"beach","mat":"sand_dry","matSrc":"modelled","rings":[[[1600,850],[1650,850],[1650,852.85],[1600.08,867.9],[1600,867.93]]],"src":"osm","seg":null,"angle":0},
+  {"kind":"beach","mat":"sand_dry","matSrc":"modelled","rings":[[[1650,800.59],[1651.68,800],[1700,800],[1700,837.79],[1659.47,850],[1650,850]]],"src":"osm","seg":null,"angle":0},
+  {"kind":"beach","mat":"sand_dry","matSrc":"modelled","rings":[[[1650,850],[1659.47,850],[1650,852.85]]],"src":"osm","seg":null,"angle":0},
+  {"kind":"beach","mat":"sand_dry","matSrc":"modelled","rings":[[[1700,800],[1750,800],[1750,822.72],[1700,837.79]]],"src":"osm","seg":null,"angle":0},
+  {"kind":"beach","mat":"sand_dry","matSrc":"modelled","rings":[[[1750,800],[1800,800],[1800,807.39],[1761.4,819.28],[1761.35,819.3],[1750,822.72]]],"src":"osm","seg":null,"angle":0},
+  {"kind":"beach","mat":"sand_wet","matSrc":"modelled","rings":[[[1600,867.93],[1600.08,867.9],[1650,852.85],[1650,862.26],[1602.68,876.52],[1600,877.42]]],"src":"modelled","seg":null,"angle":0},
+  {"kind":"beach","mat":"sand_wet","matSrc":"modelled","rings":[[[1659.47,850],[1700,837.79],[1700,847.19],[1690.67,850]]],"src":"modelled","seg":null,"angle":0},
+  {"kind":"beach","mat":"sand_wet","matSrc":"modelled","rings":[[[1650,852.85],[1659.47,850],[1690.67,850],[1650,862.26]]],"src":"modelled","seg":null,"angle":0},
+  {"kind":"beach","mat":"sand_wet","matSrc":"modelled","rings":[[[1700,837.79],[1750,822.72],[1750,832.12],[1700,847.19]]],"src":"modelled","seg":null,"angle":0},
+  {"kind":"beach","mat":"sand_wet","matSrc":"modelled","rings":[[[1750,822.72],[1761.35,819.3],[1761.4,819.28],[1800,807.39],[1800,816.81],[1764,827.9],[1750,832.12]]],"src":"modelled","seg":null,"angle":0},
+  {"kind":"earth","mat":"earth","matSrc":"modelled","rings":[[[1600,800],[1650,800],[1650,800.59],[1602.68,817.28],[1600,817.42]]],"src":"modelled","seg":null,"angle":0},
+  {"kind":"earth","mat":"earth","matSrc":"modelled","rings":[[[1650,800],[1651.68,800],[1650,800.59]]],"src":"modelled","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1600,877.42],[1602.68,876.52],[1650,862.26],[1650,900],[1600,900]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1600,900],[1650,900],[1650,950],[1600,950]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1600,950],[1650,950],[1650,1000],[1600,1000]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1690.67,850],[1700,847.19],[1700,850]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1650,862.26],[1690.67,850],[1700,850],[1700,900],[1650,900]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1650,900],[1700,900],[1700,950],[1650,950]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1650,950],[1700,950],[1700,1000],[1650,1000]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1700,847.19],[1750,832.12],[1750,850],[1700,850]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1700,850],[1750,850],[1750,900],[1700,900]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1700,900],[1750,900],[1750,950],[1700,950]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1700,950],[1750,950],[1750,1000],[1700,1000]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1750,832.12],[1764,827.9],[1800,816.81],[1800,850],[1750,850]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1750,850],[1800,850],[1800,900],[1750,900]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1750,900],[1800,900],[1800,950],[1750,950]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[1750,950],[1800,950],[1800,1000],[1750,1000]]],"src":"derived","seg":null,"angle":0}
+ ],
+ "barriers": [],
+ "points": [
+  {"id":"node/6422357485","kind":"attraction","x":1716.58,"z":817.06,"src":"osm","tags":{"tourism":"attraction"},"name":{"en":"Model Beach","or":null},"building":null,"landmark":null}
+ ]
+}

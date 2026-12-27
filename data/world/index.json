@@ -1,0 +1,3160 @@
+{
+ "schema": "puri-world/1",
+ "origin": {
+  "lat": 19.805,
+  "lon": 85.818
+ },
+ "tileSize": 200,
+ "inputs": [
+  {
+   "dataset": "OpenStreetMap",
+   "file": "data/raw/osm/puri_crop_261223/crop_extract.json",
+   "sha256": "d1519d15654e74b0ff16fa3bfc49364ef25a14effa7775f226014f5f6bae04c1",
+   "osmBaseTimestamp": "2026-12-23T21:21:27Z",
+   "release": "2026-12-23",
+   "licence": "ODbL-1.0",
+   "attribution": "© OpenStreetMap contributors"
+  },
+  {
+   "dataset": "OpenStreetMap last-edit dates near the temple",
+   "file": "data/raw/osm/puri_crop_261223/crop_dates_temple.csv",
+   "sha256": "6c240616dd9ce978e9c3eff078428dc7265717d15414a7d364758ed0ee3b1cd7",
+   "osmBaseTimestamp": "2026-12-23T21:21:27Z",
+   "release": "2026-12-23",
+   "licence": "ODbL-1.0",
+   "attribution": "© OpenStreetMap contributors"
+  },
+  {
+   "dataset": "Report on the OpenStreetMap crop (dates of moved nodes)",
+   "file": "data/raw/osm/puri_crop_261223/crop_report.json",
+   "sha256": "b269e23b8fc1040a04038c6caf77933e93631fddaf65b3d91f14b0198a94ad50",
+   "osmBaseTimestamp": null,
+   "release": null,
+   "licence": null,
+   "attribution": null
+  },
+  {
+   "dataset": "Overture Maps buildings, candidates that do not conflict with OSM footprints",
+   "file": "data/raw/overture/supplemental_candidates.geojson",
+   "sha256": "2df82a71501231a4a10c35f820d1f458e0413e503a246088dffd95f110a6f921",
+   "osmBaseTimestamp": null,
+   "release": "2026-12-16.0",
+   "licence": "ODbL-1.0",
+   "attribution": "© OpenStreetMap contributors, Overture Maps Foundation; Microsoft Global ML Building Footprints (ODbL); Google Open Buildings (CC BY 4.0), through Overture"
+  },
+  {
+   "dataset": "Overture candidates that repeat OSM building relations",
+   "file": "data/raw/overture/relation_overlap_exclusions.json",
+   "sha256": "5116fb9142e22275ad88f45a17995eee5cd8c2df642f4bf3bd2e6f5b1f38c0b4",
+   "osmBaseTimestamp": null,
+   "release": null,
+   "licence": null,
+   "attribution": null
+  }
+ ],
+ "licence": "ODbL-1.0",
+ "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+ "attribution": "© OpenStreetMap contributors, Overture Maps Foundation, Google Open Buildings, Microsoft Global ML Building Footprints",
+ "changes": "This project filtered and trimmed the building outlines of these sources and merged them into one set, in which every outline keeps its source. It split the streets at their junctions and gave them widths and surfaces. Scoped correction: exact OSM swimming pool way/1364539665 in 9_3 formerly classified earth; the single verified conflict-free polygon is a water surface with unknown physical level, using existing no-entry rule. Remaining four conflicts are unresolved. Scoped correction: exact OSM swimming pool way/1364539648 in 10_1 formerly classified earth; this second verified non-overlapping polygon is a water surface with unknown physical level, using existing no-entry rule. Remaining three conflicts are unresolved. Scoped correction: exact OSM swimming pool way/1364539652 in 8_3 formerly classified earth; this third verified polygon is a water surface with only exact modeled conflicts suppressed with unknown physical level, using existing no-entry rule. Remaining two mapped-building conflicts are unresolved.",
+ "credits": [
+  {
+   "source": "osm",
+   "text": "© OpenStreetMap contributors",
+   "licence": "ODbL-1.0",
+   "url": "https://www.openstreetmap.org/copyright",
+   "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
+  },
+  {
+   "source": "overture",
+   "text": "Overture Maps Foundation",
+   "licence": "ODbL-1.0",
+   "url": "https://docs.overturemaps.org/attribution/#buildings",
+   "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
+  },
+  {
+   "source": "overture:google_open_buildings",
+   "text": "Google Open Buildings",
+   "licence": "CC-BY-4.0",
+   "url": "https://sites.research.google/open-buildings/",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+   "source": "overture:microsoft",
+   "text": "Microsoft Global ML Building Footprints",
+   "licence": "ODbL-1.0",
+   "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+   "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
+  }
+ ],
+ "coverage": {
+  "ring": [
+   [
+    -1500.02,
+    1935
+   ],
+   [
+    -1479.98,
+    1600.02
+   ],
+   [
+    -1499.96,
+    1200.05
+   ],
+   [
+    -1419.99,
+    929.95
+   ],
+   [
+    -1259.97,
+    719.96
+   ],
+   [
+    -1209.98,
+    470
+   ],
+   [
+    -1069.98,
+    179.97
+   ],
+   [
+    -959.95,
+    59.97
+   ],
+   [
+    -999.97,
+    -150.03
+   ],
+   [
+    -999.95,
+    -469.96
+   ],
+   [
+    -899.98,
+    -819.99
+   ],
+   [
+    -740,
+    -780.02
+   ],
+   [
+    -560,
+    -800.05
+   ],
+   [
+    -470,
+    -849.98
+   ],
+   [
+    -260.04,
+    -1029.97
+   ],
+   [
+    0,
+    -1040.04
+   ],
+   [
+    130.02,
+    -1059.97
+   ],
+   [
+    420.02,
+    -1119.98
+   ],
+   [
+    699.96,
+    -1189.95
+   ],
+   [
+    879.95,
+    -1149.99
+   ],
+   [
+    960,
+    -1110.03
+   ],
+   [
+    1240.02,
+    -1399.98
+   ],
+   [
+    1370.03,
+    -1570.03
+   ],
+   [
+    1460.01,
+    -1679.96
+   ],
+   [
+    1579.97,
+    -1690.05
+   ],
+   [
+    1799.96,
+    -1845.05
+   ],
+   [
+    1889.95,
+    -1809.97
+   ],
+   [
+    1984.97,
+    -1880.05
+   ],
+   [
+    2300,
+    -1870.02
+   ],
+   [
+    2540.01,
+    -1900.05
+   ],
+   [
+    2690.04,
+    -1850.03
+   ],
+   [
+    2784.97,
+    -1754.96
+   ],
+   [
+    2885.04,
+    -1615.04
+   ],
+   [
+    2944.99,
+    -1470.03
+   ],
+   [
+    2965.03,
+    -1290.04
+   ],
+   [
+    2975.01,
+    -1120
+   ],
+   [
+    2950,
+    -930.03
+   ],
+   [
+    2800,
+    -759.97
+   ],
+   [
+    2640.04,
+    -615.04
+   ],
+   [
+    2439.95,
+    -400.02
+   ],
+   [
+    2269.95,
+    -40
+   ],
+   [
+    2230.05,
+    59.97
+   ],
+   [
+    2290.01,
+    340.04
+   ],
+   [
+    2359.95,
+    740
+   ],
+   [
+    1500.05,
+    1000.02
+   ],
+   [
+    500.02,
+    1290
+   ],
+   [
+    0,
+    1440.01
+   ],
+   [
+    -1073.01,
+    1790.02
+   ]
+  ],
+  "areaKm2": 9.7086
+ },
+ "files": {
+  "LICENCE.txt": "cf70ec53c8eb053bb729a6392151de4b8e0092f9b164060d674a43fb9295cda4",
+  "areas.json": "2f3fd6295f0e9f1286a268267ef62662429a990d6ab2c8324884818ec68462a1",
+  "coast.json": "b74d59da9dcd2159dd865469cbb74da5033614bbc20e388ab27c2c94ea6439f9",
+  "coverage.json": "bde55609b79d85406233dc909f3c7f404695eef99eca7d4b91064c339f91006d",
+  "exclusions.json": "1d80789f315550faa5c13879878e31b1f4423fec3c5f0827e5b2c8a23c761d60",
+  "graph.json": "a77a68b6c787914adca82e333ec8d74344f235d665c53b68836407c3a926f725",
+  "landmarks.json": "a4834d7646502205a462623fddc23c4fa0491c3b37aefa8f5805ecc815ceee33",
+  "report.json": "c043358af533400fa5b1dcbc3d3d07d3f02b7163a37c5b441dad8bccae3c1723",
+  "roads.json": "13e03649658c1779427a1d770b90c44064743953707a392f9631455db1b4996f",
+  "walls.json": "bb625eeeb8685e45c079a562c9016c58f3db97ab79d81158ae7ca8638c432888",
+  "zones.json": "6953ae4069c237ae0cd97fac5737120f932b5f4ba757272e70409b1aa87e50cf",
+  "tiles/9_3.json": "1593a6e3dd718d1088ba5287e22917b5cf24ce0f065065b12117a5a13c9a0209",
+  "tiles/10_1.json": "c4123a9ecb250a1173428473441873c30b3ba98bb2ca4da951158e19d146c981",
+  "tiles/8_3.json": "51ace662e9dd3822a78771e6f20355c6104a2a79c210df58babd2310e241877c"
+ },
+ "tiles": [
+  {
+   "key": "-9_4",
+   "buildings": 26,
+   "surfaces": 48,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "18ede7ade87580b06e0ef488c71ac09779c57f34453913104f44bcde23e3c2b6"
+  },
+  {
+   "key": "-9_5",
+   "buildings": 11,
+   "surfaces": 62,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "b050279e8ec42b6f387aa2522cf111321e8fa3036e44d5669e3978af3fe17fbf"
+  },
+  {
+   "key": "-9_6",
+   "buildings": 19,
+   "surfaces": 47,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "a3bcbae531c93419b81c6813492dc4c5b535c9cffaeea27f6b37e87acb59af9d"
+  },
+  {
+   "key": "-9_7",
+   "buildings": 49,
+   "surfaces": 74,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "9c8b71e279e72af1f10dcce5fede9ce0d03aa315c3daa84bbbc30e3eb09ee23a"
+  },
+  {
+   "key": "-9_8",
+   "buildings": 50,
+   "surfaces": 64,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "29694fab5b5c15fcb992a17f01372232911dcb2eff42809e6566120f1c271803"
+  },
+  {
+   "key": "-9_9",
+   "buildings": 15,
+   "surfaces": 55,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "03e0e1f4908cfdee5beeca793591f2ac6d449e3e2ef67e29dda5f70b940498d3"
+  },
+  {
+   "key": "-9_10",
+   "buildings": 0,
+   "surfaces": 16,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "5c992b23cfbd2069a47050db5e38a44f84743074c976671f0b33eb5aa7f3ca8d"
+  },
+  {
+   "key": "-8_2",
+   "buildings": 51,
+   "surfaces": 94,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "182b3159e395914e97975af02ad6099908d1cfd1b779efdb772c158b2b1c997e"
+  },
+  {
+   "key": "-8_3",
+   "buildings": 35,
+   "surfaces": 46,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "160f1391d25c28f7e00faa0de5c13af375061718d34dd64aa8870dfbad0b8e67"
+  },
+  {
+   "key": "-8_4",
+   "buildings": 40,
+   "surfaces": 82,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "aa967b225c88f11d1c45c5bea683712c4f5d378a17ecd54988f597cc295e1df9"
+  },
+  {
+   "key": "-8_5",
+   "buildings": 18,
+   "surfaces": 47,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "bd1338a30e0d17938467b91f1ef010a9c5e69c95147f13f1bf52404f02ebc940"
+  },
+  {
+   "key": "-8_6",
+   "buildings": 10,
+   "surfaces": 31,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "8c3d6919efe52f7437d0e16f9b17fba1cbff608edac7994c8e9d0bb32322885c"
+  },
+  {
+   "key": "-8_7",
+   "buildings": 11,
+   "surfaces": 26,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "cfab9d069fc87340ec1c8669d1a1e0dba9313f0b3d30f4e37c8fce03293fa622"
+  },
+  {
+   "key": "-8_8",
+   "buildings": 14,
+   "surfaces": 28,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "a99c04f4a02955455a63590e72b20821572debb3efbd3fbcc2355dbd903ac0d3"
+  },
+  {
+   "key": "-8_9",
+   "buildings": 4,
+   "surfaces": 37,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "5d9406e71fb1616901003263961a84c7b4ba1beaf9d6d66f99ad919940892144"
+  },
+  {
+   "key": "-8_10",
+   "buildings": 0,
+   "surfaces": 16,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "08861e762390bb039c2487149ef2046baad16560ad6c85196750a7dc4bf63dd0"
+  },
+  {
+   "key": "-7_0",
+   "buildings": 70,
+   "surfaces": 71,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "cf31355b5457b3baeee3e5a52a6f0a294e606afe0b94c5f766b5e461ef1b03fc"
+  },
+  {
+   "key": "-7_1",
+   "buildings": 36,
+   "surfaces": 66,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "c7d9adde075c7a4c223ff856e3e6dbebc2ce35cbc3711d2378ac63be011f9d4b"
+  },
+  {
+   "key": "-7_2",
+   "buildings": 33,
+   "surfaces": 72,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "2b05575cd387154b783a0e31dc5fe53bc2908359692aeae55cae750a58f1e671"
+  },
+  {
+   "key": "-7_3",
+   "buildings": 30,
+   "surfaces": 52,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "3c6ea84a702927d97ab03be74b7ac1a3f1c484bf6eaf8e37a6134b90c519b350"
+  },
+  {
+   "key": "-7_4",
+   "buildings": 56,
+   "surfaces": 67,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "79bcda5722fe85d3b9d067cee8685c6e0bfaf5ba8c493a780ddf72cd57b23c60"
+  },
+  {
+   "key": "-7_5",
+   "buildings": 170,
+   "surfaces": 67,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "e7fc4cace5e45272eb5a26b15b8fbf72b83ac8c952f26b33c0f3eb249d19a1fc"
+  },
+  {
+   "key": "-7_6",
+   "buildings": 140,
+   "surfaces": 80,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "b07eaa7ec5aa865ad36baf2becc6c01981034515956a9b8e224a46a21e719900"
+  },
+  {
+   "key": "-7_7",
+   "buildings": 84,
+   "surfaces": 91,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "423486835a6311b019669f25bb2b1d94b83c65ec7471d5d03eedd16066eb660d"
+  },
+  {
+   "key": "-7_8",
+   "buildings": 31,
+   "surfaces": 80,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "4a3e3a5dc6f331eaea67cf4a5ad56c293cd606d68f62a05dbee5b75bfabaf03b"
+  },
+  {
+   "key": "-7_9",
+   "buildings": 0,
+   "surfaces": 23,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "44a0726feb90e00b195ce4c7e060c17bf9a8e9c710348888dbf28f67a3952eb8"
+  },
+  {
+   "key": "-7_10",
+   "buildings": 0,
+   "surfaces": 16,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "921004462ee5ec7b53bafec37d7c13dfa72c1f95129a5d452ebd59ee711aaf1e"
+  },
+  {
+   "key": "-6_-5",
+   "buildings": 30,
+   "surfaces": 114,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "ab3d48375d082abfcd310f2d241c6938c8854478cfc8dcaaf9415a8e071e6eac"
+  },
+  {
+   "key": "-6_-4",
+   "buildings": 70,
+   "surfaces": 51,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "6d0d5e4a2141293359ad755aa03ef6a030f9b914b5d7455d30550e5f45d38891"
+  },
+  {
+   "key": "-6_-3",
+   "buildings": 49,
+   "surfaces": 63,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "4892bf3de33f3b66d9a9881b7ebc448026a86b12927551bc1bb2acbaa7c9602d"
+  },
+  {
+   "key": "-6_-2",
+   "buildings": 69,
+   "surfaces": 75,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "94d3d0fb0ce5f33dc7ccff8e04f01080454d8ad3d77586d9fdbb9e3f2702f8ca"
+  },
+  {
+   "key": "-6_-1",
+   "buildings": 24,
+   "surfaces": 27,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "9c63399f35f76c2f4e9dba359e6d076d6c5048fda21d37c7282600ecfbcffc7d"
+  },
+  {
+   "key": "-6_0",
+   "buildings": 72,
+   "surfaces": 43,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "a2554fab967f42c2f7665a1125872438dd6714a2e3c987f233f375bf40452efb"
+  },
+  {
+   "key": "-6_1",
+   "buildings": 79,
+   "surfaces": 80,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "7fbd2d71ca0c42f2180897715357b40ccaeaa02f586f893fb2cf7d1066f84b82"
+  },
+  {
+   "key": "-6_2",
+   "buildings": 81,
+   "surfaces": 92,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "83c1ddcc35ce9ca1c99ca193ded1453a6ea90053e0e66fdebe3dde41a09974ff"
+  },
+  {
+   "key": "-6_3",
+   "buildings": 63,
+   "surfaces": 63,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "b05920c784507f2faab3d1e615128c94d572b483355cb28e8c29733d68fa31ad"
+  },
+  {
+   "key": "-6_4",
+   "buildings": 56,
+   "surfaces": 41,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "fc6299f5f1541b747fc4365192ba37ae8f6a7f4ece18453859afd451a112a834"
+  },
+  {
+   "key": "-6_5",
+   "buildings": 31,
+   "surfaces": 41,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "ad2848caf6f8bfaa25968b7dbb95bf0aa4d58140357d520b28272f9c4f71dc64"
+  },
+  {
+   "key": "-6_6",
+   "buildings": 130,
+   "surfaces": 79,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "ff9bf331444c000ea47999807520dca61e472dd4f0dd836d8c7550f3b75d138a"
+  },
+  {
+   "key": "-6_7",
+   "buildings": 92,
+   "surfaces": 88,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "0c334fc49d79c732efc061981cd1cbd04b184e04ae2641e61c7e05353f2b9d44"
+  },
+  {
+   "key": "-6_8",
+   "buildings": 8,
+   "surfaces": 44,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "b140a8eef9390806a31aadd432f36a43b81582e45a2332a66de75a3067709ad1"
+  },
+  {
+   "key": "-6_9",
+   "buildings": 0,
+   "surfaces": 16,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "4164e2d7304880385db15ae6587fb16ccf9439fe8835541c9636ad9b578ff123"
+  },
+  {
+   "key": "-6_10",
+   "buildings": 0,
+   "surfaces": 16,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "3d808a3459f931fb6d7c6d732d773a1fb3b766a0629d074951d52870394de92c"
+  },
+  {
+   "key": "-5_-5",
+   "buildings": 26,
+   "surfaces": 33,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "f0dc08fee643afe8827910b91e7d8c21ca9518e5f074cfc1737119cc32ef5083"
+  },
+  {
+   "key": "-5_-4",
+   "buildings": 28,
+   "surfaces": 52,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "e6172e37f1b7b9327aa0b3f426f32473b0c7fa94f400f83b13cefc86dfc6e6c4"
+  },
+  {
+   "key": "-5_-3",
+   "buildings": 62,
+   "surfaces": 71,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "8678a54b58d5868d7d227896bff08cc446ee8231513c72b27e5a1b3413f96d99"
+  },
+  {
+   "key": "-5_-2",
+   "buildings": 26,
+   "surfaces": 45,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "f67d4805f35aa64ff475db7ae3541991d60ada194bca588e07bcbde679c58e0e"
+  },
+  {
+   "key": "-5_-1",
+   "buildings": 5,
+   "surfaces": 20,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "64ba29d711271f3ae55848ef8ba6b9546a1440ab2b3057f038251c4ecdb0e86e"
+  },
+  {
+   "key": "-5_0",
+   "buildings": 52,
+   "surfaces": 62,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "3d5e6ab7b681833bf79575372d043b08e9ddffc0678a7cdd7cc5e1abdf044b61"
+  },
+  {
+   "key": "-5_1",
+   "buildings": 68,
+   "surfaces": 71,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "c86b2c5e93ea1b8c32b9cc0a8c541a171314f390ab070862dd145a929d4b65b1"
+  },
+  {
+   "key": "-5_2",
+   "buildings": 35,
+   "surfaces": 56,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "1ff3f00f0ad577d0daf045284534f04f013243af9b3ab2425c9e4944c08b691a"
+  },
+  {
+   "key": "-5_3",
+   "buildings": 24,
+   "surfaces": 40,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "cfbddf10d1d240f973b534227152276b46f95039f5656775de682d588485d41d"
+  },
+  {
+   "key": "-5_4",
+   "buildings": 31,
+   "surfaces": 25,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "e69b806c80235158d8683f088e1da4227c643537fa124fa866740c56e3ef046d"
+  },
+  {
+   "key": "-5_5",
+   "buildings": 29,
+   "surfaces": 35,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "1abdc56a522e91faff91f99fd60b5d882cada5ab458e2cc947668d6b7303b31a"
+  },
+  {
+   "key": "-5_6",
+   "buildings": 142,
+   "surfaces": 85,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "1c73461eae3cc6b3b0090bcbf4a550291a98a5e82ef7ff8195a9a949f81a43c5"
+  },
+  {
+   "key": "-5_7",
+   "buildings": 54,
+   "surfaces": 78,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "f8b3b5769f8a01197b3352aaab5cd98f3a38ac1c21be146175654c26a3d4c87e"
+  },
+  {
+   "key": "-5_8",
+   "buildings": 4,
+   "surfaces": 42,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "2582bca89a8b87737f57094c592440b7b06d31f7d67566aa8c4c33e9cc504f3d"
+  },
+  {
+   "key": "-5_9",
+   "buildings": 0,
+   "surfaces": 16,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "e59aa60eb64307f71f7ab2ed429528f5fcb533dd18ce4157b3818c726fcdfeb2"
+  },
+  {
+   "key": "-4_-6",
+   "buildings": 32,
+   "surfaces": 39,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "30bdd6246460239fc6b4cc8ed81f9a70ee44203cb605c89712352257ef3576cd"
+  },
+  {
+   "key": "-4_-5",
+   "buildings": 10,
+   "surfaces": 22,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "4deebb963ba8f1a9dc3bbae26d7dd01aed15e4cd706f1122a01b372ed319a3b0"
+  },
+  {
+   "key": "-4_-4",
+   "buildings": 74,
+   "surfaces": 50,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "effd40e7300e19a3e96fe36deb22083ce27eb07357e7a915cd987926687b42d4"
+  },
+  {
+   "key": "-4_-3",
+   "buildings": 54,
+   "surfaces": 63,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "f041415caa7c50d88daf82bb1d4cfb04eb484d727c65b3b58753cc3f6655fcda"
+  },
+  {
+   "key": "-4_-2",
+   "buildings": 64,
+   "surfaces": 61,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "d21c1c123ac3a7a9f9c592a228eee7b3f09c2d26018ffc5aaad7252b2a1a0b2b"
+  },
+  {
+   "key": "-4_-1",
+   "buildings": 25,
+   "surfaces": 60,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "e0d8cc475d2cee3e829e2a820965b72c52f4066b23842379e1e0e72437759d8b"
+  },
+  {
+   "key": "-4_0",
+   "buildings": 40,
+   "surfaces": 39,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "e21d6882cd5264705c3ed142c464395baf6a4b1b4fba88e8c7e1243cdfbfa46c"
+  },
+  {
+   "key": "-4_1",
+   "buildings": 30,
+   "surfaces": 45,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "d25c52f1fa7faeb5f96544fd5cb947f3382a9f2a487fa43c47058b61624a098b"
+  },
+  {
+   "key": "-4_2",
+   "buildings": 23,
+   "surfaces": 39,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "45b8c2e7d00a340a00522e7e1c97e713e8b4bdacf4612483a94923f610e062a1"
+  },
+  {
+   "key": "-4_3",
+   "buildings": 25,
+   "surfaces": 51,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "054b08e0c2caf4f2887acd173127b5f854431161236e3ae5e0b012531e8ca767"
+  },
+  {
+   "key": "-4_4",
+   "buildings": 16,
+   "surfaces": 25,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "eeeaff61b6ed6e500138f68cfaaa781ca51e82537c4c4270283e20a5e78a73f4"
+  },
+  {
+   "key": "-4_5",
+   "buildings": 150,
+   "surfaces": 73,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "3f1c7345d898725231ca42c8c2a903becd80f65d7603f30b7a419854db5cb073"
+  },
+  {
+   "key": "-4_6",
+   "buildings": 89,
+   "surfaces": 87,
+   "barriers": 0,
+   "points": 3,
+   "sha256": "1d7fcdb9157a41342d8dad3e3239b39a09120cf868f87b03b48e15155b90d522"
+  },
+  {
+   "key": "-4_7",
+   "buildings": 28,
+   "surfaces": 74,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "e8ddc52458d4257ca8503195a7b1f549a31d75d19da97053937fff7b09646ea7"
+  },
+  {
+   "key": "-4_8",
+   "buildings": 0,
+   "surfaces": 22,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "08bf016c7c05426e30bf13bfe32f2ba64a5aa29d4b823456a970be8d1d83559b"
+  },
+  {
+   "key": "-4_9",
+   "buildings": 0,
+   "surfaces": 16,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "4dca31d07831e6166702d9c60e9d99605924edcfb13a90e3223f1d254ede4459"
+  },
+  {
+   "key": "-3_-6",
+   "buildings": 83,
+   "surfaces": 70,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "d95a0cdc915ae637c74b5516911c8aa6081d8efce89df0ed8bddcd12e19e042b"
+  },
+  {
+   "key": "-3_-5",
+   "buildings": 39,
+   "surfaces": 40,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "abf74b043fce7c1028897382022a0a3559ec1713e9afa79605067529654650fc"
+  },
+  {
+   "key": "-3_-4",
+   "buildings": 93,
+   "surfaces": 70,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "66c926e6be9eb3bc55a374946f8284ffcdc61396ffeaec8c953840809c67cdbc"
+  },
+  {
+   "key": "-3_-3",
+   "buildings": 123,
+   "surfaces": 76,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "73135a0506333a3bf95c6cb1608c31656313092a0a17dc814923414a81497296"
+  },
+  {
+   "key": "-3_-2",
+   "buildings": 103,
+   "surfaces": 67,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "d415061e125e7d50a99703c3fb77a542fa771ba39d4fb47f1dc955f996c518b0"
+  },
+  {
+   "key": "-3_-1",
+   "buildings": 96,
+   "surfaces": 64,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "63c50499dfd6520e91d2f9d432092d16e27769f38f8e818f8e09f224380fd39b"
+  },
+  {
+   "key": "-3_0",
+   "buildings": 66,
+   "surfaces": 43,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "31e955ba61c23f3248767b481bd50176a6d6722e5d59c312888e198869af549b"
+  },
+  {
+   "key": "-3_1",
+   "buildings": 50,
+   "surfaces": 32,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "74b39127b03ecab653ecd0cf12cba5b1605155a537b401824d208b6c49d35806"
+  },
+  {
+   "key": "-3_2",
+   "buildings": 42,
+   "surfaces": 51,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "5fd7f2a845878a4de54353bdfe5f8017297188dfbe2aa533a3d0884aebee2944"
+  },
+  {
+   "key": "-3_3",
+   "buildings": 57,
+   "surfaces": 43,
+   "barriers": 0,
+   "points": 2,
+   "sha256": "83213543f4b3a65af6edfef9cc1ba81dc9b2a55113185f2331297d1ed2e5fe3e"
+  },
+  {
+   "key": "-3_4",
+   "buildings": 53,
+   "surfaces": 49,
+   "barriers": 0,
+   "points": 4,
+   "sha256": "f285ac10712ce7ab9c3b2b6d7ac53afd2a1bd48cb0f4d4b8fdc937c75da676c7"
+  },
+  {
+   "key": "-3_5",
+   "buildings": 96,
+   "surfaces": 91,
+   "barriers": 0,
+   "points": 3,
+   "sha256": "cb3010134f15b8a31e0f9d880c8b576363ce053e5177b3ea038e743b0210203b"
+  },
+  {
+   "key": "-3_6",
+   "buildings": 101,
+   "surfaces": 66,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "9069924a996c411b3723eb3a9938eabcc470da4abf951fe71c915e840ec8317c"
+  },
+  {
+   "key": "-3_7",
+   "buildings": 19,
+   "surfaces": 45,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "4ed7832c9538375f03015c3cd02ef26dd098179248f4cdd426756c9ff3afa4f5"
+  },
+  {
+   "key": "-3_8",
+   "buildings": 0,
+   "surfaces": 16,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "9916f767fc47219a31177e661b2fb3dcbd6edd318c72d7b2fb0ac54230f616f4"
+  },
+  {
+   "key": "-3_9",
+   "buildings": 0,
+   "surfaces": 16,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "3e6d13f0eff9be8fa968f0511aca8a22ef940663d4500e5a8cd7caf0c004ade8"
+  },
+  {
+   "key": "-2_-6",
+   "buildings": 68,
+   "surfaces": 65,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "2256252c5438590996da10dbd682e607d54deb9cdc88c8551e8a7c261636f8b2"
+  },
+  {
+   "key": "-2_-5",
+   "buildings": 99,
+   "surfaces": 65,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "94b81b412ef50167e58c1e641ec1ac3d194b334c3e17e66a93766bf3223c5384"
+  },
+  {
+   "key": "-2_-4",
+   "buildings": 52,
+   "surfaces": 39,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "5c949033632c31a2382dd5d0ec9f594ffac1dd9d93f02dd2bd9053a1e059cd39"
+  },
+  {
+   "key": "-2_-3",
+   "buildings": 92,
+   "surfaces": 66,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "f0646f9d4a88d69f5d4fcc80746d2088baa7939cebf59d21b01ace18544553d8"
+  },
+  {
+   "key": "-2_-2",
+   "buildings": 162,
+   "surfaces": 78,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "8059604de870f7e24aca642efedc0a0af5f67c83011f5288452d5325b4fb0e6c"
+  },
+  {
+   "key": "-2_-1",
+   "buildings": 176,
+   "surfaces": 73,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "e3cd09a5bf95646dfd41bddf6e7955128311735560c6e9e6e673148c986dbba9"
+  },
+  {
+   "key": "-2_0",
+   "buildings": 176,
+   "surfaces": 74,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "f5a9895ef8d6934987e923e526fe9bb555ffa45a3a9e9ae2ea830a6a37d36392"
+  },
+  {
+   "key": "-2_1",
+   "buildings": 129,
+   "surfaces": 78,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "bd4526cbc0eb1b2f9b269734d7dd1306579135997820bddcdfe9f979c361ad9c"
+  },
+  {
+   "key": "-2_2",
+   "buildings": 155,
+   "surfaces": 71,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "b7ac0d29cfb901a9b975e23bdd9efd4c74807f3e952067b2de875ae2c003908c"
+  },
+  {
+   "key": "-2_3",
+   "buildings": 133,
+   "surfaces": 66,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "8f5d18f57799312d2d1b4ecb21a7c4bf5b7d6f5a99cc4648196a64d7080b77e3"
+  },
+  {
+   "key": "-2_4",
+   "buildings": 45,
+   "surfaces": 38,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "10b26505c3c993a977699b1e063d9a5e745e236ec1d1e01534093a64a997976a"
+  },
+  {
+   "key": "-2_5",
+   "buildings": 94,
+   "surfaces": 74,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "f985c106bc6401ae225c5beeb650d5b0d8260f60715eca60cfa20df1311eb849"
+  },
+  {
+   "key": "-2_6",
+   "buildings": 90,
+   "surfaces": 48,
+   "barriers": 0,
+   "points": 8,
+   "sha256": "79db6c822c6b091484a75bad1199de759a8767cbaf6581a0437a240eb5297a8d"
+  },
+  {
+   "key": "-2_7",
+   "buildings": 6,
+   "surfaces": 34,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "bad333c3622d1228ce9f4e9122256740dbe8090a68e05e88775c781946744d3e"
+  },
+  {
+   "key": "-2_8",
+   "buildings": 0,
+   "surfaces": 16,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "900dfcae43ca3b67315e6942233edae7476a626ed66a8351b14643c336c13232"
+  },
+  {
+   "key": "-1_-7",
+   "buildings": 24,
+   "surfaces": 27,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "800e2b1ef9ce6010130a8d507d7dd919b44e7fc863c905826e3033edc7abfbca"
+  },
+  {
+   "key": "-1_-6",
+   "buildings": 26,
+   "surfaces": 37,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "251e0c4fd0368f3fe3d4c211d32066b1d39256bd62422a4666ee9ff917a13783"
+  },
+  {
+   "key": "-1_-5",
+   "buildings": 22,
+   "surfaces": 37,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "bf1cd2a5801389903c6d9d51f98390a5febd4a95e876e5767edae8eddaeb0e38"
+  },
+  {
+   "key": "-1_-4",
+   "buildings": 56,
+   "surfaces": 66,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "bd834313acf0436fd0533b7f73f5d685d082c000a1b61b4a2159e1a85c091416"
+  },
+  {
+   "key": "-1_-3",
+   "buildings": 81,
+   "surfaces": 68,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "ac16eb4911bef3da82915d7f878d2451245a2b22c1f9e8af92a4325d5bf2b3dd"
+  },
+  {
+   "key": "-1_-2",
+   "buildings": 159,
+   "surfaces": 68,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "a4e8c2b828f364e55f6f1de201ff7349be55b54c6231f6a26bc535e451ada657"
+  },
+  {
+   "key": "-1_-1",
+   "buildings": 77,
+   "surfaces": 46,
+   "barriers": 1,
+   "points": 2,
+   "sha256": "e61c613f4e8b1c1d11106dcb2be75eb7177a68ed0cc144f5354767ad21456f3d"
+  },
+  {
+   "key": "-1_0",
+   "buildings": 20,
+   "surfaces": 61,
+   "barriers": 0,
+   "points": 4,
+   "sha256": "a55cfa482842f2d62aacc74c492e19427b32beb871f40c440fe5ff7e33cbbf0e"
+  },
+  {
+   "key": "-1_1",
+   "buildings": 171,
+   "surfaces": 77,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "a5b7565deeabc09fea03cb0ebba609234d44d1e5ccdb17928579206e185e1fff"
+  },
+  {
+   "key": "-1_2",
+   "buildings": 170,
+   "surfaces": 79,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "0624f7e7a179cff7c535db4578d232525ecea7687dda6dfcbfdabe1146ff8177"
+  },
+  {
+   "key": "-1_3",
+   "buildings": 117,
+   "surfaces": 73,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "d4ceb092bf894b9d6b15fe4d39da977970872a710834f67632bf6fcd7ded8eec"
+  },
+  {
+   "key": "-1_4",
+   "buildings": 33,
+   "surfaces": 29,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "4d3059e7242ef8c5466834b38253fe76ccee421401212cf18216c488300a3db8"
+  },
+  {
+   "key": "-1_5",
+   "buildings": 69,
+   "surfaces": 50,
+   "barriers": 0,
+   "points": 2,
+   "sha256": "349d9d4c9761b7910ac0bd984f8539041e502f8394dcc063d1d543fdddb37aaf"
+  },
+  {
+   "key": "-1_6",
+   "buildings": 78,
+   "surfaces": 42,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "823ef1f3078d87d981e2d04078382a42607a42cb7cad3363112567cefa8bee4c"
+  },
+  {
+   "key": "-1_7",
+   "buildings": 0,
+   "surfaces": 23,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "b255fe51e543845a4ad0732baafc178f80fbee2de8de9ace723ba39f91ba827b"
+  },
+  {
+   "key": "-1_8",
+   "buildings": 0,
+   "surfaces": 16,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "8eabca729ffbefe1b6e5bfa3a41a4460a4442a84042fd9cbb6b6bbadc0598c35"
+  },
+  {
+   "key": "0_-7",
+   "buildings": 4,
+   "surfaces": 35,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "7be93274efe32a585c38864d24addc58e7712e5dc799c6b58fb4aa0de65efe70"
+  },
+  {
+   "key": "0_-6",
+   "buildings": 14,
+   "surfaces": 54,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "fc0c433fac2118525e78abb871b391978ae70e01b35d2800c7aecb58ed054d15"
+  },
+  {
+   "key": "0_-5",
+   "buildings": 25,
+   "surfaces": 38,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "8c9e85726d385ab6d869ee6d0308d595b0df37040d4f5df4681e84b9d6bb05ce"
+  },
+  {
+   "key": "0_-4",
+   "buildings": 73,
+   "surfaces": 77,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "234eec64dc857c5f9ab2986386727ba84f93df8f33bae9baf44bd4f403aabe99"
+  },
+  {
+   "key": "0_-3",
+   "buildings": 89,
+   "surfaces": 42,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "89cc035a542163cf0a465b8b0aad28b0e2c544c739eda9b1040738a4bf56cd3f"
+  },
+  {
+   "key": "0_-2",
+   "buildings": 145,
+   "surfaces": 68,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "09c05cc5aa9c32bd2bf2a2b450415745b7c33e24f21b9439d0cd223408eb50ee"
+  },
+  {
+   "key": "0_-1",
+   "buildings": 32,
+   "surfaces": 66,
+   "barriers": 0,
+   "points": 3,
+   "sha256": "d576b60ee7396581474f67d9aa1b96918ad28d54583f871ac2ce958d389fe452"
+  },
+  {
+   "key": "0_0",
+   "buildings": 6,
+   "surfaces": 30,
+   "barriers": 0,
+   "points": 4,
+   "sha256": "f54d2d20dbe8aeadd39018a5152aa0eb48767d7abbcd546490641b341fab4687"
+  },
+  {
+   "key": "0_1",
+   "buildings": 123,
+   "surfaces": 52,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "dc89954f963d8081fe79fdce93cd8dbfba096201453d8aaa0789904549e1aceb"
+  },
+  {
+   "key": "0_2",
+   "buildings": 138,
+   "surfaces": 75,
+   "barriers": 0,
+   "points": 3,
+   "sha256": "7b4cde68f48e69c49f9bca6cc0191e33712da51adab7323d229d1c0dccc4d42f"
+  },
+  {
+   "key": "0_3",
+   "buildings": 57,
+   "surfaces": 36,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "1a3ab759cd71420773b24f0a6df7e2de869658d3cf3c0c477c9b07c2bb8dfca4"
+  },
+  {
+   "key": "0_4",
+   "buildings": 37,
+   "surfaces": 37,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "c12881362b1d9daa6cb42070c5c738c69b3d0a4dedcacaedb7abc96a71bc5a95"
+  },
+  {
+   "key": "0_5",
+   "buildings": 59,
+   "surfaces": 69,
+   "barriers": 0,
+   "points": 2,
+   "sha256": "5846ddea649dbbfb54b9069808b26198da6c1331a9c50fa556073862f236950b"
+  },
+  {
+   "key": "0_6",
+   "buildings": 35,
+   "surfaces": 65,
+   "barriers": 0,
+   "points": 7,
+   "sha256": "12fd9f449a2ffa281fd46239a78a7b975981bbeb3b7d630ea56133459e2fc911"
+  },
+  {
+   "key": "0_7",
+   "buildings": 0,
+   "surfaces": 16,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "af5ba8f788c54729b4b223700eecd7fe1002fd2e068e633829802bcf56df312c"
+  },
+  {
+   "key": "0_8",
+   "buildings": 0,
+   "surfaces": 16,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "6f20500ae325ae24d30369bcc5b3d3139e8a5fdea540152151d3362ba88d1e01"
+  },
+  {
+   "key": "1_-7",
+   "buildings": 3,
+   "surfaces": 18,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "e131112f0515e014cf785855fa53d22fdc74abcfd067c61ec0088bab33858e21"
+  },
+  {
+   "key": "1_-6",
+   "buildings": 30,
+   "surfaces": 37,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "4f7e4f5bd11d4c0e8c0ba82003f0eb3e8661bc88a67c44d788702300ce3ab174"
+  },
+  {
+   "key": "1_-5",
+   "buildings": 54,
+   "surfaces": 50,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "32df42844d13e25057659fe3c8c1bda3c12d4f6e6719100a2b29a61bed592313"
+  },
+  {
+   "key": "1_-4",
+   "buildings": 51,
+   "surfaces": 47,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "ba8707e721fbd2a9c516f204b9a5f8313168ab52dae552bae205d0debc60f759"
+  },
+  {
+   "key": "1_-3",
+   "buildings": 56,
+   "surfaces": 51,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "244161fe38408c1a273dbf184589b70b575d232a32b3935a021f46917e01535f"
+  },
+  {
+   "key": "1_-2",
+   "buildings": 87,
+   "surfaces": 51,
+   "barriers": 0,
+   "points": 3,
+   "sha256": "e4e338b5a2f13e7da7e565cf25ef11400fc98deb80c844079d3bc37862c1c619"
+  },
+  {
+   "key": "1_-1",
+   "buildings": 38,
+   "surfaces": 84,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "cc57b0314c2669d29f818ab79599ad3d1d3052df49e6a8ef4cc9f24c612a4592"
+  },
+  {
+   "key": "1_0",
+   "buildings": 166,
+   "surfaces": 63,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "de392959b363a7952dd9d9d4652b2a9e551362cae80aa5a4a9a68c2453d32b57"
+  },
+  {
+   "key": "1_1",
+   "buildings": 141,
+   "surfaces": 64,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "6984afeb2ddc10fb583c58c28dbd10df5e602043c8c65c177c334c60e16338d5"
+  },
+  {
+   "key": "1_2",
+   "buildings": 114,
+   "surfaces": 55,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "61bdb6bbe73279e2b5d3423195453c9571a0043268fbec8cc72364a008fb206f"
+  },
+  {
+   "key": "1_3",
+   "buildings": 96,
+   "surfaces": 51,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "97ea3504a01a0ddc850d503a3ecd76ef7242147475b0758a780d52a0dfa15ff3"
+  },
+  {
+   "key": "1_4",
+   "buildings": 51,
+   "surfaces": 37,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "11efc7bd169ca2aa1608fcbfa512fe823dfc86d42ceefc9b8debe4cba8d53896"
+  },
+  {
+   "key": "1_5",
+   "buildings": 76,
+   "surfaces": 73,
+   "barriers": 0,
+   "points": 2,
+   "sha256": "e0b84a1bec706c12c49723774709000df78a4da9b3b08d85392122bff2a1ac89"
+  },
+  {
+   "key": "1_6",
+   "buildings": 13,
+   "surfaces": 53,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "47946878ba9d17453d23031e8f0414f2c2f5d0e4cfeef186e401e567d6be49b1"
+  },
+  {
+   "key": "1_7",
+   "buildings": 0,
+   "surfaces": 16,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "9cd3c96fabded216cc226f886b9a308659023a8fa44bbd7c90dcdc29fa5eb9eb"
+  },
+  {
+   "key": "2_-7",
+   "buildings": 45,
+   "surfaces": 36,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "eeef7ca23fbb1d077ece99d091e72c4d9c127bd420ce762a3f117aad8c5f00cb"
+  },
+  {
+   "key": "2_-6",
+   "buildings": 65,
+   "surfaces": 67,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "9720ff4a90a6573eb5a070ca2b8e0d8cb04dc60f168109704a1148ad142cf6af"
+  },
+  {
+   "key": "2_-5",
+   "buildings": 44,
+   "surfaces": 43,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "b937f4c7d8ba4833b78bd53a48eab159e3efadba6f573171efe18a5c75f1690f"
+  },
+  {
+   "key": "2_-4",
+   "buildings": 11,
+   "surfaces": 31,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "9ce3dbe46955f70db885f0bbbb781185e461b8e8d0a345b2980eeee1f9e7f8b8"
+  },
+  {
+   "key": "2_-3",
+   "buildings": 32,
+   "surfaces": 38,
+   "barriers": 0,
+   "points": 3,
+   "sha256": "ddc9aec831dc2a143163ed695cb363a3003b8d3d5b2ea02c95eda1ef85a45420"
+  },
+  {
+   "key": "2_-2",
+   "buildings": 81,
+   "surfaces": 54,
+   "barriers": 0,
+   "points": 4,
+   "sha256": "9d2e58ee8e1b7330f35a89cd6225fffaf405af311c09e03515754163321d3693"
+  },
+  {
+   "key": "2_-1",
+   "buildings": 119,
+   "surfaces": 55,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "6356c83fbfec8dc125696dc177bdb4a7c6f0b81781aef4d2c1809b4a0f103876"
+  },
+  {
+   "key": "2_0",
+   "buildings": 131,
+   "surfaces": 60,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "60953447b6b81e97e1b37243b5aea28d9d0ee14bd705539bfbc447d642a6ebbc"
+  },
+  {
+   "key": "2_1",
+   "buildings": 134,
+   "surfaces": 79,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "cd509001a52e287d8ec9a58425bb340bb2f2893b72b6f5695192e12865f7455a"
+  },
+  {
+   "key": "2_2",
+   "buildings": 105,
+   "surfaces": 52,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "637411934ae0a0b489a6ce257efe6a13d43048f0bfe23abeeb8e4541eb2fa150"
+  },
+  {
+   "key": "2_3",
+   "buildings": 128,
+   "surfaces": 65,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "64df0128998435bd86b90de0935c48ac03cd61e51f9a1afcc4804faaa5975844"
+  },
+  {
+   "key": "2_4",
+   "buildings": 81,
+   "surfaces": 64,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "4bd31635012aace157aa16a42fd64d0304156aed989aa85573acc9a8aa002c10"
+  },
+  {
+   "key": "2_5",
+   "buildings": 93,
+   "surfaces": 58,
+   "barriers": 0,
+   "points": 2,
+   "sha256": "aed0112dc2ef56c07f6243334e79e3c20324f4ebf983b1dfab4834b8099492dd"
+  },
+  {
+   "key": "2_6",
+   "buildings": 0,
+   "surfaces": 26,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "bf405bc5e34441aa494a436cf33ce6072dd2f71fee6d92288b5338d0d8cdea6c"
+  },
+  {
+   "key": "2_7",
+   "buildings": 0,
+   "surfaces": 16,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "d336dfd666f5d91b8c8061d1d436ac35e7d091ebedc4dd9d469cae7f1fe867f8"
+  },
+  {
+   "key": "3_-7",
+   "buildings": 92,
+   "surfaces": 72,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "607eaab57eb9ffae285173d14ee1b48487c75bace1748ee7353c7a70af64c454"
+  },
+  {
+   "key": "3_-6",
+   "buildings": 19,
+   "surfaces": 61,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "569103255bb50b3c602c4528641443c0ed1fa1beaf8d0b02d6b84930213e0cdf"
+  },
+  {
+   "key": "3_-5",
+   "buildings": 23,
+   "surfaces": 41,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "405d945c5d68cf35fdd69b168a742b34e4d4881e0c267066c8f016743d517c76"
+  },
+  {
+   "key": "3_-4",
+   "buildings": 52,
+   "surfaces": 56,
+   "barriers": 0,
+   "points": 2,
+   "sha256": "531d1e213f41e4e06ebc99247f835436aea6b9b53a454b54afe939234f25bf8d"
+  },
+  {
+   "key": "3_-3",
+   "buildings": 55,
+   "surfaces": 68,
+   "barriers": 0,
+   "points": 3,
+   "sha256": "9ae4ce06f3a5f2441ce0dfb750222d201d5e49476bf86cce61faeb8a7b0f2ec7"
+  },
+  {
+   "key": "3_-2",
+   "buildings": 134,
+   "surfaces": 39,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "b74930dedfe804ba85f635fbc8421762b7579bb047406fc7628eb23c4207ffb6"
+  },
+  {
+   "key": "3_-1",
+   "buildings": 119,
+   "surfaces": 73,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "a5548d55a77c70f3ae051eae180b32e691cc61d6efe4cce3b44dab6ff984d222"
+  },
+  {
+   "key": "3_0",
+   "buildings": 85,
+   "surfaces": 42,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "6a1a1187dcb1075229bf3336dff94a9e6d48015956d77666cfb25fa723bafeec"
+  },
+  {
+   "key": "3_1",
+   "buildings": 92,
+   "surfaces": 35,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "0e9b63bd8e44789ec70f3220a883ae9fce69e223ae9a552ca10c915dd5a454aa"
+  },
+  {
+   "key": "3_2",
+   "buildings": 74,
+   "surfaces": 53,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "6df9697d4b818caa09e0c32c0e6fee3b3513e2f7425a56413fc651b615342fd9"
+  },
+  {
+   "key": "3_3",
+   "buildings": 71,
+   "surfaces": 62,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "c2ad3b568f78ae0d92e583da43890397d716bf7926a0968de42e8694d2b2bb17"
+  },
+  {
+   "key": "3_4",
+   "buildings": 78,
+   "surfaces": 58,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "16f9ff85e7c398fbd1468989b2133c471b5559870c164195e07f78c326262cf0"
+  },
+  {
+   "key": "3_5",
+   "buildings": 25,
+   "surfaces": 46,
+   "barriers": 0,
+   "points": 4,
+   "sha256": "aa7599a4f08a36386b5a8d07967b35e4d9d8341ee1ab3225c51c42f59efe5793"
+  },
+  {
+   "key": "3_6",
+   "buildings": 0,
+   "surfaces": 16,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "d52eee1876475e14457f167516e2aa317a215107a4e3aa8127db4234ed6fd562"
+  },
+  {
+   "key": "3_7",
+   "buildings": 0,
+   "surfaces": 16,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "99e0d94c0b239deb1664526eb221b4b106c362b445839dc256c9339996975d94"
+  },
+  {
+   "key": "4_-8",
+   "buildings": 19,
+   "surfaces": 35,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "5df486952385110010fb6039016dbeaec9b20587650f82fcf01b5101cc9d0724"
+  },
+  {
+   "key": "4_-7",
+   "buildings": 21,
+   "surfaces": 45,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "e55a6f3fa083b22b70085f34f691cf190822260e645b735bf7d969c57ba80ec1"
+  },
+  {
+   "key": "4_-6",
+   "buildings": 28,
+   "surfaces": 47,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "9056a79eae3d15b2840ac6eb6520b85f47b22e34f84665af76623ebea7ac4358"
+  },
+  {
+   "key": "4_-5",
+   "buildings": 61,
+   "surfaces": 56,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "8327c2bdee6b1e899479586c129e2909b6201dc7a29945e440f43f5b0da500e1"
+  },
+  {
+   "key": "4_-4",
+   "buildings": 58,
+   "surfaces": 59,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "a6b754d07e0c173ffca7bb526d9e0f8a0acfc1286c4395033a469552814568f6"
+  },
+  {
+   "key": "4_-3",
+   "buildings": 117,
+   "surfaces": 56,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "7d9af8ad722a0ec31afda3e7ccb10a64c8ab903bb5de99b92eef45164e9835b2"
+  },
+  {
+   "key": "4_-2",
+   "buildings": 148,
+   "surfaces": 59,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "3c049de96158978a18df8a9ab89122768bb1ebfdbe5807856e36b3eda8727d4b"
+  },
+  {
+   "key": "4_-1",
+   "buildings": 123,
+   "surfaces": 53,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "4984b4c1e82cc2ea1b2c7243f482585975bfbd2d435835228f05d720e805d3cc"
+  },
+  {
+   "key": "4_0",
+   "buildings": 62,
+   "surfaces": 36,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "bdeeaf52b8c03f7c413db4c9c3570ccd5843fc36da2ac08928d3914f394f948b"
+  },
+  {
+   "key": "4_1",
+   "buildings": 40,
+   "surfaces": 60,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "4f10630d92a11e89d44765f7f047f8e39e5889f3d6bab5d139fa8ef673f70aa3"
+  },
+  {
+   "key": "4_2",
+   "buildings": 58,
+   "surfaces": 88,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "6173f1fbad1cba7fc770332067faaae391c09b4795b11b8177a1f5f4f356b6bc"
+  },
+  {
+   "key": "4_3",
+   "buildings": 63,
+   "surfaces": 67,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "d571a7a9b778a7364852fe67971404af7daf2309f4dc8c9cac253f9f92478653"
+  },
+  {
+   "key": "4_4",
+   "buildings": 39,
+   "surfaces": 60,
+   "barriers": 0,
+   "points": 4,
+   "sha256": "6054b21b63d7bb0853f792cd0e782acf62e2b27e74b41b76864b3ec626e8a5e4"
+  },
+  {
+   "key": "4_5",
+   "buildings": 3,
+   "surfaces": 35,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "b0dc2fe96207e19bec03964d791d8bec08f1b169586142126d09d79912ad2e11"
+  },
+  {
+   "key": "4_6",
+   "buildings": 0,
+   "surfaces": 16,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "c7c2f8a29287c8ede7678c5349ea44eb74b563105ffd393de31fa88b92f2db93"
+  },
+  {
+   "key": "5_-9",
+   "buildings": 36,
+   "surfaces": 42,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "716f064ef7d90d1a311b14fa7e88e5a7f72b48e555b76e4de52e644cf9df68aa"
+  },
+  {
+   "key": "5_-8",
+   "buildings": 4,
+   "surfaces": 21,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "295443cc5aebf89e607674dbd7c61fec7688ef7eca787582581ce341f9ab62f1"
+  },
+  {
+   "key": "5_-7",
+   "buildings": 45,
+   "surfaces": 37,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "a4f640ee17db63fefa5ce6131bd830480a708e6936d194247ac3f174011b872d"
+  },
+  {
+   "key": "5_-6",
+   "buildings": 88,
+   "surfaces": 42,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "042cb46138cd7dee19f3d9890f9f8e4ac9629802fd00ae68ee11d67a2f3c3c74"
+  },
+  {
+   "key": "5_-5",
+   "buildings": 76,
+   "surfaces": 74,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "af601093f0dca737664023f5c2b47ccfb85bb24d6b8f41b79c5a50f51bfd8ab9"
+  },
+  {
+   "key": "5_-4",
+   "buildings": 135,
+   "surfaces": 60,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "a0c13dc787a9cc417ae93bb0a97c57a49d15d6948200fd9a97b9101399c52842"
+  },
+  {
+   "key": "5_-3",
+   "buildings": 137,
+   "surfaces": 72,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "02dac787439a7622e99ab49fe61eec4d01e7ce1938d7c25acba9a2ced116fb6a"
+  },
+  {
+   "key": "5_-2",
+   "buildings": 110,
+   "surfaces": 63,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "6a3e2d578410a565ce23454c2891bdb76341704f2f6fcd7e6047a4d248a1f44d"
+  },
+  {
+   "key": "5_-1",
+   "buildings": 96,
+   "surfaces": 76,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "7241dc940566b096b214e5771bc7022b89a5e45ef76a4ef52efaf3e21a7bdeb9"
+  },
+  {
+   "key": "5_0",
+   "buildings": 52,
+   "surfaces": 43,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "c50c5dd16c58b21df85216539c90fa7019ceb3ae14727cbfd840573a95cb1f1a"
+  },
+  {
+   "key": "5_1",
+   "buildings": 67,
+   "surfaces": 70,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "37336b5c713e0bf2f658d67db32aefd682a5622053284ce84c2be933e4014a1a"
+  },
+  {
+   "key": "5_2",
+   "buildings": 73,
+   "surfaces": 69,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "eec2e7d7aa498abfa0f1b34b1a043720eb0800892d1df6e97168cd99394fac0d"
+  },
+  {
+   "key": "5_3",
+   "buildings": 20,
+   "surfaces": 38,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "8a4ceaafd2847bc462dcca4022d128142261f4eee4c04a345be2642944d813e4"
+  },
+  {
+   "key": "5_4",
+   "buildings": 14,
+   "surfaces": 36,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "885686cccec8725c2cd20e4d5853a1a898c202d5771b75b8b1da90c76e7f3258"
+  },
+  {
+   "key": "5_5",
+   "buildings": 0,
+   "surfaces": 27,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "11f623c23cb436cc9b767e58fd678dc966f61749d63e860f17d420044786c0cd"
+  },
+  {
+   "key": "5_6",
+   "buildings": 0,
+   "surfaces": 16,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "1b060baeb47afe17eb0eafb3a8dba3fd1d4e7278e935be31e26c6781a85677bd"
+  },
+  {
+   "key": "6_-10",
+   "buildings": 53,
+   "surfaces": 36,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "70c9dcc006ebcf4d959a45430e585703d4c3ff77c79e63aade30040bfa26f17e"
+  },
+  {
+   "key": "6_-9",
+   "buildings": 40,
+   "surfaces": 38,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "efd4469dd4427ecebf33a2fd20ac784d846ba510456ecba81830b3a99650ce14"
+  },
+  {
+   "key": "6_-8",
+   "buildings": 24,
+   "surfaces": 50,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "fe86a54854d45650f3d6a5dad02bd0770cf3e8a2ae26575c82d24babcdf4d35b"
+  },
+  {
+   "key": "6_-7",
+   "buildings": 53,
+   "surfaces": 41,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "f08c1b757e228385cf9300784d8c633cbd1d2efa55182b4588b12cca233603d3"
+  },
+  {
+   "key": "6_-6",
+   "buildings": 43,
+   "surfaces": 44,
+   "barriers": 0,
+   "points": 2,
+   "sha256": "0e4d7d182529205d3c1bf56f2d9ee3f7f704e4a61c0f566ea516435bd92a1c77"
+  },
+  {
+   "key": "6_-5",
+   "buildings": 69,
+   "surfaces": 71,
+   "barriers": 0,
+   "points": 3,
+   "sha256": "1d6cd259f09658ceb2df19ff789c9a734487a55c4ef152e07c9222dd6136f4e1"
+  },
+  {
+   "key": "6_-4",
+   "buildings": 127,
+   "surfaces": 65,
+   "barriers": 0,
+   "points": 4,
+   "sha256": "8a672d4eac2adc5cd44269f7e3a232994c67572160810649931c31c3795c0c95"
+  },
+  {
+   "key": "6_-3",
+   "buildings": 103,
+   "surfaces": 43,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "43e7196c82d65bcedf663c367b8a0c2d64611bc69a853ef5d48197dad0444af2"
+  },
+  {
+   "key": "6_-2",
+   "buildings": 99,
+   "surfaces": 69,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "9bd46ff0c5a043865ee514a2a440f26362eca98c8f9261333b8196a2784f3d11"
+  },
+  {
+   "key": "6_-1",
+   "buildings": 83,
+   "surfaces": 62,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "705c9dc91e811314f09f63b257fc604f6dd5267c0d227ab4671a90dcb9054153"
+  },
+  {
+   "key": "6_0",
+   "buildings": 48,
+   "surfaces": 63,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "8a62a2a02acddaf75a923da5455bca892e90b061251075849de9d5519945c62c"
+  },
+  {
+   "key": "6_1",
+   "buildings": 80,
+   "surfaces": 67,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "7d4d627b4b1c8df1a5b17a784aa7faaf3375b1bdfbd495770b56fe69ae6ff49c"
+  },
+  {
+   "key": "6_2",
+   "buildings": 82,
+   "surfaces": 52,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "65a1d85f8984528a3d4476b79b2d1d3325ffcd6b0bf1fc29284ceb34ee9a96d9"
+  },
+  {
+   "key": "6_3",
+   "buildings": 23,
+   "surfaces": 42,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "a344bc87dbef94c0ec7218cb91d838accd24cd524394a4f08302901581a622d2"
+  },
+  {
+   "key": "6_4",
+   "buildings": 7,
+   "surfaces": 39,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "14abb9021d062f4189aa077c10dbf47c7345de4753813f24e40157f27e1c365d"
+  },
+  {
+   "key": "6_5",
+   "buildings": 0,
+   "surfaces": 17,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "061436ae44abf242baf3ac6c019db5c56a9fe4bc8ac5b4255be6b8c167cab022"
+  },
+  {
+   "key": "6_6",
+   "buildings": 0,
+   "surfaces": 16,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "ecdc75c4283325dbaa9a2eab5741c6ec5edaf0060bc39a5a9dd05673782f9db0"
+  },
+  {
+   "key": "7_-10",
+   "buildings": 65,
+   "surfaces": 68,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "4a7518c81dc3c0d58621dc8a3e8a18ab93d5fc68c11d502bf2c291733a79fc93"
+  },
+  {
+   "key": "7_-9",
+   "buildings": 52,
+   "surfaces": 84,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "6d71930ffa5799f5839c939e0f3c6964042037ba025aa028ffc2d7409eb12a40"
+  },
+  {
+   "key": "7_-8",
+   "buildings": 84,
+   "surfaces": 78,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "a1829069870145484db1a73e671b35763e89c0b91fdea81f195fc51b5b9d010c"
+  },
+  {
+   "key": "7_-7",
+   "buildings": 122,
+   "surfaces": 64,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "c3110db65e863614cb04ba005f267fd9fef42dd53c43ca188c5810ed9bda5efa"
+  },
+  {
+   "key": "7_-6",
+   "buildings": 88,
+   "surfaces": 71,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "5c4a3a4daaaa045d9d764efe0b2eb33c14eb49040911e108f01b98c6dfa7220e"
+  },
+  {
+   "key": "7_-5",
+   "buildings": 95,
+   "surfaces": 66,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "0ac1079f2c676b4392f47abcf13b5d68536e8901a3984e4ea87479a022d1270c"
+  },
+  {
+   "key": "7_-4",
+   "buildings": 109,
+   "surfaces": 52,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "cfebfc8874482a87c7acaa0c9fab23464e9087113a6707ba4c620a66365cee7d"
+  },
+  {
+   "key": "7_-3",
+   "buildings": 38,
+   "surfaces": 47,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "5f7ea49bdb9b02ee4c64db7722498f87943e7f0ac57f94f4b512d9d3d89878dd"
+  },
+  {
+   "key": "7_-2",
+   "buildings": 98,
+   "surfaces": 80,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "eaf13cb2511f4fdff18a50d91ce71c06c93ce795bd84cac37ba989214590a13f"
+  },
+  {
+   "key": "7_-1",
+   "buildings": 69,
+   "surfaces": 88,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "43442b26d32f116e0db2c5a6b695a2f0fb3a0bc96402c49f1627eea4cef56a1c"
+  },
+  {
+   "key": "7_0",
+   "buildings": 56,
+   "surfaces": 92,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "404890bccf0f1c89f3de71caacbb8f06a9f4322e011b2a1733a5a5b45ca565f3"
+  },
+  {
+   "key": "7_1",
+   "buildings": 66,
+   "surfaces": 64,
+   "barriers": 0,
+   "points": 2,
+   "sha256": "e2869f782093caaf3b041621b83423e4554e4675191b0fb211fedf48a4629d25"
+  },
+  {
+   "key": "7_2",
+   "buildings": 68,
+   "surfaces": 78,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "9f1788616181674acb0fbc448264ca9f3d3c39e45543d1c997f3d5031a8cdf75"
+  },
+  {
+   "key": "7_3",
+   "buildings": 48,
+   "surfaces": 57,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "443e852419edde0ec851885f315a903105b8ce4695f8f6139cd001d13572f85a"
+  },
+  {
+   "key": "7_4",
+   "buildings": 4,
+   "surfaces": 37,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "370bd3a1adcd2991e7483b30505015efa01a2179959cadfd01dea93444ef9eba"
+  },
+  {
+   "key": "7_5",
+   "buildings": 0,
+   "surfaces": 16,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "c60cb9cca6582b00b7c5b4a4153c4003403c3b16c5f61529b2e35e1bc58c2102"
+  },
+  {
+   "key": "7_6",
+   "buildings": 0,
+   "surfaces": 16,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "e2d452ff2ca31d0d0aab312f1e09376b40c21162d348596e3a90be377ef94fab"
+  },
+  {
+   "key": "8_-11",
+   "buildings": 59,
+   "surfaces": 77,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "3f5b3cdb6123ec3f0dba73095c8f1edaf4c110a0ac185da24d26b69c2509dfbd"
+  },
+  {
+   "key": "8_-10",
+   "buildings": 87,
+   "surfaces": 67,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "7db13787972516cdfaab6066d9d2b4a84357a13d76bb287d2e61a89cc1a475a0"
+  },
+  {
+   "key": "8_-9",
+   "buildings": 79,
+   "surfaces": 63,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "43d38d771e922b1d4f8f4e4f30a0675edee9507d6446d987a135195ed24daac4"
+  },
+  {
+   "key": "8_-8",
+   "buildings": 86,
+   "surfaces": 71,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "b292c9015e0d30e54bb7cb2a01a58afaa6e450dee18a3a50dc63461e77d4b0e4"
+  },
+  {
+   "key": "8_-7",
+   "buildings": 130,
+   "surfaces": 53,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "27cf6c7749d40f6f0ca45ba1b9182bdf4827f21697f362b73f279f6c1eaee134"
+  },
+  {
+   "key": "8_-6",
+   "buildings": 97,
+   "surfaces": 88,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "dd8e868bbbd3e95638e547b3cdfb164804f130279c21660ea5bdcc84b6975864"
+  },
+  {
+   "key": "8_-5",
+   "buildings": 137,
+   "surfaces": 60,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "2b931854a085aa465748373a0d02aa46077fc9c384b54c14f13c17895ce96c1c"
+  },
+  {
+   "key": "8_-4",
+   "buildings": 81,
+   "surfaces": 50,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "4692f75bb0a53710bd1a01491d97fabd1730a13c6701761874067f23b8fcdeb9"
+  },
+  {
+   "key": "8_-3",
+   "buildings": 59,
+   "surfaces": 57,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "415f0dc04241294f6fa1f1c4e54381b4e629ab8353d39fba68c84cf55cfbb471"
+  },
+  {
+   "key": "8_-2",
+   "buildings": 74,
+   "surfaces": 72,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "6626dc055be3e682ba0f743eda91cce2ba9b3872764ea4c425030a99be75391e"
+  },
+  {
+   "key": "8_-1",
+   "buildings": 30,
+   "surfaces": 49,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "2abdf51e8ab612783e8fe947f9bf2788e9cb47b38e7dc198ee471de2553380df"
+  },
+  {
+   "key": "8_0",
+   "buildings": 33,
+   "surfaces": 33,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "a5c106aae18ed710b7143b73674705730e2d8e03b51374867a1023d455cb11ef"
+  },
+  {
+   "key": "8_1",
+   "buildings": 69,
+   "surfaces": 25,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "be211b807e3f898db6b89b54f856013be5c7e67e15b05ef0e487addafbc5e49b"
+  },
+  {
+   "key": "8_2",
+   "buildings": 56,
+   "surfaces": 56,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "342bcecfc9a4e13a5bca6dfc30ea212b6f1da4ecdb1e3f3c2d900d843132e780"
+  },
+  {
+   "key": "8_3",
+   "buildings": 43,
+   "surfaces": 41,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "51ace662e9dd3822a78771e6f20355c6104a2a79c210df58babd2310e241877c"
+  },
+  {
+   "key": "8_4",
+   "buildings": 0,
+   "surfaces": 28,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "973f3244c56ffb1e6f5371ca122e069fbbc75df13565477384206ba069b18e77"
+  },
+  {
+   "key": "8_5",
+   "buildings": 0,
+   "surfaces": 16,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "9fd4d76ae49d229d95e8f9be72d1aa2fbe023cc3394c884d0dbda832e7275ec9"
+  },
+  {
+   "key": "9_-11",
+   "buildings": 85,
+   "surfaces": 87,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "05e88900e5b098d17a2e87cebf66cc4e33a1550af6a9b7566c645f7be7bfa843"
+  },
+  {
+   "key": "9_-10",
+   "buildings": 48,
+   "surfaces": 72,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "dfaee88edd6d0c40fae696ef96e20d28f66e80e8bc3e097fdce7c69446ae2041"
+  },
+  {
+   "key": "9_-9",
+   "buildings": 118,
+   "surfaces": 70,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "388d5cf84b4ba07be656236d74a6cfa9d33273eaac58e5f883d62014dc0ed9b2"
+  },
+  {
+   "key": "9_-8",
+   "buildings": 122,
+   "surfaces": 90,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "6c22f0a71746b247d6545a860e07f0c76f830838c8bb16d91d634b619a15fc24"
+  },
+  {
+   "key": "9_-7",
+   "buildings": 49,
+   "surfaces": 39,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "183f8e2e832ce2f29ce9e7b2b171a5989a0710b98d34d54fe6a50533084c6bb7"
+  },
+  {
+   "key": "9_-6",
+   "buildings": 53,
+   "surfaces": 67,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "dd8f600ba35995359e0d3a76abb547e469f0a74c5880d144dd783e706b33dc7c"
+  },
+  {
+   "key": "9_-5",
+   "buildings": 143,
+   "surfaces": 60,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "140e04a462996e8c679113cfc56d7e83be4209f7d800c6ddb2aabb7a1460d365"
+  },
+  {
+   "key": "9_-4",
+   "buildings": 88,
+   "surfaces": 60,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "c949fe55616a3a4cb6c77ceac7a5c07d82994f77a2ad5e3e0cf50417fbdbeb8b"
+  },
+  {
+   "key": "9_-3",
+   "buildings": 100,
+   "surfaces": 56,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "2b6b87a84ed8ebbe96ee044420845ddf823bc70c051f3f83869f8e28186a59b4"
+  },
+  {
+   "key": "9_-2",
+   "buildings": 97,
+   "surfaces": 68,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "e4a47f79090d760f24d56015dbe0e031e729fcbe98072b08dc56ac8c9afc4cdc"
+  },
+  {
+   "key": "9_-1",
+   "buildings": 79,
+   "surfaces": 73,
+   "barriers": 0,
+   "points": 2,
+   "sha256": "bb84a775bef939d9c835f8670348bb24b497e17341cdf00dd85ff3b0070962e3"
+  },
+  {
+   "key": "9_0",
+   "buildings": 49,
+   "surfaces": 34,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "9f7056f782db847f1b4f4d0043b824e4b75c8d10999f8d666c13c56cdd7e2464"
+  },
+  {
+   "key": "9_1",
+   "buildings": 51,
+   "surfaces": 39,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "b6f103de56cb89434c816b70cc8271273eb6706b2d6b333c5f988962efb404a3"
+  },
+  {
+   "key": "9_2",
+   "buildings": 56,
+   "surfaces": 55,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "eaadb655fa58c226097612254ae380923f5708129cc710a859083b626460dde1"
+  },
+  {
+   "key": "9_3",
+   "buildings": 26,
+   "surfaces": 55,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "1593a6e3dd718d1088ba5287e22917b5cf24ce0f065065b12117a5a13c9a0209"
+  },
+  {
+   "key": "9_4",
+   "buildings": 0,
+   "surfaces": 19,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "926cbc71437cbb56babec6147aa0d0ae66bab6fc40e89ed5e253e972a9fa9bf8"
+  },
+  {
+   "key": "9_5",
+   "buildings": 0,
+   "surfaces": 16,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "71a349e4194d10d0e70e30249040b79ffb5bdf4553d118e13c954683cae8d96c"
+  },
+  {
+   "key": "10_-11",
+   "buildings": 24,
+   "surfaces": 42,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "f20625cbe2935461e0fa894b9d58e944f9d487f71f3ac5961be01161c72d1761"
+  },
+  {
+   "key": "10_-10",
+   "buildings": 108,
+   "surfaces": 63,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "ab104449745bb680338a0f6e6749dab8d71833fcec9f63fa91dbddade5b1a980"
+  },
+  {
+   "key": "10_-9",
+   "buildings": 149,
+   "surfaces": 80,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "263ce0ccd7b5270b21546cd92a67cc64f1df424228d4720e47831f95aac038ee"
+  },
+  {
+   "key": "10_-8",
+   "buildings": 110,
+   "surfaces": 76,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "16182df3d6ccaf13412525003457a33e15ac61e638bcc816b468e27a17b935a6"
+  },
+  {
+   "key": "10_-7",
+   "buildings": 64,
+   "surfaces": 76,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "f0ac7f9455fd5a1155d0021d889b8c09cdbffdb413f06eee923469f929a62236"
+  },
+  {
+   "key": "10_-6",
+   "buildings": 71,
+   "surfaces": 72,
+   "barriers": 0,
+   "points": 2,
+   "sha256": "06bc5dce235a542a7c1b8577275d09787f20b25fb829b312682b62affcf1228a"
+  },
+  {
+   "key": "10_-5",
+   "buildings": 147,
+   "surfaces": 69,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "3266d8d0ee14fb5264f3ec9333d7531b04c18ef370f571b7097586a9ab6c1d2a"
+  },
+  {
+   "key": "10_-4",
+   "buildings": 147,
+   "surfaces": 78,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "3b877699018653b94242ed38906c1d2f0cf24abf94901118520ac00bed7a88fa"
+  },
+  {
+   "key": "10_-3",
+   "buildings": 90,
+   "surfaces": 74,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "a86b0720b50bc21dfb56d21320d590957bd2a6347027ce1bfc24d418b4287dbe"
+  },
+  {
+   "key": "10_-2",
+   "buildings": 12,
+   "surfaces": 83,
+   "barriers": 0,
+   "points": 4,
+   "sha256": "f2f0b48ea3ebd3e485e749cc8997fe9e1639d0ca71fdb8e292dbdde75d851b46"
+  },
+  {
+   "key": "10_-1",
+   "buildings": 44,
+   "surfaces": 73,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "c4f8deff4285773652da21543ada144441311cb5d213bcfbfa41c3177b07e73e"
+  },
+  {
+   "key": "10_0",
+   "buildings": 58,
+   "surfaces": 50,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "1cb6e74f2d149a15aa9e55ceebd680142cef27e3c57d0112c0b9fb3e1fd6d68b"
+  },
+  {
+   "key": "10_1",
+   "buildings": 43,
+   "surfaces": 53,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "c4123a9ecb250a1173428473441873c30b3ba98bb2ca4da951158e19d146c981"
+  },
+  {
+   "key": "10_2",
+   "buildings": 19,
+   "surfaces": 40,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "db7649c1a70a775cb9a4e5d45429157199ccc80db900faaf29d5a0396b55afba"
+  },
+  {
+   "key": "10_3",
+   "buildings": 1,
+   "surfaces": 46,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "6e10fdb50a0890b277a3a102254da9c5db6f64810c22a62508f1a12f94604129"
+  },
+  {
+   "key": "10_4",
+   "buildings": 0,
+   "surfaces": 16,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "e702d90cff7dba74dc01411547aa8a5de351d71dc52812904327ac8919ed5017"
+  },
+  {
+   "key": "10_5",
+   "buildings": 0,
+   "surfaces": 16,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "d81967b28414b8b1f3a9491f23366ac8aebfbb1dcdebaf081b0e92673c237bb0"
+  },
+  {
+   "key": "11_-11",
+   "buildings": 72,
+   "surfaces": 82,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "6d9994d79d3f12e10441ae17f438f5d20cf2a674e931dd3c9c9f7e276cffb12d"
+  },
+  {
+   "key": "11_-10",
+   "buildings": 137,
+   "surfaces": 105,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "8769d6ad72bb35240810019185678cf854dcf1b04e64a2e0c90a323265b338f0"
+  },
+  {
+   "key": "11_-9",
+   "buildings": 137,
+   "surfaces": 83,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "780c9d566b1143a0a0b33c256cd5e4649b5acc615796fbd34d4033f27567c00b"
+  },
+  {
+   "key": "11_-8",
+   "buildings": 131,
+   "surfaces": 60,
+   "barriers": 0,
+   "points": 2,
+   "sha256": "ad28c96d0246270b14f24aa91990ca736a42453cd9e5a5e07e2f18e5e306c04b"
+  },
+  {
+   "key": "11_-7",
+   "buildings": 25,
+   "surfaces": 69,
+   "barriers": 0,
+   "points": 7,
+   "sha256": "0db2ac90a419a6faca8858e405faeeaa488580063852619429e423b0c33bc4af"
+  },
+  {
+   "key": "11_-6",
+   "buildings": 66,
+   "surfaces": 51,
+   "barriers": 0,
+   "points": 3,
+   "sha256": "8ab1867894f8e7bc8e0ae2d4f9efa15248d1e9deb06ae0767cd9d2f63f60aa57"
+  },
+  {
+   "key": "11_-5",
+   "buildings": 138,
+   "surfaces": 64,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "fefa6bcb9e9063960fb62aef0b125df4e9692e46c6445fec862d4c8e32229037"
+  },
+  {
+   "key": "11_-4",
+   "buildings": 103,
+   "surfaces": 62,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "8b2c2bb4a911f32a161a8c49fd01b384e557054183713f101ff6e3f75b0c3237"
+  },
+  {
+   "key": "11_-3",
+   "buildings": 10,
+   "surfaces": 120,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "2cbac5f401f1b6f5457b07a820bd55154c8b490f2fbd71f3390ba83b120959b5"
+  },
+  {
+   "key": "11_-2",
+   "buildings": 22,
+   "surfaces": 68,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "4f7b27cf19dcc552676a568e58010a516ef89c2fc9fa31a81589f5237cd01591"
+  },
+  {
+   "key": "11_-1",
+   "buildings": 69,
+   "surfaces": 69,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "b37676a2cf030f32c7193590721a08b87fd5f89ed37ec4e3b62e99f0b4952119"
+  },
+  {
+   "key": "11_0",
+   "buildings": 38,
+   "surfaces": 47,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "159756e174cc69fe3068e1cc5bdf4079df3ee7b7cdde6482558e9cf61e58ee60"
+  },
+  {
+   "key": "11_1",
+   "buildings": 59,
+   "surfaces": 66,
+   "barriers": 0,
+   "points": 2,
+   "sha256": "eae36546e010ab42f97746e531a75822ea4f6a47b880e277d206b651b05b67bd"
+  },
+  {
+   "key": "11_2",
+   "buildings": 14,
+   "surfaces": 32,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "8e97e76d22c6b6cf3b3ef73da5e46aa59ea8b124435ad630252bdd23db09c5cf"
+  },
+  {
+   "key": "11_3",
+   "buildings": 0,
+   "surfaces": 29,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "19d99cffc025290ee83ab475f3504e4912528e8f4eaf7e8cbae332dede8ae94c"
+  },
+  {
+   "key": "11_4",
+   "buildings": 0,
+   "surfaces": 16,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "27f7323081841d93673ac48c05be096ff4e284d76985e2c30e54332ed9a4b669"
+  },
+  {
+   "key": "12_-11",
+   "buildings": 51,
+   "surfaces": 94,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "8db88817b756994c91c9fd707f344631a8948c64748c0b600d9675ade9e1379a"
+  },
+  {
+   "key": "12_-10",
+   "buildings": 133,
+   "surfaces": 98,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "e92e4798752e59e3b78abe883cb76d1ff1b08ba8748015a6d9c0a7ad603b3abf"
+  },
+  {
+   "key": "12_-9",
+   "buildings": 84,
+   "surfaces": 75,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "fe4426b6569a7b1cc5c42737fef8cf55a5802745054cefc17fe5cb1ec4b21dc5"
+  },
+  {
+   "key": "12_-8",
+   "buildings": 129,
+   "surfaces": 97,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "276bb5656ab545195b07b28303d7eb2fc7660eb6ffe67d5c12ebf0ca874cf5ef"
+  },
+  {
+   "key": "12_-7",
+   "buildings": 70,
+   "surfaces": 78,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "e4cbb0416237ec48face757d7f81ccc17ba68e827e0a2c776ac526bc750a89b4"
+  },
+  {
+   "key": "12_-6",
+   "buildings": 94,
+   "surfaces": 68,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "01a46bfdbf0d801db1a3377dcbdf7360ba0c7f0de9edc023e7935bbe52592ae4"
+  },
+  {
+   "key": "12_-5",
+   "buildings": 66,
+   "surfaces": 66,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "a8264a405fabe9d7409fda17c3d66b76b54d6021715e0a8e4724c6e8f092dbd5"
+  },
+  {
+   "key": "12_-4",
+   "buildings": 28,
+   "surfaces": 124,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "fe1cbc3ee0d3f30e9983e574de01d56dbf8545c0dd64ce6928b654e34c537ec0"
+  },
+  {
+   "key": "12_-3",
+   "buildings": 34,
+   "surfaces": 111,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "51aa0b44b5590e1e34bd9506815ebf5aeaa80da6956ac7fd89b0a63cd83303e8"
+  },
+  {
+   "key": "12_-2",
+   "buildings": 103,
+   "surfaces": 71,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "98c73dbdb0666106ce761192f90cb0a6a4475ec74b001500de36440e45bbdcd9"
+  },
+  {
+   "key": "12_-1",
+   "buildings": 85,
+   "surfaces": 77,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "5d04de523870405e489fd4ef2949bddef67362bfc4a963468afbd89ce443d031"
+  },
+  {
+   "key": "12_0",
+   "buildings": 79,
+   "surfaces": 47,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "077258a0740defb81d25f6d00c695898e14e97c9d9f812f56609373ad930f432"
+  },
+  {
+   "key": "12_1",
+   "buildings": 63,
+   "surfaces": 67,
+   "barriers": 0,
+   "points": 1,
+   "sha256": "e4b5f183f842e576055465c6fd6a7b822ee0e74a06348efae8d833af760f46a9"
+  },
+  {
+   "key": "12_2",
+   "buildings": 6,
+   "surfaces": 30,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "bfce8d2d4096ae3970a7cdc1338bf93fff982212bc68b0d68b1a45e1cc1a73ba"
+  },
+  {
+   "key": "12_3",
+   "buildings": 0,
+   "surfaces": 21,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "44db4a1ba88df11e59ab39b66e3628d67c14724c045c7ec2c2a945c099ebe636"
+  },
+  {
+   "key": "12_4",
+   "buildings": 0,
+   "surfaces": 16,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "ce7a4af15f5211555d1c20bc3995fec4adec790ff4b5bd51bdb2019a59702b90"
+  },
+  {
+   "key": "13_-11",
+   "buildings": 79,
+   "surfaces": 86,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "e740dca673b2725ce4bce4004d6a037f5734d3c8074f06d41d5e9a59b09e1c9d"
+  },
+  {
+   "key": "13_-10",
+   "buildings": 71,
+   "surfaces": 109,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "79ddee23459509d6d20bb51f500427ff502488d93b08c0caa8d3eb99bd60fbea"
+  },
+  {
+   "key": "13_-9",
+   "buildings": 86,
+   "surfaces": 105,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "0a02639c0e928110f1fecae726b883c7695c1b1b66aa43e6acc8a282ff385fc6"
+  },
+  {
+   "key": "13_-8",
+   "buildings": 85,
+   "surfaces": 98,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "56d7882cdc66b3651850518414776896f9b9879f98ee23ca75a632b91263ec58"
+  },
+  {
+   "key": "13_-7",
+   "buildings": 100,
+   "surfaces": 77,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "8508f7a1ebc824eecc038157722de5795ae81edde12e9f93c77bb84b530fb88b"
+  },
+  {
+   "key": "13_-6",
+   "buildings": 76,
+   "surfaces": 79,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "a99b44e9ba4bd4b1b18eebb1e99a9220e247e020d7cf7a7c8a054d1d1101ef8d"
+  },
+  {
+   "key": "13_-5",
+   "buildings": 68,
+   "surfaces": 96,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "97d77539844915c4cd505db1c77290f43675acdd7fa85e06e21c53556de46bb7"
+  },
+  {
+   "key": "13_-4",
+   "buildings": 36,
+   "surfaces": 78,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "2608ce459df97fd84bd7ed9bfaefed9d5a3e2c9c65d902c7c7140a9f77dbbdcd"
+  },
+  {
+   "key": "13_-3",
+   "buildings": 78,
+   "surfaces": 94,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "d4751f83cc7d8acf094a940aec42397f4d96eb16091b58fd573a597e01df111c"
+  },
+  {
+   "key": "13_-2",
+   "buildings": 94,
+   "surfaces": 89,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "f7a809f0479dd1a0b4f261f2887684b406256cbcdd7e82c5ed90f06d76f2261d"
+  },
+  {
+   "key": "14_-11",
+   "buildings": 69,
+   "surfaces": 38,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "5134581c6b2e5b95062397960be2c2e080cae63c0df52eaf20006e7ccf13a94f"
+  },
+  {
+   "key": "14_-10",
+   "buildings": 81,
+   "surfaces": 105,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "3490a04fa061df5a54ed14552f6dcc59e429f32e786c1bbf0d7c162a229d8bb5"
+  },
+  {
+   "key": "14_-9",
+   "buildings": 92,
+   "surfaces": 79,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "4d463c66aaec4f5da0bc038f61ed6ad5c49e3de33c8c570a2fc7be7fc0634944"
+  },
+  {
+   "key": "14_-8",
+   "buildings": 74,
+   "surfaces": 69,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "7104cc1a796b2fe6fbc005bf3b073d6bc171b365964ff1e7caa65c5ef72fd21c"
+  },
+  {
+   "key": "14_-7",
+   "buildings": 80,
+   "surfaces": 66,
+   "barriers": 0,
+   "points": 2,
+   "sha256": "f54bcb58f0c8067e75b255335533ed467f7d3f449be4b9f213cf3bf00eda5d15"
+  },
+  {
+   "key": "14_-6",
+   "buildings": 39,
+   "surfaces": 80,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "3ae11c444a46927b9e6d5ebe452e4fe1c064690ec95822bcc122e7c42543d83b"
+  },
+  {
+   "key": "14_-5",
+   "buildings": 64,
+   "surfaces": 77,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "6bf8eb19509bc8d360d2f9956245e95a4d348f5116ba051f6f544a0432667231"
+  },
+  {
+   "key": "14_-4",
+   "buildings": 36,
+   "surfaces": 41,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "d0095b67ebc49d79f8eea5c96ead55776b45ac9bedb28270bc348be2a4d0cbf8"
+  },
+  {
+   "key": "14_-3",
+   "buildings": 80,
+   "surfaces": 120,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "5594949af75ef825a0600c8e54dd089b40faa59df4662a56ae5cc2e6a3bbac20"
+  },
+  {
+   "key": "15_-10",
+   "buildings": 76,
+   "surfaces": 70,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "d8fda6d4c61344d84a86d94bdd7f830d2c8acea02e142e787f4e8fa4e80697d9"
+  },
+  {
+   "key": "15_-9",
+   "buildings": 126,
+   "surfaces": 73,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "7d6130249b46c361e2351dff4d8cd592fbad9da3730d3d850d36dda8a0051544"
+  },
+  {
+   "key": "15_-8",
+   "buildings": 89,
+   "surfaces": 68,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "516ae66f7e2ad1e4b5d820d9e9943487ad8df5bbb465de852b6079794d261b6e"
+  },
+  {
+   "key": "15_-7",
+   "buildings": 34,
+   "surfaces": 45,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "ce197118ddcdf2102b1ce079d022f6480298a1ee2722b2d8848292569c8495e0"
+  },
+  {
+   "key": "15_-6",
+   "buildings": 34,
+   "surfaces": 30,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "242ae9a38059d810f67bf338b585a3ca0669ae39af253b24b07756ffd6d716dc"
+  },
+  {
+   "key": "15_-5",
+   "buildings": 75,
+   "surfaces": 109,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "04db218b82cce8e96ba41c612688719ca43d505190d999f977cc94cc7a0cd5bb"
+  },
+  {
+   "key": "15_-4",
+   "buildings": 20,
+   "surfaces": 46,
+   "barriers": 0,
+   "points": 0,
+   "sha256": "1f4a3c0b6ad9a02d0d8607af199dbbae733b1932db74644052427a999e732cd1"
+  }
+ ],
+ "metrics": {
+  "streetKm": 152.786,
+  "walkableKm": 165.335,
+  "components": 7,
+  "shareOfStreetLengthInLargest": 0.9983,
+  "footprints": 17661,
+  "shareWithLevelsOrHeight": 0.0009
+ }
+}

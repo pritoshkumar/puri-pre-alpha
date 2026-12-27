@@ -1,0 +1,31 @@
+{
+ "key": "-1_7",
+ "buildings": [],
+ "surfaces": [
+  {"kind":"beach","mat":"sand_dry","matSrc":"modelled","rings":[[[-200,1409.94],[-162.93,1400],[-150,1400],[-150,1417.31],[-200,1432.32]]],"src":"osm","seg":null,"angle":0},
+  {"kind":"beach","mat":"sand_dry","matSrc":"modelled","rings":[[[-150,1400],[-100,1400],[-100,1402.3],[-150,1417.31]]],"src":"osm","seg":null,"angle":0},
+  {"kind":"beach","mat":"sand_dry","matSrc":"modelled","rings":[[[-100,1400],[-92.36,1400],[-100,1402.3]]],"src":"osm","seg":null,"angle":0},
+  {"kind":"beach","mat":"sand_wet","matSrc":"modelled","rings":[[[-200,1432.32],[-150,1417.31],[-150,1426.71],[-200,1441.72]]],"src":"modelled","seg":null,"angle":0},
+  {"kind":"beach","mat":"sand_wet","matSrc":"modelled","rings":[[[-150,1417.31],[-100,1402.3],[-100,1411.69],[-150,1426.71]]],"src":"modelled","seg":null,"angle":0},
+  {"kind":"beach","mat":"sand_wet","matSrc":"modelled","rings":[[[-100,1402.3],[-92.36,1400],[-61.06,1400],[-100,1411.69]]],"src":"modelled","seg":null,"angle":0},
+  {"kind":"roadway","mat":"asphalt","matSrc":"modelled","rings":[[[-200,1400],[-162.93,1400],[-200,1409.94]]],"src":"modelled","seg":"way/746288616#6","angle":-0.2687},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[-200,1441.72],[-150,1426.71],[-150,1450],[-200,1450]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[-200,1450],[-150,1450],[-150,1500],[-200,1500]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[-200,1500],[-150,1500],[-150,1550],[-200,1550]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[-200,1550],[-150,1550],[-150,1600],[-200,1600]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[-150,1426.71],[-100,1411.69],[-100,1450],[-150,1450]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[-150,1450],[-100,1450],[-100,1500],[-150,1500]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[-150,1500],[-100,1500],[-100,1550],[-150,1550]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[-150,1550],[-100,1550],[-100,1600],[-150,1600]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[-100,1411.69],[-61.06,1400],[-50,1400],[-50,1450],[-100,1450]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[-100,1450],[-50,1450],[-50,1500],[-100,1500]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[-100,1500],[-50,1500],[-50,1550],[-100,1550]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[-100,1550],[-50,1550],[-50,1600],[-100,1600]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[-50,1400],[0,1400],[0,1450],[-50,1450]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[-50,1450],[0,1450],[0,1500],[-50,1500]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[-50,1500],[0,1500],[0,1550],[-50,1550]]],"src":"derived","seg":null,"angle":0},
+  {"kind":"water","mat":"water_sea","matSrc":"osm","rings":[[[-50,1550],[0,1550],[0,1600],[-50,1600]]],"src":"derived","seg":null,"angle":0}
+ ],
+ "barriers": [],
+ "points": []
+}

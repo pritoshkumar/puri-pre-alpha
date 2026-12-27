@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Puri on foot | PRE-ALPHA</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="view" tabindex="0" aria-label="View of the street"></canvas>
+
+  <div id="hud" hidden>
+    <div id="place">
+      <strong id="street"></strong>
+      <span id="street-odia" lang="or"></span>
+      <span id="street-near"></span>
+      <span id="zone"></span>
+    </div>
+    <div id="way" hidden>
+      <span id="way-arrow" aria-hidden="true">↑</span>
+      <strong id="way-name"></strong>
+      <span id="way-text"></span>
+    </div>
+    <div id="what" role="status" hidden>
+      <strong id="what-title"></strong>
+      <dl id="what-lines"></dl>
+    </div>
+    <div id="aim" aria-hidden="true" hidden></div>
+    <div id="messages" role="status"></div>
+    <div id="prompt" hidden>
+      <span id="prompt-key"><kbd>E</kbd> or <kbd>Enter</kbd></span>
+      <span id="prompt-text"></span>
+      <small id="prompt-note"></small>
+      <small id="prompt-rides" hidden></small>
+    </div>
+    <div id="rides" hidden></div>
+    <div id="speed" hidden></div>
+    <canvas id="minimap" role="img" aria-label="Small map around you, north is up" hidden></canvas>
+    <dl id="help" hidden></dl>
+    <button id="map-open" type="button" aria-label="Open full city map, shortcut M">Full city map <kbd>M</kbd></button>
+    <div id="hint"><kbd>H</kbd> keys <kbd>N</kbd> small map <kbd>M</kbd> full map</div>
+    <pre id="perf" hidden></pre>
+  </div>
+  <footer id="credit"></footer>
+
+  <main id="screens">
+    <section id="start">
+      <h1>Puri on foot | PRE-ALPHA</h1>
+      <p>Silent virtual city. Dated maps and modelled scenes. No survey, navigation or access guidance.</p>
+      <p>A walk through Puri, Odisha, on a morning in December. Streets come from open maps; fronts of the houses, traffic and people are made up.</p>
+      <p class="release-credits"><a href="./LICENSES/LEDGER.md" target="_blank" rel="noopener">Credits &amp; data</a> &middot; <a href="./data/world/LICENCE.txt" target="_blank" rel="noopener">Map database licence</a></p>
+      <p id="card-note" role="alert" hidden></p>
+      <label for="progress" id="stage">Loading</label>
+      <progress id="progress" max="1" value="0"></progress>
+      <div class="buttons">
+        <button id="go-on" hidden disabled>Go on where I was</button>
+        <button id="go-new" disabled>Start on Grand Road</button>
+      </div>
+      <fieldset>
+        <legend>Looking around</legend>
+        <label><input type="radio" name="start-mouse" value="capture"> Moving the mouse</label>
+        <label><input type="radio" name="start-mouse" value="drag"> Moving it with a button held (for remote desktop)</label>
+      </fieldset>
+      <table id="keys"></table>
+    </section>
+
+    <section id="menu" hidden>
+      <h2>Pause</h2>
+      <div class="buttons column">
+        <button id="resume">Walk on</button>
+        <button id="to-map">Full city map and directions</button>
+        <button id="to-settings">Settings</button>
+        <button id="to-about">About this model</button>
+        <button id="unstick">I am stuck</button>
+        <button id="restart">Back to the start on Grand Road</button>
+      </div>
+      <p id="menu-note" role="status"></p>
+    </section>
+
+    <section id="map" class="wide" hidden>
+      <div id="map-main">
+        <header id="map-header">
+          <div><h2>Explore Puri</h2><small>Whole modeled city • north up</small></div>
+          <div id="map-tools" role="group" aria-label="Map view controls">
+            <button id="map-fit" type="button">Whole city</button>
+            <button id="map-center" type="button">My position</button>
+            <button id="map-fit-route" type="button" disabled>Fit route</button>
+            <button id="map-minus" type="button" aria-label="Zoom out">−</button>
+            <button id="map-plus" type="button" aria-label="Zoom in">+</button>
+            <button id="map-details" type="button" aria-pressed="false">Source details</button>
+            <button id="map-close" type="button">Resume <kbd>Esc</kbd></button>
+          </div>
+        </header>
+        <canvas id="map-canvas" tabindex="0" aria-label="Map of modeled Puri. Drag or arrow keys to pan, wheel or plus and minus to zoom; Home to fit the city. Click a destination for directions only."></canvas>
+        <div id="map-legend"><span class="map-you">▲ You and heading</span><span class="map-route">━ Directions</span><span class="map-closed">■ Vehicle-free zone</span><span class="map-boundary">┄ Model boundary</span><span class="map-water">■ Water</span><span class="map-rail">Rail</span><span class="map-flyover">Flyover</span><span class="map-wall">Mapped wall</span><span class="map-beach">■ Beach</span><span>Drag to pan • click a place for directions • M / Esc to close</span></div>
+      </div>
+      <div id="map-side">
+        <div id="map-detail-info" hidden><small><span class="map-detail-osm">■ OSM footprint</span> · <span class="map-detail-aerial">■ Overture footprint</span> · <span class="map-detail-poi">● Mapped point</span> · <span class="map-detail-held">▱ Uncertain held outline</span></small><p id="map-detail-status" role="status"></p><p id="map-detail-source" role="status"></p><small>Source: OpenStreetMap contributors (ODbL), Overture / Microsoft / Google Open Buildings; approximate footprints or map features, not surveyed façades. Missing height/use stays unknown.</small></div>
+        <h3>Choose a destination</h3>
+        <p id="map-note" role="status"></p>
+        <div id="map-places"></div>
+        <div class="buttons"><button id="map-clear" disabled>Clear destination</button></div>
+        <small>Open mapped streets and landmarks. Unnamed streets are not assigned names. Directions do not move you.</small>
+      </div>
+    </section>
+
+    <section id="settings" hidden>
+      <h2>Settings</h2>
+      <label>Picture <select id="set-quality"><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+      <label>Angle of view <input type="range" id="set-fov" min="45" max="85" step="1"></label>
+      <label>Looking around <select id="set-mouse"><option value="capture">moving the mouse</option><option value="drag">moving it with a button held</option></select></label>
+      <label>Speed of the mouse <input type="range" id="set-sensitivity" min="0.2" max="4" step="0.1"></label>
+      <label><input type="checkbox" id="set-invert"> Up and down the other way round</label>
+      <label>Head movement while walking <input type="range" id="set-bob" min="0" max="1" step="0.1"></label>
+      <label><input type="checkbox" id="set-minimap"> Small map in the corner during the walk (key N)</label>
+      <label>Traffic <input type="range" id="set-traffic" min="0" max="1.5" step="0.1"></label>
+      <label>People in the streets <input type="range" id="set-people" min="0" max="1.5" step="0.1"></label>
+      <p id="set-later" hidden>The surfaces get finer or coarser when the page is loaded again.</p>
+      <div class="buttons"><button class="back">Back</button></div>
+    </section>
+
+    <section id="about" hidden>
+      <h2>About this model</h2>
+      <div id="about-text"></div>
+      <p class="release-credits"><a href="./LICENSES/LEDGER.md" target="_blank" rel="noopener">Credits &amp; data</a> &middot; <a href="./data/world/LICENCE.txt" target="_blank" rel="noopener">Map database licence</a></p>
+      <div class="buttons"><button class="back">Back</button></div>
+    </section>
+
+    <section id="trouble" hidden>
+      <h2>It does not go on</h2>
+      <p id="trouble-text"></p>
+      <div class="buttons"><button id="reload">Load again</button></div>
+    </section>
+  </main>
+
+  <script type="module" src="src/app/main.js"></script>
+  <noscript>This page needs JavaScript.</noscript>
+</body>
+</html>

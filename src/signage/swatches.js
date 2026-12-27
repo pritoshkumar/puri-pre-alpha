@@ -1,0 +1,22 @@
+// The colours of shop boards, and where they lie on the sheet of lettering: the shader reads them there. MODELLED, see boards.js.
+
+/** Board, letters, second colour (labels, frames, shadows of letters). sRGB. */
+export const SWATCHES = Object.freeze([
+  [0xe8b92c, 0xa01c22, 0x1f4b82], [0xe2bd52, 0x2a2622, 0x9c3426], [0xf0ead8, 0xb02026, 0x1d4a86], [0xeeeadf, 0x1d3f7a, 0xb8352a],
+  [0xe9e4d2, 0x1f6a3c, 0xb0302a], [0xa81f28, 0xf7f0dc, 0xefc22e], [0xb2382e, 0xf8e08a, 0xf7efe0], [0x7a1f2a, 0xf0e2c0, 0xd9a441],
+  [0x1f4b82, 0xf5f1e4, 0xefc22e], [0x2a5a9a, 0xf9e27a, 0xf4f0e6], [0x17305c, 0xf2efe6, 0xe08a4a], [0x1f6b45, 0xf5f2e6, 0xf0c93a],
+  [0x2a7043, 0xf9e68c, 0xf4f0e6], [0x1c4a34, 0xefe6cc, 0xe09a45], [0xc9581c, 0xfdf6e8, 0x1a2f5a], [0xe39a45, 0x5a1a1c, 0x1f4a38],
+  [0xe9dcc0, 0x7a1f2a, 0x2f6b45], [0xdfe3e0, 0x27407a, 0xb83a2c], [0x26241f, 0xf0c93a, 0xd9583f], [0x2b2a2c, 0xf2efe8, 0xe0852e],
+  [0x9c2a5a, 0xf8eef0, 0xf0c93a], [0x6aa5c2, 0x10243f, 0x7c2222], [0x1c6f74, 0xf4f2e8, 0xf2d15c], [0xa9c4cf, 0x842019, 0x24466e],
+  [0xd8c79a, 0x5b3a22, 0x7e3024], [0xc98f86, 0x35191a, 0x5e2020], [0x5d4a86, 0xf3eef6, 0xf0cf55], [0x8fae8c, 0x1b3324, 0x6c261c],
+].map(Object.freeze));
+
+/** Pixels of a swatch on the sheet; three rows of them lie along its upper edge. */
+export const SWATCH = 8;
+
+/**
+ * u of a board with colours k is that of its face plus 2 k. The number is worked out at the corners and passed on: between them u is
+ * extrapolated where a board is seen almost edge-on, and then says something else.
+ */
+export const inColours = ([u0, v0, u1, v1], k) => [u0 + 2 * k, v0, u1 + 2 * k, v1];
+export const COLOURS_GLSL = 'floor(0.5 * a_uv.x + 0.25)';

@@ -1,0 +1,3375 @@
+{
+ "schema": "puri-world-report/1",
+ "inputs": [
+  {
+   "dataset": "OpenStreetMap",
+   "file": "data/raw/osm/puri_crop_261223/crop_extract.json",
+   "sha256": "d1519d15654e74b0ff16fa3bfc49364ef25a14effa7775f226014f5f6bae04c1",
+   "osmBaseTimestamp": "2026-12-23T21:21:27Z",
+   "release": "2026-12-23",
+   "licence": "ODbL-1.0",
+   "attribution": "© OpenStreetMap contributors"
+  },
+  {
+   "dataset": "OpenStreetMap last-edit dates near the temple",
+   "file": "data/raw/osm/puri_crop_261223/crop_dates_temple.csv",
+   "sha256": "6c240616dd9ce978e9c3eff078428dc7265717d15414a7d364758ed0ee3b1cd7",
+   "osmBaseTimestamp": "2026-12-23T21:21:27Z",
+   "release": "2026-12-23",
+   "licence": "ODbL-1.0",
+   "attribution": "© OpenStreetMap contributors"
+  },
+  {
+   "dataset": "Report on the OpenStreetMap crop (dates of moved nodes)",
+   "file": "data/raw/osm/puri_crop_261223/crop_report.json",
+   "sha256": "b269e23b8fc1040a04038c6caf77933e93631fddaf65b3d91f14b0198a94ad50",
+   "osmBaseTimestamp": null,
+   "release": null,
+   "licence": null,
+   "attribution": null
+  },
+  {
+   "dataset": "Overture Maps buildings, candidates that do not conflict with OSM footprints",
+   "file": "data/raw/overture/supplemental_candidates.geojson",
+   "sha256": "2df82a71501231a4a10c35f820d1f458e0413e503a246088dffd95f110a6f921",
+   "osmBaseTimestamp": null,
+   "release": "2026-12-16.0",
+   "licence": "ODbL-1.0",
+   "attribution": "© OpenStreetMap contributors, Overture Maps Foundation; Microsoft Global ML Building Footprints (ODbL); Google Open Buildings (CC BY 4.0), through Overture"
+  },
+  {
+   "dataset": "Overture candidates that repeat OSM building relations",
+   "file": "data/raw/overture/relation_overlap_exclusions.json",
+   "sha256": "5116fb9142e22275ad88f45a17995eee5cd8c2df642f4bf3bd2e6f5b1f38c0b4",
+   "osmBaseTimestamp": null,
+   "release": null,
+   "licence": null,
+   "attribution": null
+  }
+ ],
+ "snapshot": "2026-12-23T21:21:27Z",
+ "missing": [
+  "terrain: no elevation model in data/raw/dem; no terrain file was written and no relief was invented"
+ ],
+ "extract": {
+  "elements": 23041,
+  "repeated": 0,
+  "danglingRefs": 0,
+  "nodes": 20309,
+  "ways": 2720,
+  "relations": 12
+ },
+ "coverage": {
+  "areaKm2": 9.7086,
+  "tiles": 356,
+  "tilesTouched": 284,
+  "tilesBeyondExtract": [],
+  "crossings": 64,
+  "openLimitMetres": 8636,
+  "limitMetres": 13956
+ },
+ "streets": {
+  "segments": 1981,
+  "totalKm": 152.786,
+  "kmByClass": {
+   "residential": 88.672,
+   "secondary": 15.133,
+   "service": 11.138,
+   "trunk": 10.889,
+   "unclassified": 9.852,
+   "tertiary": 6.56,
+   "living_street": 4.924,
+   "primary": 4.67,
+   "footway": 0.617,
+   "pedestrian": 0.33
+  },
+  "kmWalkable": 152.786,
+  "shareNamed": 0.1151,
+  "shareNamedInOdia": 0.017,
+  "widthSourceByLength": {
+   "modelled:class": 0.9449,
+   "derived:clearance": 0.0258,
+   "osm:width": 0.0183,
+   "derived:continuation": 0.0099,
+   "derived:lanes": 0.001
+  },
+  "surfaceSourceByLength": {
+   "modelled": 0.9925,
+   "osm": 0.0075
+  },
+  "sidewalkByLength": {
+   "none": 0.8892,
+   "modelled": 0.1108
+  },
+  "flyoverKm": 1.431
+ },
+ "clearWidths": {
+  "trunk": {
+   "enclosedKm": 2.273,
+   "p10": 12.95,
+   "median": 23.95,
+   "p90": 45.02
+  },
+  "primary": {
+   "enclosedKm": 1.632,
+   "p10": 10.64,
+   "median": 27.62,
+   "p90": 44.85
+  },
+  "secondary": {
+   "enclosedKm": 5.219,
+   "p10": 12.56,
+   "median": 27.3,
+   "p90": 46.99
+  },
+  "tertiary": {
+   "enclosedKm": 2.986,
+   "p10": 9.16,
+   "median": 18.83,
+   "p90": 34.67
+  },
+  "unclassified": {
+   "enclosedKm": 4.881,
+   "p10": 8.12,
+   "median": 20.38,
+   "p90": 36.83
+  },
+  "residential": {
+   "enclosedKm": 47.516,
+   "p10": 7.11,
+   "median": 18.52,
+   "p90": 35.53
+  },
+  "living_street": {
+   "enclosedKm": 2.751,
+   "p10": 5.36,
+   "median": 15.78,
+   "p90": 33.56
+  },
+  "service": {
+   "enclosedKm": 2.666,
+   "p10": 10.75,
+   "median": 22.91,
+   "p90": 38.34
+  },
+  "footway": {
+   "enclosedKm": 0.212,
+   "p10": 5.52,
+   "median": 23.81,
+   "p90": 30.95
+  }
+ },
+ "graph": {
+  "nodes": 1722,
+  "edges": 2300,
+  "totalKm": 165.335,
+  "metresByKind": {
+   "access": 265.34,
+   "area": 12283.03,
+   "path": 617.37,
+   "street": 152169.14
+  },
+  "metresBySource": {
+   "derived": 14762.84,
+   "modelled": 1095.34,
+   "osm": 149476.7
+  },
+  "components": 7,
+  "shareOfStreetLengthInLargest": 0.9983,
+  "shareOfAllLengthInLargest": 0.9898,
+  "walkingLinesBentAroundWalls": 27,
+  "closeLines": [
+   {
+    "edge": "way/870285891#2",
+    "metres": 0.03,
+    "x": 1369.46,
+    "z": -425.27,
+    "beside": "overture/bdc91e35-26d0-44c6-9202-b9b4aef489be",
+    "where": "at an end"
+   },
+   {
+    "edge": "way/870285893#0",
+    "metres": 0.25,
+    "x": 1492.57,
+    "z": -344.4,
+    "beside": "overture/ac010da6-9b93-49a3-a072-825ceaf992e0",
+    "where": "at an end"
+   },
+   {
+    "edge": "way/866503673#3",
+    "metres": 0.26,
+    "x": 2604.9,
+    "z": -1316.79,
+    "beside": "overture/2c18c383-f638-4f3f-b0ae-b8afdd8fb5d1",
+    "where": "at an end"
+   },
+   {
+    "edge": "way/866504278#9",
+    "metres": 0.26,
+    "x": 2604.9,
+    "z": -1316.79,
+    "beside": "overture/2c18c383-f638-4f3f-b0ae-b8afdd8fb5d1",
+    "where": "at an end"
+   },
+   {
+    "edge": "way/866504278#10",
+    "metres": 0.26,
+    "x": 2604.9,
+    "z": -1316.79,
+    "beside": "overture/2c18c383-f638-4f3f-b0ae-b8afdd8fb5d1",
+    "where": "at an end"
+   },
+   {
+    "edge": "way/869971723#0",
+    "metres": 0.26,
+    "x": -881.37,
+    "z": 1250.24,
+    "beside": "overture/785e0450-4dad-43d2-84e2-98ad5ff5ad3e",
+    "where": "at an end"
+   },
+   {
+    "edge": "way/868567404#0",
+    "metres": 0.28,
+    "x": -1057.78,
+    "z": 876.08,
+    "beside": "overture/790dea19-90e8-4a25-8829-444f1f73ca7c",
+    "where": "at an end"
+   },
+   {
+    "edge": "way/870290870#0",
+    "metres": 0.33,
+    "x": 1462.81,
+    "z": -774.03,
+    "beside": "overture/b43cfb16-5d4f-459b-8219-6591d7451e70",
+    "where": "at an end"
+   },
+   {
+    "edge": "way/872143360#0",
+    "metres": 0.33,
+    "x": 2070.94,
+    "z": -584.84,
+    "beside": "overture/b52d2d4a-fd1d-4ac0-b488-4b6a5069da63",
+    "where": "at an end"
+   },
+   {
+    "edge": "way/870662625#0",
+    "metres": 0.36,
+    "x": -18.34,
+    "z": 322.91,
+    "beside": "overture/26c75679-ba7b-4b22-8772-9a1bd17c10be",
+    "where": "at an end"
+   },
+   {
+    "edge": "way/870290886#0",
+    "metres": 0.37,
+    "x": 553.84,
+    "z": 590.64,
+    "beside": "overture/c4818e5f-3319-490c-b6db-be081575711f",
+    "where": "at an end"
+   },
+   {
+    "edge": "way/870290866#1",
+    "metres": 0.51,
+    "x": 1497.02,
+    "z": -877.24,
+    "beside": "overture/886ddccc-2305-4c1c-92c4-8c0a0bcdf0be",
+    "where": "at an end"
+   },
+   {
+    "edge": "way/869098100#0",
+    "metres": 0.53,
+    "x": 80.28,
+    "z": -473.99,
+    "beside": "overture/30790c4f-f20e-4cd5-a864-1cf6bb3a072c",
+    "where": "on its course"
+   },
+   {
+    "edge": "way/870290866#0",
+    "metres": 0.53,
+    "x": 1496.89,
+    "z": -877.48,
+    "beside": "overture/886ddccc-2305-4c1c-92c4-8c0a0bcdf0be",
+    "where": "at an end"
+   },
+   {
+    "edge": "way/870290867#0",
+    "metres": 0.53,
+    "x": 1496.89,
+    "z": -877.48,
+    "beside": "overture/886ddccc-2305-4c1c-92c4-8c0a0bcdf0be",
+    "where": "at an end"
+   }
+  ],
+  "blocked": [],
+  "unreachedAreaEntries": [],
+  "gaps": [
+   {
+    "component": 1,
+    "length": 1439.4,
+    "segments": [
+     "area/beach@2286,617#0",
+     "area/beach@2286,617#1",
+     "area/beach@2286,617#2",
+     "area/beach@2286,617#3",
+     "area/beach@2286,617#4",
+     "area/beach@2286,617#5"
+    ],
+    "segmentCount": 43,
+    "x": 2035.5,
+    "z": 737.5,
+    "gap": 41.89,
+    "nearest": "area/beach@285,1267#120",
+    "to": [
+     1997,
+     721
+    ],
+    "between": [
+     "water way/138891955"
+    ]
+   },
+   {
+    "component": 2,
+    "length": 152.79,
+    "segments": [
+     "way/867931446#3"
+    ],
+    "segmentCount": 1,
+    "x": 1763.08,
+    "z": -1808.93,
+    "gap": 51.64,
+    "nearest": "way/44949317#4",
+    "to": [
+     1792.17,
+     -1766.27
+    ],
+    "between": [
+     "nothing mapped in between"
+    ]
+   },
+   {
+    "component": 3,
+    "length": 32.61,
+    "segments": [
+     "way/868586614#0"
+    ],
+    "segmentCount": 1,
+    "x": -1327.24,
+    "z": 861.8,
+    "gap": 36.07,
+    "nearest": "way/868586600#3",
+    "to": [
+     -1307.53,
+     831.6
+    ],
+    "between": [
+     "building overture/864213ac-fe18-490e-b4c5-64320ecf6e8e",
+     "building overture/a13388f0-6303-41d0-a705-4104a307cd7b"
+    ]
+   },
+   {
+    "component": 4,
+    "length": 31.2,
+    "segments": [
+     "way/868586616#0"
+    ],
+    "segmentCount": 1,
+    "x": -1371.51,
+    "z": 874.88,
+    "gap": 34.71,
+    "nearest": "way/868586615#1",
+    "to": [
+     -1391.16,
+     903.5
+    ],
+    "between": [
+     "nothing mapped in between"
+    ]
+   },
+   {
+    "component": 5,
+    "length": 19.48,
+    "segments": [
+     "way/1268319842#0"
+    ],
+    "segmentCount": 1,
+    "x": 130.43,
+    "z": -1060.05,
+    "gap": 14.59,
+    "nearest": "way/1268318216#0",
+    "to": [
+     116.01,
+     -1057.82
+    ],
+    "between": [
+     "nothing mapped in between"
+    ]
+   },
+   {
+    "component": 6,
+    "length": 19.03,
+    "segments": [
+     "way/1268319841#1"
+    ],
+    "segmentCount": 1,
+    "x": 142.68,
+    "z": -1062.59,
+    "gap": 13.98,
+    "nearest": "way/1268318071#1",
+    "to": [
+     156.5,
+     -1064.7
+    ],
+    "between": [
+     "nothing mapped in between"
+    ]
+   }
+  ],
+  "nearMisses": [
+   {
+    "x": 2338.78,
+    "z": -924.83,
+    "gap": 2.65,
+    "edge": "way/1047784708#0",
+    "to": "way/872143358#0"
+   },
+   {
+    "x": 2340.95,
+    "z": -926.36,
+    "gap": 2.66,
+    "edge": "way/872143358#0",
+    "to": "way/1047784708#0"
+   },
+   {
+    "x": 2192.41,
+    "z": -1742.37,
+    "gap": 3.86,
+    "edge": "way/866488875#3",
+    "to": "way/1047784710#0"
+   }
+  ]
+ },
+ "buildings": {
+  "footprints": 17661,
+  "footprintAreaM2": 1550190,
+  "withLevels": 15,
+  "withHeight": 14,
+  "shareWithLevelsOrHeight": 0.0009,
+  "bySource": {
+   "overture:google_open_buildings": 14323,
+   "overture:microsoft": 3239,
+   "osm": 99
+  },
+  "byUse": {
+   "unknown": 17580,
+   "hospital": 26,
+   "hotel": 25,
+   "commercial": 11,
+   "religious": 11,
+   "industrial": 4,
+   "civic": 2,
+   "residential": 1,
+   "transport": 1
+  },
+  "shareWithUse": 0.0046,
+  "facingAStreet": 12724,
+  "inLandmarks": 10,
+  "excludedSources": [],
+  "overlapsWithinTolerance": 0
+ },
+ "supplement": {
+  "listedAsDuplicates": 6,
+  "candidates": 21757,
+  "unchanged": 20207,
+  "trimmed": 1228,
+  "dropped": 321,
+  "heldOut": 1,
+  "toleratedOverlaps": 617
+ },
+ "heldOut": [
+  {
+   "id": "overture/5d63cdac-7b82-4456-914f-9c1aea27b94e",
+   "x": 224.65,
+   "z": -69.95,
+   "src": "overture:google_open_buildings",
+   "areaM2": 507,
+   "confidence": 0.95,
+   "status": "unresolved",
+   "decidedBy": "reviewer 2026-12-24",
+   "sources": [
+    "Check by the reviewer of this project, 24 December 2026: the record gives no date for the image, and no current photograph was found that shows a permanent building here.",
+    "OdishaBytes, 2023, on a temporary air-conditioned canopy of 84 by 6 m near the temple: https://odishabytes.com/tunnel-like-ac-corridor-for-puri-jagannath-temple-devotees-by-month-end-know-more/",
+    "The Times of India, December 2023, on an earlier overhead shade near the Lion Gate that was to be removed: https://timesofindia.indiatimes.com/city/bhubaneswar/ac-pathway-to-ease-darshan-at-puri-shrine/amp_articleshow/106430699.cms"
+   ],
+   "reason": "Google Open Buildings, 507 m² on the forecourt of the Lion Gate, traced by a machine. The record names version 2024-04-16 but no date for the image, and no dated source shows a permanent building there. Press reports of 2023, as read by the reviewer, describe temporary shade structures in this area, without showing that this is one of them. The walking lines of the main public way to the gate passed it at only 0.4 to 0.7 m. Left out until a dated photograph or a survey settles it; that does not make the outline an error."
+  }
+ ],
+ "footprintCoverage": {
+  "definition": "street samples of 5 m in quarters with at least 120 m of street per hectare; on a side means a footprint within 15 m; a hole is a stretch with none within 25 m on either side",
+  "denseStreetKm": 132.793,
+  "footprintsOnBothSides": 0.2649,
+  "footprintsOnOneSide": 0.4346,
+  "footprintsOnNeitherSide": 0.3005,
+  "nothingWithin25m": 0.1746,
+  "holes": [
+   {
+    "x": 1918.41,
+    "z": -1140.36,
+    "lonLat": [
+     85.836311,
+     19.8153
+    ],
+    "streetMetres": 1598,
+    "extent": [
+     494,
+     243
+    ],
+    "box": [
+     1679,
+     -1267,
+     2173,
+     -1024
+    ],
+    "streetDensity": 266,
+    "classes": {
+     "trunk": 852,
+     "service": 368,
+     "residential": 211,
+     "living_street": 167
+    }
+   },
+   {
+    "x": 1198.34,
+    "z": 666.41,
+    "lonLat": [
+     85.829437,
+     19.79898
+    ],
+    "streetMetres": 702,
+    "extent": [
+     272,
+     205
+    ],
+    "box": [
+     1053,
+     562,
+     1326,
+     767
+    ],
+    "streetDensity": 143,
+    "classes": {
+     "service": 422,
+     "trunk": 280
+    }
+   },
+   {
+    "x": 2010.89,
+    "z": -237.29,
+    "lonLat": [
+     85.837193,
+     19.807142
+    ],
+    "streetMetres": 601,
+    "extent": [
+     164,
+     261
+    ],
+    "box": [
+     1923,
+     -357,
+     2087,
+     -96
+    ],
+    "streetDensity": 196,
+    "classes": {
+     "service": 357,
+     "secondary": 239,
+     "unclassified": 5
+    }
+   },
+   {
+    "x": 1557.83,
+    "z": -988.91,
+    "lonLat": [
+     85.832869,
+     19.813932
+    ],
+    "streetMetres": 464,
+    "extent": [
+     194,
+     108
+    ],
+    "box": [
+     1457,
+     -1042,
+     1651,
+     -934
+    ],
+    "streetDensity": 244,
+    "classes": {
+     "trunk": 355,
+     "residential": 58,
+     "service": 45,
+     "secondary": 5
+    }
+   },
+   {
+    "x": 1527,
+    "z": 240.36,
+    "lonLat": [
+     85.832574,
+     19.802828
+    ],
+    "streetMetres": 408,
+    "extent": [
+     146,
+     257
+    ],
+    "box": [
+     1458,
+     90,
+     1604,
+     348
+    ],
+    "streetDensity": 214,
+    "classes": {
+     "primary": 266,
+     "residential": 122,
+     "living_street": 19
+    }
+   },
+   {
+    "x": 2043.03,
+    "z": 406.03,
+    "lonLat": [
+     85.837499,
+     19.801331
+    ],
+    "streetMetres": 293,
+    "extent": [
+     176,
+     80
+    ],
+    "box": [
+     1969,
+     369,
+     2145,
+     449
+    ],
+    "streetDensity": 144,
+    "classes": {
+     "trunk": 170,
+     "service": 79,
+     "residential": 45
+    }
+   },
+   {
+    "x": -139.87,
+    "z": 105.34,
+    "lonLat": [
+     85.816665,
+     19.804048
+    ],
+    "streetMetres": 285,
+    "extent": [
+     98,
+     180
+    ],
+    "box": [
+     -169,
+     4,
+     -71,
+     184
+    ],
+    "streetDensity": 137,
+    "classes": {
+     "tertiary": 124,
+     "secondary": 124,
+     "residential": 37
+    }
+   },
+   {
+    "x": 59.36,
+    "z": -114.05,
+    "lonLat": [
+     85.818567,
+     19.80603
+    ],
+    "streetMetres": 277,
+    "extent": [
+     211,
+     90
+    ],
+    "box": [
+     -59,
+     -176,
+     152,
+     -86
+    ],
+    "streetDensity": 149,
+    "classes": {
+     "tertiary": 187,
+     "residential": 90
+    }
+   },
+   {
+    "x": 904.36,
+    "z": -678.91,
+    "lonLat": [
+     85.826632,
+     19.811133
+    ],
+    "streetMetres": 258,
+    "extent": [
+     135,
+     105
+    ],
+    "box": [
+     848,
+     -734,
+     983,
+     -629
+    ],
+    "streetDensity": 182,
+    "classes": {
+     "secondary": 210,
+     "residential": 49
+    }
+   },
+   {
+    "x": -906.7,
+    "z": 545.44,
+    "lonLat": [
+     85.809346,
+     19.800073
+    ],
+    "streetMetres": 253,
+    "extent": [
+     160,
+     224
+    ],
+    "box": [
+     -989,
+     435,
+     -829,
+     659
+    ],
+    "streetDensity": 155,
+    "classes": {
+     "residential": 237,
+     "service": 16
+    }
+   },
+   {
+    "x": 1014.19,
+    "z": 426.26,
+    "lonLat": [
+     85.827679,
+     19.801149
+    ],
+    "streetMetres": 252,
+    "extent": [
+     123,
+     116
+    ],
+    "box": [
+     956,
+     372,
+     1080,
+     488
+    ],
+    "streetDensity": 271,
+    "classes": {
+     "secondary": 212,
+     "residential": 20,
+     "living_street": 10,
+     "service": 10
+    }
+   },
+   {
+    "x": 1396.35,
+    "z": -949.61,
+    "lonLat": [
+     85.831328,
+     19.813578
+    ],
+    "streetMetres": 250,
+    "extent": [
+     72,
+     127
+    ],
+    "box": [
+     1352,
+     -1027,
+     1424,
+     -901
+    ],
+    "streetDensity": 230,
+    "classes": {
+     "trunk": 200,
+     "secondary": 45,
+     "primary": 5
+    }
+   },
+   {
+    "x": -863.06,
+    "z": 1561.21,
+    "lonLat": [
+     85.809764,
+     19.790897
+    ],
+    "streetMetres": 244,
+    "extent": [
+     117,
+     155
+    ],
+    "box": [
+     -931,
+     1470,
+     -814,
+     1625
+    ],
+    "streetDensity": 191,
+    "classes": {
+     "residential": 110,
+     "trunk": 104,
+     "service": 16,
+     "tertiary": 13
+    }
+   },
+   {
+    "x": 360.94,
+    "z": -100.38,
+    "lonLat": [
+     85.821445,
+     19.805907
+    ],
+    "streetMetres": 237,
+    "extent": [
+     104,
+     135
+    ],
+    "box": [
+     315,
+     -175,
+     418,
+     -40
+    ],
+    "streetDensity": 226,
+    "classes": {
+     "residential": 193,
+     "primary": 45
+    }
+   },
+   {
+    "x": 1137.09,
+    "z": -833.83,
+    "lonLat": [
+     85.828853,
+     19.812532
+    ],
+    "streetMetres": 208,
+    "extent": [
+     136,
+     64
+    ],
+    "box": [
+     1063,
+     -866,
+     1199,
+     -801
+    ],
+    "streetDensity": 211,
+    "classes": {
+     "secondary": 130,
+     "residential": 52,
+     "service": 15,
+     "unclassified": 11
+    }
+   },
+   {
+    "x": 68.41,
+    "z": 1035.93,
+    "lonLat": [
+     85.818653,
+     19.795642
+    ],
+    "streetMetres": 205,
+    "extent": [
+     101,
+     108
+    ],
+    "box": [
+     4,
+     977,
+     105,
+     1085
+    ],
+    "streetDensity": 177,
+    "classes": {
+     "secondary": 89,
+     "tertiary": 73,
+     "residential": 43
+    }
+   },
+   {
+    "x": 639.79,
+    "z": -654.8,
+    "lonLat": [
+     85.824107,
+     19.810915
+    ],
+    "streetMetres": 188,
+    "extent": [
+     71,
+     112
+    ],
+    "box": [
+     611,
+     -722,
+     681,
+     -610
+    ],
+    "streetDensity": 158,
+    "classes": {
+     "service": 188
+    }
+   },
+   {
+    "x": 306.92,
+    "z": 1195.01,
+    "lonLat": [
+     85.820929,
+     19.794205
+    ],
+    "streetMetres": 183,
+    "extent": [
+     103,
+     107
+    ],
+    "box": [
+     235,
+     1140,
+     338,
+     1247
+    ],
+    "streetDensity": 165,
+    "classes": {
+     "service": 84,
+     "trunk": 59,
+     "residential": 34,
+     "tertiary": 5
+    }
+   },
+   {
+    "x": -609.89,
+    "z": 647,
+    "lonLat": [
+     85.812179,
+     19.799155
+    ],
+    "streetMetres": 174,
+    "extent": [
+     78,
+     104
+    ],
+    "box": [
+     -644,
+     601,
+     -566,
+     705
+    ],
+    "streetDensity": 154,
+    "classes": {
+     "residential": 174
+    }
+   },
+   {
+    "x": 132.42,
+    "z": -1018.33,
+    "lonLat": [
+     85.819264,
+     19.814199
+    ],
+    "streetMetres": 155,
+    "extent": [
+     82,
+     56
+    ],
+    "box": [
+     83,
+     -1048,
+     165,
+     -992
+    ],
+    "streetDensity": 134,
+    "classes": {
+     "trunk": 141,
+     "secondary": 14
+    }
+   },
+   {
+    "x": 771.75,
+    "z": -583.01,
+    "lonLat": [
+     85.825366,
+     19.810266
+    ],
+    "streetMetres": 155,
+    "extent": [
+     87,
+     76
+    ],
+    "box": [
+     729,
+     -617,
+     816,
+     -541
+    ],
+    "streetDensity": 202,
+    "classes": {
+     "secondary": 125,
+     "primary": 16,
+     "service": 14
+    }
+   },
+   {
+    "x": 1466.05,
+    "z": -1542.67,
+    "lonLat": [
+     85.831994,
+     19.818935
+    ],
+    "streetMetres": 147,
+    "extent": [
+     93,
+     45
+    ],
+    "box": [
+     1406,
+     -1556,
+     1499,
+     -1512
+    ],
+    "streetDensity": 223,
+    "classes": {
+     "trunk": 126,
+     "residential": 22
+    }
+   },
+   {
+    "x": -1160.15,
+    "z": 466.77,
+    "lonLat": [
+     85.806928,
+     19.800783
+    ],
+    "streetMetres": 146,
+    "extent": [
+     65,
+     99
+    ],
+    "box": [
+     -1190,
+     426,
+     -1126,
+     525
+    ],
+    "streetDensity": 144,
+    "classes": {
+     "residential": 135,
+     "secondary": 11
+    }
+   },
+   {
+    "x": 1423.56,
+    "z": 3.89,
+    "lonLat": [
+     85.831587,
+     19.804964
+    ],
+    "streetMetres": 141,
+    "extent": [
+     97,
+     99
+    ],
+    "box": [
+     1384,
+     -56,
+     1481,
+     43
+    ],
+    "streetDensity": 292,
+    "classes": {
+     "secondary": 86,
+     "residential": 42,
+     "unclassified": 13
+    }
+   },
+   {
+    "x": 2832.92,
+    "z": -1581.39,
+    "lonLat": [
+     85.84504,
+     19.819283
+    ],
+    "streetMetres": 141,
+    "extent": [
+     57,
+     77
+    ],
+    "box": [
+     2805,
+     -1622,
+     2863,
+     -1545
+    ],
+    "streetDensity": 202,
+    "classes": {
+     "service": 126,
+     "residential": 15
+    }
+   },
+   {
+    "x": -835.91,
+    "z": -397.15,
+    "lonLat": [
+     85.810022,
+     19.808587
+    ],
+    "streetMetres": 134,
+    "extent": [
+     133,
+     77
+    ],
+    "box": [
+     -898,
+     -439,
+     -765,
+     -362
+    ],
+    "streetDensity": 139,
+    "classes": {
+     "residential": 134
+    }
+   },
+   {
+    "x": -1254.15,
+    "z": 1724.23,
+    "lonLat": [
+     85.806031,
+     19.789424
+    ],
+    "streetMetres": 130,
+    "extent": [
+     86,
+     62
+    ],
+    "box": [
+     -1288,
+     1687,
+     -1202,
+     1749
+    ],
+    "streetDensity": 139,
+    "classes": {
+     "trunk": 61,
+     "secondary": 54,
+     "service": 15
+    }
+   },
+   {
+    "x": 870.7,
+    "z": 561.78,
+    "lonLat": [
+     85.82631,
+     19.799925
+    ],
+    "streetMetres": 128,
+    "extent": [
+     29,
+     64
+    ],
+    "box": [
+     858,
+     537,
+     887,
+     601
+    ],
+    "streetDensity": 238,
+    "classes": {
+     "secondary": 113,
+     "residential": 14
+    }
+   },
+   {
+    "x": 1591.65,
+    "z": -210.26,
+    "lonLat": [
+     85.833191,
+     19.806899
+    ],
+    "streetMetres": 127,
+    "extent": [
+     32,
+     119
+    ],
+    "box": [
+     1571,
+     -268,
+     1603,
+     -148
+    ],
+    "streetDensity": 239,
+    "classes": {
+     "primary": 93,
+     "secondary": 18,
+     "residential": 16
+    }
+   },
+   {
+    "x": -1424.72,
+    "z": 1168.5,
+    "lonLat": [
+     85.804403,
+     19.794444
+    ],
+    "streetMetres": 121,
+    "extent": [
+     43,
+     165
+    ],
+    "box": [
+     -1436,
+     1085,
+     -1393,
+     1250
+    ],
+    "streetDensity": 139,
+    "classes": {
+     "secondary": 84,
+     "service": 20,
+     "residential": 17
+    }
+   },
+   {
+    "x": 1744.6,
+    "z": -9.71,
+    "lonLat": [
+     85.834651,
+     19.805087
+    ],
+    "streetMetres": 114,
+    "extent": [
+     87,
+     28
+    ],
+    "box": [
+     1699,
+     -23,
+     1786,
+     5
+    ],
+    "streetDensity": 149,
+    "classes": {
+     "secondary": 114
+    }
+   },
+   {
+    "x": -1044.89,
+    "z": 327.99,
+    "lonLat": [
+     85.808027,
+     19.802037
+    ],
+    "streetMetres": 109,
+    "extent": [
+     73,
+     65
+    ],
+    "box": [
+     -1083,
+     293,
+     -1010,
+     359
+    ],
+    "streetDensity": 208,
+    "classes": {
+     "residential": 71,
+     "secondary": 38
+    }
+   },
+   {
+    "x": 1414.82,
+    "z": -1099.11,
+    "lonLat": [
+     85.831504,
+     19.814928
+    ],
+    "streetMetres": 109,
+    "extent": [
+     44,
+     82
+    ],
+    "box": [
+     1394,
+     -1140,
+     1438,
+     -1058
+    ],
+    "streetDensity": 188,
+    "classes": {
+     "trunk": 89,
+     "unclassified": 20
+    }
+   },
+   {
+    "x": 1845.51,
+    "z": -33.56,
+    "lonLat": [
+     85.835614,
+     19.805302
+    ],
+    "streetMetres": 107,
+    "extent": [
+     39,
+     21
+    ],
+    "box": [
+     1824,
+     -42,
+     1863,
+     -22
+    ],
+    "streetDensity": 169,
+    "classes": {
+     "secondary": 86,
+     "residential": 21
+    }
+   },
+   {
+    "x": -685.69,
+    "z": 113.03,
+    "lonLat": [
+     85.811456,
+     19.803979
+    ],
+    "streetMetres": 103,
+    "extent": [
+     142,
+     26
+    ],
+    "box": [
+     -762,
+     105,
+     -620,
+     131
+    ],
+    "streetDensity": 152,
+    "classes": {
+     "secondary": 88,
+     "residential": 15
+    }
+   },
+   {
+    "x": 1526.93,
+    "z": -1609.74,
+    "lonLat": [
+     85.832575,
+     19.819541
+    ],
+    "streetMetres": 99,
+    "extent": [
+     28,
+     60
+    ],
+    "box": [
+     1512,
+     -1635,
+     1540,
+     -1575
+    ],
+    "streetDensity": 140,
+    "classes": {
+     "trunk": 77,
+     "primary": 22
+    }
+   },
+   {
+    "x": 263.69,
+    "z": -596.71,
+    "lonLat": [
+     85.820517,
+     19.81039
+    ],
+    "streetMetres": 97,
+    "extent": [
+     58,
+     68
+    ],
+    "box": [
+     240,
+     -635,
+     299,
+     -567
+    ],
+    "streetDensity": 148,
+    "classes": {
+     "residential": 55,
+     "unclassified": 43
+    }
+   },
+   {
+    "x": 1473.6,
+    "z": 463.11,
+    "lonLat": [
+     85.832064,
+     19.800816
+    ],
+    "streetMetres": 97,
+    "extent": [
+     39,
+     94
+    ],
+    "box": [
+     1456,
+     415,
+     1495,
+     508
+    ],
+    "streetDensity": 218,
+    "classes": {
+     "primary": 76,
+     "residential": 20
+    }
+   },
+   {
+    "x": -948.07,
+    "z": 379.6,
+    "lonLat": [
+     85.808952,
+     19.801571
+    ],
+    "streetMetres": 94,
+    "extent": [
+     58,
+     58
+    ],
+    "box": [
+     -973,
+     343,
+     -915,
+     401
+    ],
+    "streetDensity": 224,
+    "classes": {
+     "residential": 94
+    }
+   },
+   {
+    "x": 1517,
+    "z": 738.66,
+    "lonLat": [
+     85.832478,
+     19.798327
+    ],
+    "streetMetres": 93,
+    "extent": [
+     115,
+     56
+    ],
+    "box": [
+     1459,
+     710,
+     1575,
+     767
+    ],
+    "streetDensity": 145,
+    "classes": {
+     "service": 53,
+     "residential": 20,
+     "footway": 20
+    }
+   },
+   {
+    "x": -819.95,
+    "z": -307.68,
+    "lonLat": [
+     85.810174,
+     19.807779
+    ],
+    "streetMetres": 92,
+    "extent": [
+     126,
+     52
+    ],
+    "box": [
+     -889,
+     -331,
+     -763,
+     -279
+    ],
+    "streetDensity": 149,
+    "classes": {
+     "unclassified": 86,
+     "residential": 5
+    }
+   },
+   {
+    "x": 838.87,
+    "z": 682.91,
+    "lonLat": [
+     85.826006,
+     19.798831
+    ],
+    "streetMetres": 92,
+    "extent": [
+     31,
+     71
+    ],
+    "box": [
+     820,
+     638,
+     851,
+     709
+    ],
+    "streetDensity": 229,
+    "classes": {
+     "secondary": 55,
+     "residential": 32,
+     "service": 5
+    }
+   },
+   {
+    "x": 1560.25,
+    "z": 0.96,
+    "lonLat": [
+     85.832891,
+     19.804991
+    ],
+    "streetMetres": 92,
+    "extent": [
+     17,
+     60
+    ],
+    "box": [
+     1550,
+     -26,
+     1568,
+     34
+    ],
+    "streetDensity": 265,
+    "classes": {
+     "primary": 86,
+     "secondary": 6
+    }
+   },
+   {
+    "x": 422.9,
+    "z": -272.28,
+    "lonLat": [
+     85.822036,
+     19.80746
+    ],
+    "streetMetres": 90,
+    "extent": [
+     30,
+     57
+    ],
+    "box": [
+     406,
+     -306,
+     436,
+     -249
+    ],
+    "streetDensity": 191,
+    "classes": {
+     "secondary": 40,
+     "residential": 25,
+     "primary": 20,
+     "unclassified": 5
+    }
+   },
+   {
+    "x": 1296.98,
+    "z": -894.37,
+    "lonLat": [
+     85.830379,
+     19.813079
+    ],
+    "streetMetres": 90,
+    "extent": [
+     37,
+     32
+    ],
+    "box": [
+     1283,
+     -910,
+     1320,
+     -878
+    ],
+    "streetDensity": 226,
+    "classes": {
+     "secondary": 56,
+     "residential": 34
+    }
+   },
+   {
+    "x": 2863.71,
+    "z": -1137.15,
+    "lonLat": [
+     85.845334,
+     19.81527
+    ],
+    "streetMetres": 90,
+    "extent": [
+     67,
+     59
+    ],
+    "box": [
+     2827,
+     -1162,
+     2894,
+     -1103
+    ],
+    "streetDensity": 184,
+    "classes": {
+     "unclassified": 55,
+     "residential": 35
+    }
+   },
+   {
+    "x": -833.6,
+    "z": 167.48,
+    "lonLat": [
+     85.810044,
+     19.803487
+    ],
+    "streetMetres": 87,
+    "extent": [
+     71,
+     41
+    ],
+    "box": [
+     -869,
+     147,
+     -798,
+     188
+    ],
+    "streetDensity": 210,
+    "classes": {
+     "residential": 87
+    }
+   },
+   {
+    "x": -524.04,
+    "z": 519.69,
+    "lonLat": [
+     85.812999,
+     19.800305
+    ],
+    "streetMetres": 87,
+    "extent": [
+     115,
+     30
+    ],
+    "box": [
+     -590,
+     504,
+     -475,
+     534
+    ],
+    "streetDensity": 161,
+    "classes": {
+     "residential": 87
+    }
+   },
+   {
+    "x": -1351.99,
+    "z": 959.43,
+    "lonLat": [
+     85.805097,
+     19.796333
+    ],
+    "streetMetres": 86,
+    "extent": [
+     76,
+     25
+    ],
+    "box": [
+     -1397,
+     946,
+     -1321,
+     971
+    ],
+    "streetDensity": 152,
+    "classes": {
+     "residential": 61,
+     "secondary": 25
+    }
+   },
+   {
+    "x": 1710.94,
+    "z": 517.94,
+    "lonLat": [
+     85.834329,
+     19.800321
+    ],
+    "streetMetres": 86,
+    "extent": [
+     34,
+     46
+    ],
+    "box": [
+     1690,
+     501,
+     1724,
+     547
+    ],
+    "streetDensity": 124,
+    "classes": {
+     "residential": 46,
+     "trunk": 41
+    }
+   },
+   {
+    "x": 268.03,
+    "z": -102.33,
+    "lonLat": [
+     85.820558,
+     19.805924
+    ],
+    "streetMetres": 85,
+    "extent": [
+     42,
+     25
+    ],
+    "box": [
+     245,
+     -114,
+     288,
+     -90
+    ],
+    "streetDensity": 248,
+    "classes": {
+     "residential": 29,
+     "secondary": 27,
+     "tertiary": 20,
+     "primary": 9
+    }
+   },
+   {
+    "x": -1244.22,
+    "z": 1615.61,
+    "lonLat": [
+     85.806126,
+     19.790405
+    ],
+    "streetMetres": 84,
+    "extent": [
+     27,
+     37
+    ],
+    "box": [
+     -1256,
+     1600,
+     -1229,
+     1638
+    ],
+    "streetDensity": 251,
+    "classes": {
+     "service": 53,
+     "secondary": 16,
+     "tertiary": 15
+    }
+   },
+   {
+    "x": 1444.23,
+    "z": 561.39,
+    "lonLat": [
+     85.831784,
+     19.799928
+    ],
+    "streetMetres": 84,
+    "extent": [
+     37,
+     37
+    ],
+    "box": [
+     1427,
+     548,
+     1464,
+     586
+    ],
+    "streetDensity": 161,
+    "classes": {
+     "trunk": 53,
+     "residential": 26,
+     "primary": 5
+    }
+   },
+   {
+    "x": 2758.61,
+    "z": -1624.43,
+    "lonLat": [
+     85.844331,
+     19.819672
+    ],
+    "streetMetres": 84,
+    "extent": [
+     47,
+     66
+    ],
+    "box": [
+     2741,
+     -1651,
+     2788,
+     -1585
+    ],
+    "streetDensity": 297,
+    "classes": {
+     "service": 84
+    }
+   },
+   {
+    "x": 1977.72,
+    "z": -77.52,
+    "lonLat": [
+     85.836876,
+     19.805699
+    ],
+    "streetMetres": 83,
+    "extent": [
+     41,
+     36
+    ],
+    "box": [
+     1957,
+     -103,
+     1997,
+     -68
+    ],
+    "streetDensity": 250,
+    "classes": {
+     "secondary": 68,
+     "living_street": 15
+    }
+   },
+   {
+    "x": 2267.38,
+    "z": -1043.37,
+    "lonLat": [
+     85.839642,
+     19.814424
+    ],
+    "streetMetres": 83,
+    "extent": [
+     79,
+     54
+    ],
+    "box": [
+     2230,
+     -1079,
+     2309,
+     -1025
+    ],
+    "streetDensity": 194,
+    "classes": {
+     "residential": 78,
+     "service": 5
+    }
+   },
+   {
+    "x": 2349.65,
+    "z": -1216.4,
+    "lonLat": [
+     85.840427,
+     19.815987
+    ],
+    "streetMetres": 82,
+    "extent": [
+     62,
+     27
+    ],
+    "box": [
+     2320,
+     -1231,
+     2382,
+     -1204
+    ],
+    "streetDensity": 196,
+    "classes": {
+     "residential": 77,
+     "secondary": 5
+    }
+   },
+   {
+    "x": 521.49,
+    "z": -581.65,
+    "lonLat": [
+     85.822977,
+     19.810254
+    ],
+    "streetMetres": 81,
+    "extent": [
+     56,
+     36
+    ],
+    "box": [
+     502,
+     -598,
+     558,
+     -562
+    ],
+    "streetDensity": 128,
+    "classes": {
+     "residential": 45,
+     "service": 36
+    }
+   },
+   {
+    "x": -300.59,
+    "z": 948.43,
+    "lonLat": [
+     85.815131,
+     19.796433
+    ],
+    "streetMetres": 80,
+    "extent": [
+     92,
+     38
+    ],
+    "box": [
+     -350,
+     928,
+     -257,
+     965
+    ],
+    "streetDensity": 145,
+    "classes": {
+     "residential": 60,
+     "tertiary": 20
+    }
+   },
+   {
+    "x": 169.82,
+    "z": 731.99,
+    "lonLat": [
+     85.819621,
+     19.798388
+    ],
+    "streetMetres": 79,
+    "extent": [
+     31,
+     81
+    ],
+    "box": [
+     161,
+     695,
+     192,
+     776
+    ],
+    "streetDensity": 134,
+    "classes": {
+     "service": 79
+    }
+   },
+   {
+    "x": 1633.6,
+    "z": 19.87,
+    "lonLat": [
+     85.833591,
+     19.80482
+    ],
+    "streetMetres": 79,
+    "extent": [
+     62,
+     22
+    ],
+    "box": [
+     1603,
+     10,
+     1666,
+     32
+    ],
+    "streetDensity": 202,
+    "classes": {
+     "secondary": 69,
+     "residential": 10
+    }
+   },
+   {
+    "x": 110.32,
+    "z": 1292.11,
+    "lonLat": [
+     85.819053,
+     19.793328
+    ],
+    "streetMetres": 76,
+    "extent": [
+     67,
+     18
+    ],
+    "box": [
+     77,
+     1282,
+     144,
+     1300
+    ],
+    "streetDensity": 127,
+    "classes": {
+     "trunk": 61,
+     "secondary": 15
+    }
+   },
+   {
+    "x": 1584.78,
+    "z": -336.56,
+    "lonLat": [
+     85.833126,
+     19.80804
+    ],
+    "streetMetres": 76,
+    "extent": [
+     30,
+     50
+    ],
+    "box": [
+     1570,
+     -372,
+     1600,
+     -322
+    ],
+    "streetDensity": 244,
+    "classes": {
+     "primary": 46,
+     "unclassified": 18,
+     "residential": 12
+    }
+   },
+   {
+    "x": 598.35,
+    "z": -448.78,
+    "lonLat": [
+     85.823711,
+     19.809054
+    ],
+    "streetMetres": 75,
+    "extent": [
+     54,
+     42
+    ],
+    "box": [
+     575,
+     -474,
+     628,
+     -431
+    ],
+    "streetDensity": 173,
+    "classes": {
+     "secondary": 63,
+     "service": 11
+    }
+   },
+   {
+    "x": 1923.82,
+    "z": 418.82,
+    "lonLat": [
+     85.836361,
+     19.801216
+    ],
+    "streetMetres": 75,
+    "extent": [
+     33,
+     99
+    ],
+    "box": [
+     1907,
+     369,
+     1940,
+     468
+    ],
+    "streetDensity": 162,
+    "classes": {
+     "residential": 40,
+     "service": 20,
+     "trunk": 15
+    }
+   },
+   {
+    "x": 2484.45,
+    "z": -871.57,
+    "lonLat": [
+     85.841713,
+     19.812872
+    ],
+    "streetMetres": 75,
+    "extent": [
+     82,
+     45
+    ],
+    "box": [
+     2455,
+     -900,
+     2538,
+     -856
+    ],
+    "streetDensity": 190,
+    "classes": {
+     "unclassified": 45,
+     "secondary": 31
+    }
+   },
+   {
+    "x": 186.8,
+    "z": 71.94,
+    "lonLat": [
+     85.819783,
+     19.80435
+    ],
+    "streetMetres": 72,
+    "extent": [
+     25,
+     42
+    ],
+    "box": [
+     179,
+     55,
+     203,
+     97
+    ],
+    "streetDensity": 127,
+    "classes": {
+     "secondary": 56,
+     "living_street": 16
+    }
+   },
+   {
+    "x": 323.54,
+    "z": -487.91,
+    "lonLat": [
+     85.821088,
+     19.809407
+    ],
+    "streetMetres": 72,
+    "extent": [
+     49,
+     43
+    ],
+    "box": [
+     301,
+     -509,
+     350,
+     -465
+    ],
+    "streetDensity": 136,
+    "classes": {
+     "residential": 72
+    }
+   },
+   {
+    "x": 2248.67,
+    "z": -1199.31,
+    "lonLat": [
+     85.839463,
+     19.815832
+    ],
+    "streetMetres": 72,
+    "extent": [
+     90,
+     12
+    ],
+    "box": [
+     2201,
+     -1206,
+     2291,
+     -1194
+    ],
+    "streetDensity": 163,
+    "classes": {
+     "residential": 72
+    }
+   },
+   {
+    "x": 639.56,
+    "z": 530.29,
+    "lonLat": [
+     85.824104,
+     19.80021
+    ],
+    "streetMetres": 67,
+    "extent": [
+     65,
+     39
+    ],
+    "box": [
+     609,
+     507,
+     674,
+     546
+    ],
+    "streetDensity": 159,
+    "classes": {
+     "service": 67
+    }
+   },
+   {
+    "x": 1847.31,
+    "z": -709.45,
+    "lonLat": [
+     85.835632,
+     19.811408
+    ],
+    "streetMetres": 66,
+    "extent": [
+     22,
+     55
+    ],
+    "box": [
+     1836,
+     -737,
+     1858,
+     -681
+    ],
+    "streetDensity": 150,
+    "classes": {
+     "service": 66
+    }
+   },
+   {
+    "x": 1959.19,
+    "z": -401.95,
+    "lonLat": [
+     85.836699,
+     19.80863
+    ],
+    "streetMetres": 66,
+    "extent": [
+     30,
+     34
+    ],
+    "box": [
+     1944,
+     -418,
+     1974,
+     -384
+    ],
+    "streetDensity": 158,
+    "classes": {
+     "secondary": 51,
+     "service": 15
+    }
+   },
+   {
+    "x": -724.31,
+    "z": -185.34,
+    "lonLat": [
+     85.811087,
+     19.806674
+    ],
+    "streetMetres": 65,
+    "extent": [
+     60,
+     3
+    ],
+    "box": [
+     -754,
+     -187,
+     -695,
+     -184
+    ],
+    "streetDensity": 166,
+    "classes": {
+     "residential": 65
+    }
+   },
+   {
+    "x": -639.58,
+    "z": 1408.78,
+    "lonLat": [
+     85.811896,
+     19.792274
+    ],
+    "streetMetres": 65,
+    "extent": [
+     49,
+     41
+    ],
+    "box": [
+     -663,
+     1381,
+     -614,
+     1421
+    ],
+    "streetDensity": 182,
+    "classes": {
+     "residential": 65
+    }
+   },
+   {
+    "x": -673.71,
+    "z": 531.34,
+    "lonLat": [
+     85.81157,
+     19.8002
+    ],
+    "streetMetres": 64,
+    "extent": [
+     25,
+     34
+    ],
+    "box": [
+     -686,
+     520,
+     -661,
+     554
+    ],
+    "streetDensity": 130,
+    "classes": {
+     "residential": 64
+    }
+   },
+   {
+    "x": -596.89,
+    "z": 578.34,
+    "lonLat": [
+     85.812303,
+     19.799776
+    ],
+    "streetMetres": 64,
+    "extent": [
+     52,
+     66
+    ],
+    "box": [
+     -621,
+     539,
+     -568,
+     604
+    ],
+    "streetDensity": 151,
+    "classes": {
+     "residential": 64
+    }
+   },
+   {
+    "x": 1260.02,
+    "z": -9.27,
+    "lonLat": [
+     85.830026,
+     19.805083
+    ],
+    "streetMetres": 64,
+    "extent": [
+     67,
+     59
+    ],
+    "box": [
+     1232,
+     -34,
+     1299,
+     25
+    ],
+    "streetDensity": 180,
+    "classes": {
+     "service": 64
+    }
+   },
+   {
+    "x": -1003.94,
+    "z": 1481.06,
+    "lonLat": [
+     85.808419,
+     19.791621
+    ],
+    "streetMetres": 63,
+    "extent": [
+     50,
+     27
+    ],
+    "box": [
+     -1028,
+     1472,
+     -977,
+     1499
+    ],
+    "streetDensity": 250,
+    "classes": {
+     "pedestrian": 53,
+     "residential": 10
+    }
+   },
+   {
+    "x": -731.37,
+    "z": 231.3,
+    "lonLat": [
+     85.81102,
+     19.80291
+    ],
+    "streetMetres": 62,
+    "extent": [
+     32,
+     29
+    ],
+    "box": [
+     -748,
+     214,
+     -716,
+     243
+    ],
+    "streetDensity": 167,
+    "classes": {
+     "residential": 62
+    }
+   },
+   {
+    "x": -1278.55,
+    "z": 871.55,
+    "lonLat": [
+     85.805798,
+     19.797127
+    ],
+    "streetMetres": 61,
+    "extent": [
+     23,
+     42
+    ],
+    "box": [
+     -1291,
+     853,
+     -1268,
+     895
+    ],
+    "streetDensity": 128,
+    "classes": {
+     "secondary": 51,
+     "residential": 10
+    }
+   },
+   {
+    "x": -1074.53,
+    "z": 723.86,
+    "lonLat": [
+     85.807745,
+     19.798461
+    ],
+    "streetMetres": 60,
+    "extent": [
+     79,
+     28
+    ],
+    "box": [
+     -1114,
+     712,
+     -1035,
+     740
+    ],
+    "streetDensity": 195,
+    "classes": {
+     "residential": 60
+    }
+   },
+   {
+    "x": 1793.66,
+    "z": -183.88,
+    "lonLat": [
+     85.835119,
+     19.80666
+    ],
+    "streetMetres": 60,
+    "extent": [
+     57,
+     15
+    ],
+    "box": [
+     1761,
+     -189,
+     1817,
+     -174
+    ],
+    "streetDensity": 170,
+    "classes": {
+     "service": 60
+    }
+   },
+   {
+    "x": 2143.39,
+    "z": -1298.23,
+    "lonLat": [
+     85.838459,
+     19.816726
+    ],
+    "streetMetres": 60,
+    "extent": [
+     62,
+     57
+    ],
+    "box": [
+     2121,
+     -1334,
+     2182,
+     -1277
+    ],
+    "streetDensity": 201,
+    "classes": {
+     "trunk": 51,
+     "residential": 10
+    }
+   }
+  ],
+  "holesUnder60m": 762,
+  "tiles": [
+   {
+    "tile": "9_-6",
+    "streetMetres": 1186,
+    "denseMetres": 1186,
+    "denseEmptyMetres": 671
+   },
+   {
+    "tile": "8_-6",
+    "streetMetres": 1199,
+    "denseMetres": 1199,
+    "denseEmptyMetres": 510
+   },
+   {
+    "tile": "10_-7",
+    "streetMetres": 877,
+    "denseMetres": 877,
+    "denseEmptyMetres": 364
+   },
+   {
+    "tile": "7_-5",
+    "streetMetres": 943,
+    "denseMetres": 943,
+    "denseEmptyMetres": 361
+   },
+   {
+    "tile": "5_3",
+    "streetMetres": 518,
+    "denseMetres": 401,
+    "denseEmptyMetres": 359
+   },
+   {
+    "tile": "1_-1",
+    "streetMetres": 1158,
+    "denseMetres": 1158,
+    "denseEmptyMetres": 354
+   },
+   {
+    "tile": "10_-6",
+    "streetMetres": 1079,
+    "denseMetres": 1079,
+    "denseEmptyMetres": 337
+   },
+   {
+    "tile": "-5_7",
+    "streetMetres": 1007,
+    "denseMetres": 1007,
+    "denseEmptyMetres": 335
+   },
+   {
+    "tile": "9_-2",
+    "streetMetres": 864,
+    "denseMetres": 864,
+    "denseEmptyMetres": 298
+   },
+   {
+    "tile": "-1_0",
+    "streetMetres": 517,
+    "denseMetres": 483,
+    "denseEmptyMetres": 289
+   },
+   {
+    "tile": "4_2",
+    "streetMetres": 1104,
+    "denseMetres": 1104,
+    "denseEmptyMetres": 284
+   },
+   {
+    "tile": "7_0",
+    "streetMetres": 1129,
+    "denseMetres": 1129,
+    "denseEmptyMetres": 284
+   },
+   {
+    "tile": "4_-4",
+    "streetMetres": 749,
+    "denseMetres": 749,
+    "denseEmptyMetres": 283
+   },
+   {
+    "tile": "-5_2",
+    "streetMetres": 730,
+    "denseMetres": 730,
+    "denseEmptyMetres": 280
+   },
+   {
+    "tile": "-7_8",
+    "streetMetres": 802,
+    "denseMetres": 676,
+    "denseEmptyMetres": 277
+   },
+   {
+    "tile": "7_1",
+    "streetMetres": 771,
+    "denseMetres": 771,
+    "denseEmptyMetres": 274
+   },
+   {
+    "tile": "9_-1",
+    "streetMetres": 1003,
+    "denseMetres": 1003,
+    "denseEmptyMetres": 264
+   },
+   {
+    "tile": "6_-5",
+    "streetMetres": 1038,
+    "denseMetres": 1038,
+    "denseEmptyMetres": 263
+   },
+   {
+    "tile": "13_-9",
+    "streetMetres": 1254,
+    "denseMetres": 1254,
+    "denseEmptyMetres": 261
+   },
+   {
+    "tile": "0_-1",
+    "streetMetres": 669,
+    "denseMetres": 669,
+    "denseEmptyMetres": 258
+   },
+   {
+    "tile": "6_3",
+    "streetMetres": 372,
+    "denseMetres": 276,
+    "denseEmptyMetres": 250
+   },
+   {
+    "tile": "5_-5",
+    "streetMetres": 910,
+    "denseMetres": 910,
+    "denseEmptyMetres": 249
+   },
+   {
+    "tile": "3_-4",
+    "streetMetres": 672,
+    "denseMetres": 662,
+    "denseEmptyMetres": 248
+   },
+   {
+    "tile": "10_-1",
+    "streetMetres": 598,
+    "denseMetres": 598,
+    "denseEmptyMetres": 242
+   },
+   {
+    "tile": "-6_2",
+    "streetMetres": 1016,
+    "denseMetres": 1016,
+    "denseEmptyMetres": 236
+   },
+   {
+    "tile": "7_-1",
+    "streetMetres": 1195,
+    "denseMetres": 1195,
+    "denseEmptyMetres": 234
+   },
+   {
+    "tile": "8_-1",
+    "streetMetres": 655,
+    "denseMetres": 655,
+    "denseEmptyMetres": 230
+   },
+   {
+    "tile": "0_5",
+    "streetMetres": 872,
+    "denseMetres": 872,
+    "denseEmptyMetres": 229
+   },
+   {
+    "tile": "7_-6",
+    "streetMetres": 888,
+    "denseMetres": 888,
+    "denseEmptyMetres": 226
+   },
+   {
+    "tile": "6_0",
+    "streetMetres": 730,
+    "denseMetres": 730,
+    "denseEmptyMetres": 214
+   },
+   {
+    "tile": "7_-8",
+    "streetMetres": 969,
+    "denseMetres": 969,
+    "denseEmptyMetres": 211
+   },
+   {
+    "tile": "3_-3",
+    "streetMetres": 1009,
+    "denseMetres": 1009,
+    "denseEmptyMetres": 209
+   },
+   {
+    "tile": "2_-2",
+    "streetMetres": 665,
+    "denseMetres": 636,
+    "denseEmptyMetres": 206
+   },
+   {
+    "tile": "7_2",
+    "streetMetres": 993,
+    "denseMetres": 993,
+    "denseEmptyMetres": 206
+   },
+   {
+    "tile": "-3_2",
+    "streetMetres": 648,
+    "denseMetres": 620,
+    "denseEmptyMetres": 204
+   },
+   {
+    "tile": "11_-7",
+    "streetMetres": 656,
+    "denseMetres": 656,
+    "denseEmptyMetres": 198
+   },
+   {
+    "tile": "10_-2",
+    "streetMetres": 347,
+    "denseMetres": 310,
+    "denseEmptyMetres": 194
+   },
+   {
+    "tile": "5_2",
+    "streetMetres": 868,
+    "denseMetres": 868,
+    "denseEmptyMetres": 184
+   },
+   {
+    "tile": "7_-2",
+    "streetMetres": 862,
+    "denseMetres": 862,
+    "denseEmptyMetres": 175
+   },
+   {
+    "tile": "-4_-1",
+    "streetMetres": 553,
+    "denseMetres": 475,
+    "denseEmptyMetres": 170
+   },
+   {
+    "tile": "-5_1",
+    "streetMetres": 927,
+    "denseMetres": 927,
+    "denseEmptyMetres": 170
+   },
+   {
+    "tile": "14_-6",
+    "streetMetres": 559,
+    "denseMetres": 554,
+    "denseEmptyMetres": 169
+   },
+   {
+    "tile": "14_-8",
+    "streetMetres": 669,
+    "denseMetres": 481,
+    "denseEmptyMetres": 167
+   },
+   {
+    "tile": "2_-3",
+    "streetMetres": 440,
+    "denseMetres": 337,
+    "denseEmptyMetres": 162
+   },
+   {
+    "tile": "7_3",
+    "streetMetres": 640,
+    "denseMetres": 640,
+    "denseEmptyMetres": 162
+   },
+   {
+    "tile": "8_-3",
+    "streetMetres": 698,
+    "denseMetres": 698,
+    "denseEmptyMetres": 162
+   },
+   {
+    "tile": "-7_4",
+    "streetMetres": 657,
+    "denseMetres": 410,
+    "denseEmptyMetres": 158
+   },
+   {
+    "tile": "12_-5",
+    "streetMetres": 775,
+    "denseMetres": 775,
+    "denseEmptyMetres": 157
+   },
+   {
+    "tile": "-6_7",
+    "streetMetres": 1132,
+    "denseMetres": 1132,
+    "denseEmptyMetres": 154
+   },
+   {
+    "tile": "-3_3",
+    "streetMetres": 495,
+    "denseMetres": 495,
+    "denseEmptyMetres": 152
+   },
+   {
+    "tile": "0_-6",
+    "streetMetres": 341,
+    "denseMetres": 292,
+    "denseEmptyMetres": 151
+   },
+   {
+    "tile": "10_2",
+    "streetMetres": 209,
+    "denseMetres": 144,
+    "denseEmptyMetres": 144
+   },
+   {
+    "tile": "9_-3",
+    "streetMetres": 537,
+    "denseMetres": 533,
+    "denseEmptyMetres": 142
+   },
+   {
+    "tile": "1_-3",
+    "streetMetres": 667,
+    "denseMetres": 544,
+    "denseEmptyMetres": 139
+   },
+   {
+    "tile": "-4_-2",
+    "streetMetres": 721,
+    "denseMetres": 721,
+    "denseEmptyMetres": 136
+   },
+   {
+    "tile": "13_-6",
+    "streetMetres": 991,
+    "denseMetres": 991,
+    "denseEmptyMetres": 136
+   },
+   {
+    "tile": "6_1",
+    "streetMetres": 838,
+    "denseMetres": 838,
+    "denseEmptyMetres": 135
+   },
+   {
+    "tile": "-4_7",
+    "streetMetres": 780,
+    "denseMetres": 662,
+    "denseEmptyMetres": 134
+   },
+   {
+    "tile": "-6_3",
+    "streetMetres": 813,
+    "denseMetres": 813,
+    "denseEmptyMetres": 130
+   },
+   {
+    "tile": "-4_3",
+    "streetMetres": 640,
+    "denseMetres": 277,
+    "denseEmptyMetres": 129
+   },
+   {
+    "tile": "1_5",
+    "streetMetres": 939,
+    "denseMetres": 939,
+    "denseEmptyMetres": 125
+   },
+   {
+    "tile": "11_-6",
+    "streetMetres": 825,
+    "denseMetres": 825,
+    "denseEmptyMetres": 123
+   },
+   {
+    "tile": "4_3",
+    "streetMetres": 904,
+    "denseMetres": 845,
+    "denseEmptyMetres": 123
+   },
+   {
+    "tile": "-4_6",
+    "streetMetres": 1013,
+    "denseMetres": 1013,
+    "denseEmptyMetres": 122
+   },
+   {
+    "tile": "-5_0",
+    "streetMetres": 619,
+    "denseMetres": 486,
+    "denseEmptyMetres": 122
+   },
+   {
+    "tile": "8_2",
+    "streetMetres": 475,
+    "denseMetres": 440,
+    "denseEmptyMetres": 122
+   },
+   {
+    "tile": "9_1",
+    "streetMetres": 523,
+    "denseMetres": 306,
+    "denseEmptyMetres": 121
+   },
+   {
+    "tile": "0_-4",
+    "streetMetres": 1087,
+    "denseMetres": 1087,
+    "denseEmptyMetres": 120
+   },
+   {
+    "tile": "8_0",
+    "streetMetres": 406,
+    "denseMetres": 386,
+    "denseEmptyMetres": 118
+   },
+   {
+    "tile": "6_-1",
+    "streetMetres": 798,
+    "denseMetres": 798,
+    "denseEmptyMetres": 115
+   },
+   {
+    "tile": "-5_-2",
+    "streetMetres": 496,
+    "denseMetres": 247,
+    "denseEmptyMetres": 113
+   },
+   {
+    "tile": "12_-7",
+    "streetMetres": 949,
+    "denseMetres": 949,
+    "denseEmptyMetres": 113
+   },
+   {
+    "tile": "-7_7",
+    "streetMetres": 980,
+    "denseMetres": 980,
+    "denseEmptyMetres": 112
+   },
+   {
+    "tile": "-2_4",
+    "streetMetres": 481,
+    "denseMetres": 400,
+    "denseEmptyMetres": 111
+   },
+   {
+    "tile": "5_1",
+    "streetMetres": 912,
+    "denseMetres": 912,
+    "denseEmptyMetres": 110
+   },
+   {
+    "tile": "-5_8",
+    "streetMetres": 173,
+    "denseMetres": 173,
+    "denseEmptyMetres": 109
+   },
+   {
+    "tile": "-6_1",
+    "streetMetres": 594,
+    "denseMetres": 541,
+    "denseEmptyMetres": 109
+   },
+   {
+    "tile": "-4_0",
+    "streetMetres": 470,
+    "denseMetres": 336,
+    "denseEmptyMetres": 108
+   },
+   {
+    "tile": "0_3",
+    "streetMetres": 506,
+    "denseMetres": 416,
+    "denseEmptyMetres": 108
+   },
+   {
+    "tile": "3_2",
+    "streetMetres": 659,
+    "denseMetres": 659,
+    "denseEmptyMetres": 107
+   },
+   {
+    "tile": "10_1",
+    "streetMetres": 511,
+    "denseMetres": 268,
+    "denseEmptyMetres": 105
+   },
+   {
+    "tile": "4_1",
+    "streetMetres": 761,
+    "denseMetres": 746,
+    "denseEmptyMetres": 103
+   },
+   {
+    "tile": "0_6",
+    "streetMetres": 473,
+    "denseMetres": 354,
+    "denseEmptyMetres": 101
+   },
+   {
+    "tile": "6_2",
+    "streetMetres": 551,
+    "denseMetres": 551,
+    "denseEmptyMetres": 100
+   }
+  ]
+ },
+ "sourceChoices": [
+  {
+   "sources": "all",
+   "footprints": 17661,
+   "footprintAreaM2": 1550190,
+   "withLevels": 15,
+   "withHeight": 14,
+   "shareWithLevelsOrHeight": 0.0009,
+   "denseStreetKm": 132.793,
+   "footprintsOnBothSides": 0.2645,
+   "footprintsOnOneSide": 0.4345,
+   "footprintsOnNeitherSide": 0.301,
+   "nothingWithin25m": 0.1748
+  },
+  {
+   "sources": "without overture:google_open_buildings",
+   "footprints": 3338,
+   "footprintAreaM2": 421572,
+   "withLevels": 15,
+   "withHeight": 14,
+   "shareWithLevelsOrHeight": 0.0048,
+   "denseStreetKm": 132.793,
+   "footprintsOnBothSides": 0.0295,
+   "footprintsOnOneSide": 0.1949,
+   "footprintsOnNeitherSide": 0.7756,
+   "nothingWithin25m": 0.6911
+  },
+  {
+   "sources": "OpenStreetMap only",
+   "footprints": 99,
+   "footprintAreaM2": 82366,
+   "withLevels": 15,
+   "withHeight": 14,
+   "shareWithLevelsOrHeight": 0.1616,
+   "denseStreetKm": 132.793,
+   "footprintsOnBothSides": 0.0006,
+   "footprintsOnOneSide": 0.0145,
+   "footprintsOnNeitherSide": 0.9849,
+   "nothingWithin25m": 0.977
+  }
+ ],
+ "corridor": {
+  "zoneAreaM2": 39774,
+  "datesAvailable": true,
+  "droppedOld": 0,
+  "droppedUndated": 0,
+  "keptNamed": 0,
+  "keptEditedLater": 0,
+  "straddling": 0,
+  "decided": 0
+ },
+ "precinct": {
+  "courtM2": 27118,
+  "gatehouses": [
+   {
+    "gate": "way/398152264",
+    "outside": [
+     122.06,
+     42.08
+    ],
+    "inside": [
+     101.85,
+     42.22
+    ],
+    "connected": true
+   },
+   {
+    "gate": "way/398152265",
+    "outside": [
+     40.89,
+     -72.13
+    ],
+    "inside": [
+     39.33,
+     -53.38
+    ],
+    "connected": true
+   },
+   {
+    "gate": "way/398152266",
+    "outside": [
+     1.23,
+     136.82
+    ],
+    "inside": [
+     2.98,
+     116.78
+    ],
+    "connected": true
+   },
+   {
+    "gate": "way/398152263",
+    "outside": [
+     -96.85,
+     21.13
+    ],
+    "inside": [
+     -80.19,
+     21.73
+    ],
+    "connected": true
+   }
+  ]
+ },
+ "zones": [
+  {
+   "id": "temple-precinct",
+   "areaM2": 40017
+  },
+  {
+   "id": "parikrama-walks",
+   "areaM2": 30217
+  },
+  {
+   "id": "parikrama-service-lanes",
+   "areaM2": 4148
+  },
+  {
+   "id": "grand-road-temple-end",
+   "areaM2": 31654
+  },
+  {
+   "id": "grand-road-festival",
+   "areaM2": 125386
+  }
+ ],
+ "surfaces": {
+  "polygons": 19913,
+  "areaByKind": {
+   "beach": 248757,
+   "earth": 8801508,
+   "grass": 33837,
+   "platform": 16125,
+   "plaza": 128443,
+   "rail": 45878,
+   "roadway": 1125269,
+   "sidewalk": 34015,
+   "water": 1918885
+  },
+  "worstTileCoverErrorM2": 0,
+  "scopedCorrections": [
+   {
+    "sourceArea": "way/1364539665",
+    "tile": "9_3",
+    "source": "exact raw OSM leisure=swimming_pool area retained from original areas.json",
+    "areaM2": 80.3063,
+    "method": "Subtracted same polygon from one modelled earth surface; existing cm-grid overlay, no cross-source building conflicts. Unknown pool depth/access/lining; visual-only 9cm modeled waterline, no numeric physical water level. Existing native no-entry water rule.",
+    "otherPools": "Four remaining exact pool IDs held due mapped-building conflicts, procedural geometry, or narrow unknown clearance. No changes to their geometry."
+   },
+   {
+    "sourceArea": "way/1364539648",
+    "tile": "10_1",
+    "source": "exact raw OSM leisure=swimming_pool area retained from original areas.json",
+    "areaM2": 125.6556,
+    "method": "Subtracted exact polygon across two modeled earth surfaces. Native cm-grid boolean cut restored two exact derived intersections on preserved x=2100 cell seam; no road/building overlap. 0.675m adjacent mapped building retained, no public access claim. Unknown pool depth/access/lining; visual-only 9cm modeled waterline, no numeric physical water level. Existing native no-entry water rule.",
+    "otherPools": "Three remaining exact pool IDs held for separate evidence and exact model ownership. No changes to their geometry."
+   },
+   {
+    "sourceArea": "way/1364539652",
+    "tile": "8_3",
+    "source": "exact raw OSM leisure=swimming_pool area retained from original areas.json",
+    "areaM2": 176.503,
+    "method": "Subtracted exact OSM polygon across two modeled earth surfaces. Native cm-grid cut restored two exact derived intersections on z=750; original collinear vertex retained. Six exact unsupported modeled solids suppressed with original reservations and budget; no raw road/building changes. Unknown pool depth/access/lining; visual-only 9cm modeled waterline, no numeric physical water level. Existing native no-entry water rule.",
+    "otherPools": "Two remaining exact pool IDs held for conflicting mapped roofprints. No changes to their geometry."
+   }
+  ]
+ },
+ "barriers": {
+  "lines": 1,
+  "openings": 0,
+  "openingsWithMappedGate": 0
+ },
+ "points": {
+  "shrine": 47,
+  "amenity": 46,
+  "lodging": 23,
+  "eatery": 14,
+  "shop": 6,
+  "water_tower": 4,
+  "attraction": 3,
+  "level_crossing": 2,
+  "place": 2,
+  "toilets": 2,
+  "water_point": 2,
+  "bus_stop": 1,
+  "fountain": 1,
+  "lighthouse": 1,
+  "monument": 1,
+  "parking": 1,
+  "station": 1,
+  "tree": 1
+ },
+ "exclusions": {
+  "corridor-cleared": {
+   "dropped": 1
+  },
+  "missing-member": {
+   "noted": 1
+  },
+  "name-withheld": {
+   "noted": 2
+  },
+  "no-valid-ring": {
+   "dropped": 1
+  },
+  "passage-cut": {
+   "altered": 1
+  },
+  "street-not-in-use": {
+   "dropped": 1
+  },
+  "supplement-duplicate": {
+   "dropped": 2
+  },
+  "supplement-held-out": {
+   "dropped": 1
+  },
+  "supplement-on-beach": {
+   "dropped": 60,
+   "altered": 2
+  },
+  "supplement-on-landmark-grounds": {
+   "dropped": 33,
+   "altered": 2
+  },
+  "supplement-on-osm-building": {
+   "altered": 3,
+   "dropped": 3
+  },
+  "supplement-on-rail": {
+   "dropped": 9,
+   "altered": 5
+  },
+  "supplement-on-street": {
+   "altered": 1216,
+   "dropped": 95
+  },
+  "supplement-railway-coach": {
+   "dropped": 121
+  }
+ },
+ "checks": [
+  {
+   "what": "Lion Gate to Gundicha along the streets",
+   "published": "Grand Road is about 2.51 km long (High Court of Orissa, 3 July 2024, paragraph 9); other sources 2.5 to 4 km",
+   "source": "https://livelaw.in/pdf_upload/rajat-kumar-sahoo-v-state-of-odisha-03-july-2024-548716.pdf",
+   "measured": {
+    "straightMetres": 2489,
+    "walkingMetres": 2533,
+    "overStreetsOnlyMetres": 2478,
+    "metresFromNetwork": [
+     66,
+     31
+    ]
+   },
+   "note": "Over streets only, the way keeps to Grand Road from end to end. The sentence of the court does not say from where to where it measures."
+  },
+  {
+   "what": "Temple to Gundicha gate, same end points as the QA worker",
+   "published": "2542 m over the raw street network",
+   "source": "data/raw/osm/puri_crop_261223/validation.json",
+   "measured": {
+    "straightMetres": 2453,
+    "walkingMetres": 2514,
+    "overStreetsOnlyMetres": 2514,
+    "metresFromNetwork": [
+     0,
+     31
+    ]
+   },
+   "note": null
+  },
+  {
+   "what": "Temple to Swargadwar, same end points as the QA worker",
+   "published": "1621 m over the raw street network",
+   "source": "data/raw/osm/puri_crop_261223/validation.json",
+   "measured": {
+    "straightMetres": 1261,
+    "walkingMetres": 1430,
+    "overStreetsOnlyMetres": 1602,
+    "metresFromNetwork": [
+     0,
+     8
+    ]
+   },
+   "note": null
+  },
+  {
+   "what": "Temple to station, same end points as the QA worker",
+   "published": "2440 m over the raw street network",
+   "source": "data/raw/osm/puri_crop_261223/validation.json",
+   "measured": {
+    "straightMetres": 2014,
+    "walkingMetres": 2425,
+    "overStreetsOnlyMetres": 2425,
+    "metresFromNetwork": [
+     0,
+     38
+    ]
+   },
+   "note": null
+  },
+  {
+   "what": "Lion Gate to the burning ground at Swargadwar",
+   "published": "none",
+   "source": "none",
+   "measured": {
+    "straightMetres": 1295,
+    "walkingMetres": 1497,
+    "overStreetsOnlyMetres": 1542,
+    "metresFromNetwork": [
+     66,
+     41
+    ]
+   },
+   "note": null
+  },
+  {
+   "what": "Temple to Golden Beach",
+   "published": "2.5 km",
+   "source": "https://odishatourism.gov.in/en/places/shree-jagannath-temple",
+   "measured": {
+    "straightMetres": 1977
+   },
+   "note": "Approximate check only, not a route distance."
+  },
+  {
+   "what": "Grand Road by name",
+   "published": "about 3 km",
+   "source": "https://puri.odisha.gov.in/sites/default/files/2023-08/SIA%20Puri_Final%20Report%20%28ENGLISH%29.pdf#page=25",
+   "measured": {
+    "mappedMetres": 2992,
+    "endToEndMetres": 1562,
+    "segments": 28
+   },
+   "note": "OSM gives the name only to the part between the temple and VIP Road."
+  },
+  {
+   "what": "Beach front inside the area",
+   "published": "about 7 km for the whole town",
+   "source": "https://puri.odisha.gov.in/sites/default/files/2023-08/SIA%20Puri_Final%20Report%20%28ENGLISH%29.pdf#page=25",
+   "measured": {
+    "coastlineMetres": 4027,
+    "withMappedBeachMetres": 4027
+   },
+   "note": "The modelled area holds only the town beach."
+  }
+ ]
+}
