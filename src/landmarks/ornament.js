@@ -130,13 +130,16 @@ export function onEdges(mb, line, y, closed, fn) {
  * They lie against the face between y0 and y1 and stand `rise` above it, leaning out by `proud`; their backs run into the slope behind.
  * flat: fronts only.
  */
-export function tabs(mb, material, line, { y0, y1, rise, width = 0.26, pitch = 0.85, proud = 0.04, depth = 0.4, closed = true, horns = true, flat = false, color, seed = 0 }) {
+export function tabs(mb, material, line, { y0, y1, rise, width = 0.26, pitch = 0.85, proud = 0.04, depth = 0.4, closed = true, horns = true, flat = false, color, seed = 0, replaceCentre, tier }) {
   const a = width / 2;
   const h = y1 - y0;
   onEdges(mb, line, y0, closed, (half, i) => {
     const count = Math.max(0, Math.floor((2 * half - 0.5) / pitch + 0.5));
+    // Optional local ornament owns the innermost pair of upright stones.
+    const replaced = replaceCentre?.(mb, line, i, tier, h, material, color);
     for (let k = 0; k < count; k++) {
       const x = ((k + 0.5) / count) * 2 * half - half;
+      if (replaced && Math.abs(x) < pitch) continue;
       const tall = h + rise * (0.86 + 0.28 * grain(seed + i, k));
       const [low, z0] = [h + rise * 0.3, -depth];
       // Flush with the face at the foot, so that no gap opens there for someone who looks up.
@@ -211,7 +214,7 @@ export function pidhaRoof(mb, { ring, y, height, stacks, top = 0.3, cx = 0, cz =
       if (lod === 0) {
         if (h > 0) levels.push([s - tuck * (i ? 1 : 2), h, 0.3]);
         levels.push([s, h, 0.45, drip, tier % 8], [s, h + 0.52 * u, 1, face], [s, h + 0.52 * u, 1, slope], [next - tuck, h + 0.88 * u, 0.85, slope * 0.7], [next - tuck, h + u, 0.3]);
-        if (tab) tabs(mb, material, scaleRing(ring, s, s, cx, cz), { y0: y + h + 0.03 * u, y1: y + h + 0.52 * u, rise: 0.42 * u, depth: (s - next) * reach * 0.6 + 0.1, color, seed: tier * 31, ...tab });
+        if (tab) tabs(mb, material, scaleRing(ring, s, s, cx, cz), { y0: y + h + 0.03 * u, y1: y + h + 0.52 * u, rise: 0.42 * u, depth: (s - next) * reach * 0.6 + 0.1, color, seed: tier * 31, tier, ...tab });
       } else {
         if (h > 0 && i === 0) levels.push([s - tuck * 2.6, h, 0.3]);
         levels.push([s, h, 0.35, drip], [s, h + 0.5 * u, 1, face], [next - tuck, h + 0.9 * u, 0.75, slope], [next - tuck, h + u, 0.3]);
