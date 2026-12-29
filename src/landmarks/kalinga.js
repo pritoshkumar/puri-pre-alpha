@@ -500,6 +500,38 @@ function mainHallBada(mb, ring, { plinth, y1, lod, kind }) {
   });
 }
 
+// G876. Upper Raha miniature in the Puri exterior view. Local y starts
+// .03 courses above the drip. Three courses, depths, returns, symmetry and
+// profile are modelled. Only the projecting front and sides are exposed.
+function jagamohanaSpire(mb, line, i, tier, h, material, color) {
+  if (tier < 10) return false;
+  const [x,z] = line[i], [u,v] = line[(i+1)%line.length];
+  if (Math.min(Math.abs(x+u), Math.abs(z+v)) > .001) return false;
+  if (tier > 10) return true; // already spans the last three of 7 + 6
+  const course = h / .49;
+  // Rise in courses, half width, front offset, optional fillet below.
+  const rows = [
+    [.08,.76,.16], [.43,1.07,.55], [.54,1.07,.55,true],
+    [1.12,.67,.01], [1.22,.87,.14], [1.44,.87,.14],
+    [1.63,.42,-.25], [1.98,.33,-.36], [2.10,.53,-.17],
+    [2.23,.53,-.17,true], [2.55,.29,-.44], [2.92,.18,-.58]
+  ];
+  const rings = rows.map(([t,w,f]) => {
+    const y = (t-.03)*course;
+    return [[-w,y,-1.94],[-w,y,f],[w,y,f],[w,y,-1.94]];
+  });
+  mb.face(material,[...rings[0]].reverse(),{color,ao:.62});
+  for (let k=1;k<rings.length;k++) {
+    const a=rings[k-1], b=rings[k];
+    const paint = rows[k][3] ? PAINT.redBand : color;
+    for (let j=0;j<3;j++) {
+      mb.quad(material,a[j],a[j+1],b[j+1],b[j],{color:paint,ao:j === 1 ? .98 : .83});
+    }
+  }
+  mb.face(material,rings.at(-1),{color});
+  return true;
+}
+
 export function pidhaDeula(mb, o) {
   const { halfX, halfZ, lod, plan = 'pancha', wall = REDWALL, cover = WHITE, topShare = 0.3, stacks, rough, great } = o;
   if (o.hallFacadeTrial && lod < 2) mainHallBada(mb, planOf(halfX, halfZ, RATHA[plan]), { plinth: o.plinth, y1: o.bada, lod, kind:o.hallFacadeTrial }); else bada(mb, planOf(halfX, halfZ, RATHA[plan]), { plinth: o.plinth, y1: o.bada, lod, wall, rough });
@@ -512,7 +544,8 @@ export function pidhaDeula(mb, o) {
   const { y, ring: last } = pidhaRoof(mb, {
     ring, soffit, y: o.bada, height: o.roof - o.bada, stacks, top: topShare, lod, wear, ...cover,
     trim: o.hallFacadeTrial ? PAINT.redBand : undefined, // the thin reddish lines of the white roofs on photographs of 2013
-    tab: great ? { pitch: 0.9, width: 0.36, flat: !o.hallFacadeTrial } : null, // nobody gets near enough to see their sides
+    tab: great ? { pitch: 0.9, width: 0.36, flat: !o.hallFacadeTrial,
+      replaceCentre: dressed && o.hallFacadeTrial === "jagamohana" && stacks.length === 2 && stacks[0] === 7 && stacks[1] === 6 ? jagamohanaSpire : undefined } : null, // nobody gets near enough to see their sides
     onLedge: dressed ? (edge, at) => ledge(mb, edge, at, cover, wear) : undefined,
   });
   const radius = o.radius ?? Math.min(halfX, halfZ) * 0.3;
