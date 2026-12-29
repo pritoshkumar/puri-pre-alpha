@@ -543,8 +543,31 @@ function applySettings() {
   store.write('settings', settings);
 }
 
+// Illustrative optical presets only; no calendar, rain, temperature or saved-state change.
+function illustrativeDaylight(mode, sunDir) {
+  if (mode === 'Stock') return new Atmosphere().daylight(sunDir);
+  const haze = mode === 'Clear' ? 0.12 : mode === 'Haze' ? 0.78 : NaN;
+  if (!Number.isFinite(haze)) throw new RangeError('Unknown optical preset');
+  const height = mode === 'Clear' ? 1320 : 390;
+  const stock = new Atmosphere();
+  const rayleigh = stock.groundExtinction[1] - stock.mieExtinction[1];
+  const extinction = 0.000042 + 0.00072 * haze * haze;
+  return new Atmosphere({ aerosolHeight: height, aerosolDepth: (extinction - rayleigh) * height }).daylight(sunDir);
+}
+
 function wireButtons() {
   const on = (id, act) => el(id).addEventListener('click', (event) => Promise.resolve(act(event)).catch(trouble));
+  // Session-only normal Pause-menu control; the existing startup light is unchanged.
+  const weatherModes = ['Stock', 'Clear', 'Haze'];
+  let weatherMode = 0;
+  const weatherButton = Object.assign(document.createElement('button'), { id: 'illustrative-weather', type: 'button', textContent: 'Weather (illustrative): Stock' });
+  el('to-settings').before(weatherButton);
+  on('illustrative-weather', () => {
+    const next = (weatherMode + 1) % weatherModes.length;
+    app.renderer.setDaylight(illustrativeDaylight(weatherModes[next], sunPosition(START_TIME).dir));
+    weatherMode = next;
+    weatherButton.textContent = 'Weather (illustrative): ' + weatherModes[weatherMode];
+  });
   on('go-on', walkOn);
   on('go-new', async (event) => {
     // Already there unless a saved place was loaded.
