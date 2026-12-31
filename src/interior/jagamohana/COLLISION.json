@@ -1,0 +1,36 @@
+{
+ "units": "m",
+ "innerHalf": 5.38,
+ "playerRadius": 0.28,
+ "eye": 1.62,
+ "walkSpeed": 1.4,
+ "runSpeed": 4.0,
+ "openings": [],
+ "boxes": [
+  [
+   -3.45,
+   -3.45,
+   -1.75,
+   -1.75
+  ],
+  [
+   -3.45,
+   1.75,
+   -1.75,
+   3.45
+  ],
+  [
+   1.75,
+   -3.45,
+   3.45,
+   -1.75
+  ],
+  [
+   1.75,
+   1.75,
+   3.45,
+   3.45
+  ]
+ ],
+ "note": "Closed study volume: no door, no link to any world."
+}

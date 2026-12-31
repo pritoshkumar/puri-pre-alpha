@@ -8,6 +8,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="src/interior/nata.css">
+  <link rel="stylesheet" href="src/interior/jagamohana.css">
 </head>
 <body>
   <canvas id="view" tabindex="0" aria-label="View of the street"></canvas>
@@ -74,6 +75,7 @@
       <div class="buttons column">
         <button id="resume">Walk on</button>
         <button id="to-nata" type="button">Explore Nata Mandapa (historical interior study)</button>
+        <button id="to-jagamohana" type="button">Explore Jagamohana (historical interior study)</button>
         <button id="to-map">Full city map and directions</button>
         <button id="to-settings">Settings</button>
         <button id="to-about">About this model</button>
@@ -152,6 +154,21 @@
       <span>WASD: walk · Shift: run · arrows: look · drag: look</span>
       <button id="nata-reset" type="button">Reset study camera</button>
       <button id="nata-return" type="button">Return to Puri (Esc)</button>
+    </div>
+  </section>
+
+  <section id="jagamohana-study" role="dialog" aria-modal="true" aria-labelledby="jaga-title" hidden>
+    <div id="jaga-surface"></div>
+    <div class="jaga-info">
+      <h2 id="jaga-title">Jagamohana | Historical interior interpretation</h2>
+      <strong>Illustrative historical square-pillar study, not the current surveyed temple.</strong>
+      <p>Walk the original modeled 11 m corbelled room with four central square supports and historic beam interpretation. Dimensions, surfaces and carving are approximate; real doors, niches, modern reinforcement and sanctum access are not shown. Outdoor Puri remains paused.</p>
+      <div id="jaga-loc" aria-live="off"></div>
+    </div>
+    <div class="jaga-controls">
+      <span>WASD: walk · Shift: run · arrows: look · drag: look</span>
+      <button id="jaga-reset" type="button">Reset study camera</button>
+      <button id="jaga-return" type="button">Return to Puri (Esc)</button>
     </div>
   </section>
 

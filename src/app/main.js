@@ -51,7 +51,7 @@ const WORDS_EVERY = 0.12; // seconds between updates of the texts
 const SAVE_EVERY = 5;
 
 const el = (id) => document.getElementById(id);
-const SCREENS = ['start', 'menu', 'map', 'settings', 'about', 'trouble', 'nata-study'];
+const SCREENS = ['start', 'menu', 'map', 'settings', 'about', 'trouble', 'nata-study', 'jagamohana-study'];
 
 const store = new Store((() => {
   try {
@@ -84,6 +84,9 @@ let selectedDirect = null;
 let travelBusy = false;
 let nataRoom = null;
 let nataOpening = false;
+let jagaRoom = null;
+let jagaOpening = false;
+let jagaPending = null;
 let [last, sinceWords, sinceSave] = [0, 0, 0];
 /** Frames until a window that is being pulled to another size counts as finished: every new size costs new buffers. */
 let unsettled = 0;
@@ -91,6 +94,7 @@ let unsettled = 0;
 // --- screens ----------------------------------------------------------------------------------------------------------------
 
 function showScreen(name) {
+  if (jagaPending && name !== 'menu') jagaPending.abort();
   if(screen==='map' && name!=='map')app?.map?.close();
   screen = name;
   for (const s of SCREENS) show(el(s), s === name);
@@ -102,6 +106,7 @@ function trouble(error) {
   console.error(error);
   if (screen === 'trouble') return; // what comes after the first failure is mostly its consequence
   if (nataRoom) closeNata(); // release only the separate study before showing a genuine city error
+  if (jagaRoom) closeJagamohana();
   if (doing === 'walking') save();
   doing = 'nothing';
   input.stop();
@@ -599,6 +604,59 @@ async function exploreNata() {
   }
 }
 
+// Separate historical Jagamohana room. The real outdoor pause/save path is already complete.
+// Never resume, relocate, save or otherwise write the city state from this room.
+function closeJagamohana() {
+  const room = jagaRoom;
+  jagaRoom = null;
+  try {
+    room?.dispose();
+  } finally {
+    if (screen === 'jagamohana-study') {
+      showScreen('menu');
+      el('to-jagamohana').focus();
+    }
+  }
+}
+
+async function exploreJagamohana() {
+  if (jagaRoom || jagaOpening || nataRoom || nataOpening || screen !== 'menu' || doing !== 'nothing' || travelBusy || input.active) return;
+  if (app.sim.state !== 'foot') {
+    write(el('menu-note'), 'Get out of your vehicle before exploring the historical hall study.');
+    return;
+  }
+  const pending = new AbortController();
+  jagaPending = pending;
+  jagaOpening = true;
+  el('to-jagamohana').disabled = true;
+  el('to-nata').disabled = true;
+  write(el('menu-note'), 'Preparing the exact historical Jagamohana study...');
+  let prepared = null;
+  try {
+    const { prepareJagamohana } = await import('../interior/jagamohana_view.js');
+    if (pending.signal.aborted) return;
+    prepared = await prepareJagamohana(pending.signal);
+    if (pending.signal.aborted || screen !== 'menu' || doing !== 'nothing' || travelBusy || input.active || nataOpening || nataRoom || app.sim.state !== 'foot') return;
+    jagaRoom = prepared.open(el('jagamohana-study'), () => closeJagamohana(), (error) => {
+      closeJagamohana();
+      write(el('menu-note'), 'Historical room closed: ' + String(error?.message ?? error));
+    });
+    jagaPending = null;
+    write(el('menu-note'), '');
+    showScreen('jagamohana-study');
+    jagaRoom.focus();
+  } catch(error) {
+    closeJagamohana();
+    if (!pending.signal.aborted && screen === 'menu') write(el('menu-note'), 'Historical room unavailable: ' + String(error?.message ?? error));
+  } finally {
+    prepared?.dispose();
+    if (jagaPending === pending) jagaPending = null;
+    jagaOpening = false;
+    el('to-jagamohana').disabled = false;
+    el('to-nata').disabled = nataOpening;
+  }
+}
+
 function wireButtons() {
   const on = (id, act) => el(id).addEventListener('click', (event) => Promise.resolve(act(event)).catch(trouble));
   // Session-only normal Pause-menu control; the existing startup light is unchanged.
@@ -623,6 +681,7 @@ function wireButtons() {
   on('map-direct', (event) => travelTo(selectedDirect, event));
   on('resume', walkOn);
   on('to-nata', exploreNata);
+  on('to-jagamohana', exploreJagamohana);
   on('to-map', () => openMap());
   on('to-settings', () => {
     sound?.controls.refresh();
@@ -687,7 +746,7 @@ function wireButtons() {
   window.addEventListener('keydown', (e) => {
     // The keys of the walk are off while a screen is open; these two lead back. A key that has just opened a screen is not
     // meant for closing it as well.
-    if (e.defaultPrevented || e.repeat || e.ctrlKey || e.altKey || e.metaKey || input.active || doing === 'loading' || screen === 'start' || screen === 'trouble' || screen === 'nata-study') return;
+    if (e.defaultPrevented || e.repeat || e.ctrlKey || e.altKey || e.metaKey || input.active || doing === 'loading' || screen === 'start' || screen === 'trouble' || screen === 'nata-study' || screen === 'jagamohana-study') return;
     if (e.code === 'Escape' || (e.code === 'KeyM' && screen === 'map')) {
       e.preventDefault();
       if (screen === 'menu' || screen === 'map') walkOn(e);
@@ -799,6 +858,8 @@ async function boot() {
     else sound?.scape.pause(); // also while loading, or in the settings; it goes on only when the player presses something
   });
   window.addEventListener('pagehide', (e) => {
+    if (jagaPending) jagaPending.abort();
+    if (jagaRoom) closeJagamohana();
     if (nataRoom) closeNata();
     if (doing === 'walking') save();
     if (e.persisted) sound?.scape.pause();
