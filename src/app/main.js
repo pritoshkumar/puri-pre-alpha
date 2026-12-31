@@ -51,7 +51,7 @@ const WORDS_EVERY = 0.12; // seconds between updates of the texts
 const SAVE_EVERY = 5;
 
 const el = (id) => document.getElementById(id);
-const SCREENS = ['start', 'menu', 'map', 'settings', 'about', 'trouble'];
+const SCREENS = ['start', 'menu', 'map', 'settings', 'about', 'trouble', 'nata-study'];
 
 const store = new Store((() => {
   try {
@@ -82,6 +82,8 @@ const used = { open: 1, dazzle: 0 };
 let waitingFor = null;
 let selectedDirect = null;
 let travelBusy = false;
+let nataRoom = null;
+let nataOpening = false;
 let [last, sinceWords, sinceSave] = [0, 0, 0];
 /** Frames until a window that is being pulled to another size counts as finished: every new size costs new buffers. */
 let unsettled = 0;
@@ -99,6 +101,7 @@ function showScreen(name) {
 function trouble(error) {
   console.error(error);
   if (screen === 'trouble') return; // what comes after the first failure is mostly its consequence
+  if (nataRoom) closeNata(); // release only the separate study before showing a genuine city error
   if (doing === 'walking') save();
   doing = 'nothing';
   input.stop();
@@ -555,6 +558,47 @@ function illustrativeDaylight(mode, sunDir) {
   return new Atmosphere({ aerosolHeight: height, aerosolDepth: (extinction - rayleigh) * height }).daylight(sunDir);
 }
 
+// The outdoor pause path has already stopped input, saved the real place and halted walking.
+// Study movement lives in an independent room; no city sim, stream or storage is called here.
+function closeNata() {
+  const room = nataRoom;
+  nataRoom = null;
+  try {
+    room?.dispose();
+  } finally {
+    if (screen === 'nata-study') {
+      showScreen('menu');
+      el('to-nata').focus();
+    }
+  }
+}
+
+async function exploreNata() {
+  if (nataRoom || nataOpening || screen !== 'menu' || doing !== 'nothing' || travelBusy || input.active) return;
+  if (app.sim.state !== 'foot') {
+    write(el('menu-note'), 'Get out of your vehicle before exploring the historical hall study.');
+    return;
+  }
+  nataOpening = true;
+  el('to-nata').disabled = true;
+  try {
+    const { openNataRoom } = await import('../interior/nata_view.js');
+    if (screen !== 'menu' || doing !== 'nothing' || travelBusy || input.active || app.sim.state !== 'foot') return;
+    nataRoom = openNataRoom(el('nata-study'), () => closeNata(), (error) => {
+      closeNata();
+      write(el('menu-note'), 'Interior study closed: ' + String(error?.message ?? error));
+    });
+    showScreen('nata-study');
+    nataRoom.focus();
+  } catch(error) {
+    closeNata();
+    if (screen === 'menu') write(el('menu-note'), 'Interior study unavailable: ' + String(error?.message ?? error));
+  } finally {
+    nataOpening = false;
+    el('to-nata').disabled = false;
+  }
+}
+
 function wireButtons() {
   const on = (id, act) => el(id).addEventListener('click', (event) => Promise.resolve(act(event)).catch(trouble));
   // Session-only normal Pause-menu control; the existing startup light is unchanged.
@@ -578,6 +622,7 @@ function wireButtons() {
   on('menu-direct', (event) => travelTo(el('menu-destination').value, event));
   on('map-direct', (event) => travelTo(selectedDirect, event));
   on('resume', walkOn);
+  on('to-nata', exploreNata);
   on('to-map', () => openMap());
   on('to-settings', () => {
     sound?.controls.refresh();
@@ -642,7 +687,7 @@ function wireButtons() {
   window.addEventListener('keydown', (e) => {
     // The keys of the walk are off while a screen is open; these two lead back. A key that has just opened a screen is not
     // meant for closing it as well.
-    if (e.defaultPrevented || e.repeat || e.ctrlKey || e.altKey || e.metaKey || input.active || doing === 'loading' || screen === 'start' || screen === 'trouble') return;
+    if (e.defaultPrevented || e.repeat || e.ctrlKey || e.altKey || e.metaKey || input.active || doing === 'loading' || screen === 'start' || screen === 'trouble' || screen === 'nata-study') return;
     if (e.code === 'Escape' || (e.code === 'KeyM' && screen === 'map')) {
       e.preventDefault();
       if (screen === 'menu' || screen === 'map') walkOn(e);
@@ -754,6 +799,7 @@ async function boot() {
     else sound?.scape.pause(); // also while loading, or in the settings; it goes on only when the player presses something
   });
   window.addEventListener('pagehide', (e) => {
+    if (nataRoom) closeNata();
     if (doing === 'walking') save();
     if (e.persisted) sound?.scape.pause();
     else endSound();

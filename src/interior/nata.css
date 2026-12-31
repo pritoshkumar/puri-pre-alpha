@@ -1,0 +1,11 @@
+/* Separate private historical room overlay. The outdoor canvas remains mounted and paused. */
+#nata-study { position: fixed; inset: 0; box-sizing: border-box; width: 100%; height: 100%; min-width: 0; min-height: 0; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; z-index: 100; display: block; background: #171714; color: white; overflow: hidden; }
+#nata-study #nata-surface, #nata-study #nata-view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+#nata-study #nata-view:focus-visible { outline: 2px solid #d9ba8c; outline-offset: -3px; }
+#nata-study .nata-info { position: absolute; inset: 16px auto auto 16px; max-width: min(520px,86vw); padding: 12px 16px; background: #221e18eb; border: 1px solid #c8aa7b; border-radius: 10px; line-height: 1.35; pointer-events: none; }
+#nata-study .nata-info h2 { font-size: 18px; margin: 0 0 6px; }
+#nata-study .nata-info strong { color: #f1d3a0; }
+#nata-study .nata-info p { font-size: 13px; margin: 6px 0; }
+#nata-study .nata-controls { position: absolute; inset: auto 16px 12px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: #1f1d18e8; padding: 10px; border-radius: 8px; }
+#nata-study button { background: #493e2f; color: white; border: 1px solid #ba9e73; padding: 8px; cursor: pointer; border-radius: 5px; }
+#nata-study [hidden] { display: none !important; }

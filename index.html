@@ -7,6 +7,7 @@
   <title>Puri on foot | PRE-ALPHA</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="src/interior/nata.css">
 </head>
 <body>
   <canvas id="view" tabindex="0" aria-label="View of the street"></canvas>
@@ -72,6 +73,7 @@
       <h2>Pause</h2>
       <div class="buttons column">
         <button id="resume">Walk on</button>
+        <button id="to-nata" type="button">Explore Nata Mandapa (historical interior study)</button>
         <button id="to-map">Full city map and directions</button>
         <button id="to-settings">Settings</button>
         <button id="to-about">About this model</button>
@@ -137,6 +139,21 @@
       <div class="buttons"><button id="reload">Load again</button></div>
     </section>
   </main>
+
+  <section id="nata-study" role="dialog" aria-modal="true" aria-labelledby="nata-title" hidden>
+    <div id="nata-surface"></div>
+    <div class="nata-info">
+      <h2 id="nata-title">Nata Mandapa | Historical interior interpretation</h2>
+      <strong>Illustrative reconstruction. Not a surveyed interior or real visitor route.</strong>
+      <p>Explore the documented 16-pillar hall with a conjectural concentric roof and neutral stone finish. This separate study is not an opened temple gate, sanctum, shrine or ritual space. Outdoor Puri remains paused.</p>
+      <div id="nata-loc" aria-live="off"></div>
+    </div>
+    <div class="nata-controls">
+      <span>WASD: walk · Shift: run · arrows: look · drag: look</span>
+      <button id="nata-reset" type="button">Reset study camera</button>
+      <button id="nata-return" type="button">Return to Puri (Esc)</button>
+    </div>
+  </section>
 
   <script type="module" src="src/app/main.js"></script>
   <noscript>This page needs JavaScript.</noscript>
