@@ -1,6 +1,6 @@
 // Private historical interpretation: original Nata mesh, physics, shaders and camera math.
 // Room coordinates are separate from Puri world; never use or save the city simulation.
-import './scene.js';
+import './garudastambha.js'; // composes the original room data before the unchanged native collision module
 import './physics.js';
 
 export function openNataRoom(root, onExit, onError) {
